@@ -69,8 +69,9 @@
 10. 공유: 모바일에서 파일 공유가 안 되는 환경인데 이미지 준비 중이면 공유 버튼이 반응 없는 경우가 있다(`use-share.hook.ts`). `share-guide.component.tsx`의 `biome-ignore`(role="textbox") 1건은 더 나은 방식이 있으면 바꾼다. 운세 쪽 위기 안내·죽음 풀이 결과 감지 코드가 없어 공유 버튼 숨김은 넣지 않았다.
 11. 궁합: 띠 원진 6쌍(용-닭, 뱀-원숭이는 출처마다 다름)은 현재 여러 사이트가 쓰는 쪽이다.
 12. 손 없는 날: 외부 출처 `lifedestiny.co.kr` 날짜가 음력 끝자리 규칙과 맞지 않는다(원인 미확정, 참고하지 않음, `docs/no-son-days/verification.md`).
-13. `waitForHydration`이 reload 뒤에 빠진 e2e: `compatibility.spec.ts`(305, 415행), `lucky-draw.spec.ts`(741행), `tarot.spec.ts`(176행). 간헐 실패가 나오면 같은 한 줄을 붙인다.
-14. 문서에 남은 옛 내용: `docs/archive/meal-location/ui-ux-design.md`의 옛 입력란 위치(맨 위 변경 기록이 우선), `docs/archive/share-tarot/ui-ux-design.md`의 옛 3장 요약 기준(구현은 line-clamp-2).
+13. `e2e/meal-location.spec.ts` 2개(`:72` AC-1,2,3,7,8, `:207` AC-6)가 실패한다. 현재 소스에 없는 "동네 입력 안내 더 보기" 제목을 찾고 있어 낡은 e2e로 보인다(메뉴 추가와 무관, 변경을 치운 HEAD에서도 같은 실패). 날씨·접기 작업 뒤 동네 안내 구조가 바뀐 것을 반영해 고친다.
+14. `waitForHydration`이 reload 뒤에 빠진 e2e: `compatibility.spec.ts`(305, 415행), `lucky-draw.spec.ts`(741행), `tarot.spec.ts`(176행). 간헐 실패가 나오면 같은 한 줄을 붙인다.
+15. 문서에 남은 옛 내용: `docs/archive/meal-location/ui-ux-design.md`의 옛 입력란 위치(맨 위 변경 기록이 우선), `docs/archive/share-tarot/ui-ux-design.md`의 옛 3장 요약 기준(구현은 line-clamp-2).
 
 # 문서 정리 규칙 (2026-11-24)
 
