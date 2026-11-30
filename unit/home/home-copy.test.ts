@@ -1,11 +1,13 @@
 import { describe, expect, test } from 'vitest';
 import {
+  HOME_DAILY_LUCK_LINK,
   HOME_DESCRIPTION,
   HOME_GROUP_DESCRIPTIONS,
   HOME_HERO_DESCRIPTION,
   HOME_TITLE,
 } from '@/constants/home.constant';
 import { MENU_GROUP_NAME_ENUM, MENU_LIST } from '@/constants/menu.constant';
+import { NO_SON_DAYS_VIEW } from '@/features/no-son-days/constants/no-son-days-view.constant';
 import { readSourceFiles } from '../helpers/source-scan.util';
 
 // 화면 코드가 import하지 않는 검사 전용 목록
@@ -66,6 +68,16 @@ const allHomeTexts: [string, string][] = [
   ['HOME_TITLE', HOME_TITLE],
   ['HOME_DESCRIPTION', HOME_DESCRIPTION],
   ['HOME_HERO_DESCRIPTION', HOME_HERO_DESCRIPTION],
+  ['HOME_DAILY_LUCK_LINK.label', HOME_DAILY_LUCK_LINK.label],
+  ['HOME_DAILY_LUCK_LINK.description', HOME_DAILY_LUCK_LINK.description],
+  ['HOME_DAILY_LUCK_LINK.tarotButton', HOME_DAILY_LUCK_LINK.tarotButton],
+  ['HOME_DAILY_LUCK_LINK.fortuneButton', HOME_DAILY_LUCK_LINK.fortuneButton],
+  ['HOME_DAILY_LUCK_LINK.allButton', HOME_DAILY_LUCK_LINK.allButton],
+  ['NO_SON_DAYS_VIEW.home.upcoming', NO_SON_DAYS_VIEW.home.upcoming],
+  [
+    'NO_SON_DAYS_VIEW.home.calendarButton',
+    NO_SON_DAYS_VIEW.home.calendarButton,
+  ],
   ...groupDescriptions.map(([k, v]): [string, string] => [
     `HOME_GROUP_DESCRIPTIONS.${k}`,
     v,

@@ -13,6 +13,7 @@ import {
   type MENU_GROUP_NAME_ENUM,
   MENU_LIST,
 } from '@/constants/menu.constant';
+import { DailyLuckHomeSummaryComponent } from '@/features/daily-luck/home/components/summary-card.component';
 import {
   buildMetadata,
   canonicalUrl,
@@ -73,6 +74,8 @@ export default function RootPage() {
           {HOME_HERO_DESCRIPTION}
         </p>
       </div>
+
+      <DailyLuckHomeSummaryComponent />
 
       {/* 메뉴가 추가되면 MENU_LIST 기준으로 자동 노출 */}
       <div className="mt-12">

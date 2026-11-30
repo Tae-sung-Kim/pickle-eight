@@ -34,6 +34,14 @@ export const NO_SON_DAYS_VIEW = {
     daysLater: (n: number) => `${n}일 뒤`,
     none: '표시 범위 안에는 다음 손 없는 날이 없습니다.',
   },
+  /** 홈 요약 카드의 앞으로 7일 줄 */
+  home: {
+    upcoming: '앞으로 7일 손 없는 날',
+    calendarButton: '손 없는 날 달력 보기',
+    separator: ' · ',
+    date: (month: number, day: number, weekday: string) =>
+      `${month}/${day}(${weekday})`,
+  },
   dateLine: {
     solar: (month: number, day: number, weekdayName: string) =>
       `${month}월 ${day}일 ${weekdayName}`,

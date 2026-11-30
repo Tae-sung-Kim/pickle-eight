@@ -38,7 +38,7 @@ describe('AC-10, 15: 공유 범위', () => {
     expect(users.length).toBeGreaterThan(0);
     for (const p of users) {
       expect(p).toMatch(
-        /^src\/features\/(meal|lucky-draw|fortune|lotto\/generator)\/|^src\/features\/tarot\/shared\/components\/tarot-share\.component\.tsx$|^src\/features\/lotto\/(utils|constants)\/lotto-share\.|^src\/hooks\/use-capture\.hook\.ts$/
+        /^src\/features\/(meal|lucky-draw|fortune|daily-luck|lotto\/generator)\/|^src\/features\/tarot\/shared\/components\/tarot-share\.component\.tsx$|^src\/features\/lotto\/(utils|constants)\/lotto-share\.|^src\/hooks\/use-capture\.hook\.ts$/
       );
     }
   });
@@ -100,8 +100,8 @@ describe('share-compatibility AC-4: 궁합 공유 블록은 두 궁합 패널에
 });
 
 describe('AC-16: 카드 DOM에 상호작용 요소가 없다', () => {
-  it('카드 파일 8개를 찾는다', () => {
-    expect(CARD_FILES).toHaveLength(8);
+  it('카드 파일 9개를 찾는다', () => {
+    expect(CARD_FILES).toHaveLength(9);
   });
 
   it.each(CARD_FILES.map((f) => [f.rel, f.text] as const))(

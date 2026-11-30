@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
-  const EFFECTIVE_DATE = '2026-11-26' as const;
+  const EFFECTIVE_DATE = '2026-11-30' as const;
   const fortuneBirthRange = `${FORTUNE_MIN_BIRTH.year}년부터 ${FORTUNE_MAX_BIRTH.year}년까지`;
   const crumbs = jsonLdBreadcrumb([
     { name: 'Home', item: canonicalUrl('/') },

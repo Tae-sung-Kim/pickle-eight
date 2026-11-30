@@ -7,6 +7,7 @@ Feature-based 구조(Bulletproof React 참고). FSD가 아니므로 `entities`, 
 import 방향은 한쪽이다: 공용(`components/common·ui·seo`, `hooks`, `lib`, `stores`, `constants`, `types`, `styles`) → `features/<기능>` → 앱 계층(`app`, `providers`, `components/layout`).
 - 공용은 `features/`를 import하지 않는다.
 - `features/<기능>`은 공용만 import한다. 다른 기능은 import하지 않는다. 필요하면 공용으로 올린다.
+- 예외(2026-11-30 승인): 여러 기능의 값을 모아 보여주는 "조합 기능"(`features/daily-luck`)만 다른 기능의 utils·constants·services·hooks와 동의 provider를 import할 수 있다. 다른 기능의 화면 컴포넌트는 import하지 않는다.
 - 앱 계층은 `features/`를 import해도 된다.
 
 ## 폴더 구조

@@ -59,4 +59,19 @@ describe('손 없는 날 문구 검사', () => {
     expect(top).toContain('보장하지 않습니다');
     expect(top).toContain('본인');
   });
+
+  test('home-no-son AC-3: 홈 날짜 문구는 0 없는 "12/2(수)" 형식이다', () => {
+    const { date, separator } = NO_SON_DAYS_VIEW.home;
+    expect(date(12, 2, NO_SON_DAYS_VIEW.weekdays[3])).toBe('12/2(수)');
+    expect(date(1, 9, NO_SON_DAYS_VIEW.weekdays[0])).toBe('1/9(일)');
+    expect(separator).toBe(' · ');
+    const joined = [date(12, 2, '수'), date(12, 3, '목')].join(separator);
+    expect(joined).toBe('12/2(수) · 12/3(목)');
+    // 조합한 문구도 금지어 검사를 통과한다
+    for (const text of [NO_SON_DAYS_VIEW.home.upcoming, joined]) {
+      expect(strip(text)).not.toMatch(
+        new RegExp(NO_SON_DAYS_FORBIDDEN_TERMS.join('|'))
+      );
+    }
+  });
 });

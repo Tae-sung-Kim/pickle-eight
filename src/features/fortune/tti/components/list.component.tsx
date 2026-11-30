@@ -20,6 +20,7 @@ import type {
 } from '@/features/fortune/types/fortune.type';
 import { parseDateKey } from '@/features/fortune/utils/fortune-date.util';
 import { buildFortuneReading } from '@/features/fortune/utils/fortune-reading.util';
+import { buildFortuneTtiSeed } from '@/features/fortune/utils/fortune-seed.util';
 
 // 화면 문구. ui-ux-design.md "문구"(패널 제목, 목록 빈 상태, 기준 날짜, 항목 이름).
 // 운세 상수 파일에는 아직 없어 이 파일에 둔다
@@ -47,9 +48,6 @@ const WEEKDAY_LABELS = [
   '금요일',
   '토요일',
 ] as const;
-
-/** 시드 문자열 틀(design.md 4.6 확정): fortune-v1|tti|{띠 키}|{KST 오늘}. 바꾸면 모든 결과가 바뀐다 */
-const TTI_SEED_PREFIX = 'fortune-v1|tti';
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
@@ -122,7 +120,7 @@ export function FortuneTtiListComponent({
       key: zodiac.key,
       name: zodiac.name,
       reading: buildFortuneReading({
-        seedText: `${TTI_SEED_PREFIX}|${zodiac.key}|${todayKey}`,
+        seedText: buildFortuneTtiSeed(zodiac.key, todayKey),
         dateKey: todayKey,
         pool: FORTUNE_TTI_POOLS[zodiac.key],
         common: FORTUNE_COMMON_POOL,

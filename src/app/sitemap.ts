@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { MENU_LIST } from '@/constants/menu.constant';
+import { DAILY_LUCK_PATH } from '@/features/daily-luck/constants/daily-luck.constant';
 import { getDreamTopicPaths } from '@/features/dream/utils/dream-topic.util';
 import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
 import { getNoSonDaysYearPaths } from '@/features/no-son-days/utils/no-son-days-seo.util';
@@ -9,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = SITE_URL;
 
   // 정적 필수 페이지
-  const staticRoutes: string[] = ['/', '/privacy', '/terms'];
+  const staticRoutes: string[] = ['/', '/privacy', '/terms', DAILY_LUCK_PATH];
 
   // 메뉴 기반 동적 경로 (그룹 + 각 아이템)
   const menuRoutes: string[] = MENU_LIST.filter((group) => !group.comingSoon)
@@ -43,7 +44,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 핵심 키워드 페이지를 앞세운다. 로또 회차(/lotto/N)는 얇은 페이지라 sitemap에서 뺐다.
     if (
       route === '/' ||
-      /^\/(fortune|tarot|meal|lucky-draw|dream|no-son-days)/.test(route)
+      /^\/(fortune|tarot|meal|lucky-draw|dream|no-son-days|daily-luck)/.test(
+        route
+      )
     )
       return 0.9;
     return 0.6;

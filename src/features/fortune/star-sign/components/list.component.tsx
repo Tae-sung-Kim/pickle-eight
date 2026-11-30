@@ -16,6 +16,7 @@ import type {
   FortuneStarSignKeyType,
 } from '@/features/fortune/types/fortune.type';
 import { buildFortuneReading } from '@/features/fortune/utils/fortune-reading.util';
+import { buildFortuneStarSignSeed } from '@/features/fortune/utils/fortune-seed.util';
 
 // 목록 문구. ui-ux-design.md "접근성 > 라벨·읽기", "결과 항목 이름". 운세 상수 파일에는 아직 없어 이 파일에 둔다
 const LIST_TEXTS = {
@@ -31,11 +32,6 @@ const ITEM_LABELS = [
 ] as const;
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-
-/** 시드 문자열은 design.md 4.6 확정값이다. 바꾸면 모든 결과가 바뀐다 */
-function buildStarSignSeed(key: FortuneStarSignKeyType, dateKey: string) {
-  return `fortune-v1|star-sign|${key}|${dateKey}`;
-}
 
 /** 펼침 요청. 같은 별자리를 다시 찾아도 nonce가 달라져 포커스·스크롤·M1 모션이 다시 일어난다 */
 export type FortuneStarSignSelectionType = Readonly<{
@@ -134,7 +130,7 @@ export function FortuneStarSignListComponent({
       FORTUNE_STAR_SIGNS.map((sign) => ({
         sign,
         reading: buildFortuneReading({
-          seedText: buildStarSignSeed(sign.key, dateKey),
+          seedText: buildFortuneStarSignSeed(sign.key, dateKey),
           dateKey,
           pool: FORTUNE_STAR_SIGN_POOLS[sign.key],
           common: FORTUNE_COMMON_POOL,

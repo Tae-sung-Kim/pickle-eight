@@ -23,3 +23,13 @@ export const HOME_GROUP_DESCRIPTIONS: Readonly<
     '음력 끝자리 9·0일, 손 없는 날을 양력 달력으로 보기',
   [MENU_GROUP_NAME_ENUM.LOTTO]: '로또 번호 만들기, 회차별 당첨 결과, 번호 채점',
 };
+
+/** 홈 히어로 아래 "오늘의 운빨 요약 카드" 문구. 헤더 메뉴에는 올리지 않는다 */
+export const HOME_DAILY_LUCK_LINK = {
+  label: '오늘의 운빨 요약 카드',
+  description:
+    '오늘의 날짜, 손 없는 날, 지금 식사 시간대의 메뉴 후보를 한눈에 봅니다.',
+  tarotButton: '타로 뽑으러 가기',
+  fortuneButton: '운세 보러 가기',
+  allButton: '전체 카드 보기',
+} as const;

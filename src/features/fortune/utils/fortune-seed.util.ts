@@ -4,7 +4,11 @@ import {
   FORTUNE_SCORE_MID_MIN,
   FORTUNE_SCORE_MIN,
 } from '@/features/fortune/constants/fortune-score.constant';
-import type { FortuneBandType } from '@/features/fortune/types/fortune.type';
+import type {
+  FortuneBandType,
+  FortuneStarSignKeyType,
+  FortuneTtiKeyType,
+} from '@/features/fortune/types/fortune.type';
 
 const FNV_OFFSET_BASIS = 0x811c9dc5;
 const FNV_PRIME = 0x01000193;
@@ -55,4 +59,20 @@ export function pickFortuneVariant(r: number): 0 | 1 | 2 {
     return 0;
   }
   return index >= 2 ? 2 : 1;
+}
+
+/** 시드 문자열 틀(design.md 4.6 확정): fortune-v1|tti|{띠 키}|{KST 오늘}. 바꾸면 모든 결과가 바뀐다 */
+export function buildFortuneTtiSeed(
+  key: FortuneTtiKeyType,
+  dateKey: string
+): string {
+  return `fortune-v1|tti|${key}|${dateKey}`;
+}
+
+/** 시드 문자열 틀(design.md 4.6 확정): fortune-v1|star-sign|{별자리 키}|{KST 오늘}. 바꾸면 모든 결과가 바뀐다 */
+export function buildFortuneStarSignSeed(
+  key: FortuneStarSignKeyType,
+  dateKey: string
+): string {
+  return `fortune-v1|star-sign|${key}|${dateKey}`;
 }
