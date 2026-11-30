@@ -128,7 +128,11 @@ export function MealRouletteComponent(): JSX.Element {
   // 공유 카드는 결과가 확정(done)됐을 때만 만든다. 동네 이름은 넣지 않는다(AC-7)
   const shareCard = buildMealShareCard(
     resultMenu && state.spin.status === 'done'
-      ? { mealLabel, menuName: resultMenu.name }
+      ? {
+          mealLabel,
+          menuName: resultMenu.name,
+          alternativeNames: alternativeMenus.map((m) => m.name),
+        }
       : null
   );
   const { cardRef, controller } = useShare({

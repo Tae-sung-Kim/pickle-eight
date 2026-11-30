@@ -141,204 +141,209 @@ async function expectPhoneList(page: Page, testInfo: TestInfo) {
 
 // ---------- 오늘의 타로 ----------
 
-test.describe('오늘의 타로', () => {
-  test(
-    '오늘의 타로: 뽑으면 카드 결과, 면책, 상담전화 5개가 보인다',
-    { tag: '@smoke' },
-    async ({ page }, testInfo) => {
-      const { pageErrors, hydration } = watchPageErrors(page);
-      await openIdle(page, DAILY_PATH);
-      await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-      await expect(
+test(
+  '오늘의 타로: 뽑으면 카드 결과, 면책, 상담전화 5개가 보이고, 역방향·분야 칩이 동작하며, 같은 날 재방문하면 같은 카드가 복원된다',
+  { tag: '@smoke' },
+  async ({ page }, testInfo) => {
+    const { pageErrors, hydration } = watchPageErrors(page);
+    await openIdle(page, DAILY_PATH);
+    await expect.soft(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect
+      .soft(
         page.getByRole('img', { name: '타로 카드 뒷면', exact: true }).first()
-      ).toBeVisible();
-
-      const stored = await drawDaily(page);
-      expect(stored.cardId).toBeGreaterThanOrEqual(0);
-      expect(stored.cardId).toBeLessThan(78);
-      await expect(
-        page.getByRole('img', { name: CARD_FACE_NAME }).first()
-      ).toBeVisible();
-      await expect(
-        page.getByText(/타로는 오락과 자기 성찰을 위한 콘텐츠/).first()
-      ).toBeVisible();
-      await expectPhoneList(page, testInfo);
-      expect(pageErrors).toEqual([]);
-      expect(hydration).toEqual([]);
-    }
-  );
-
-  test('같은 날 재방문하면 같은 카드가 복원되고 재뽑기 버튼이 없다', async ({
-    page,
-  }) => {
-    await openIdle(page, DAILY_PATH);
-    const first = await drawDaily(page);
-    await page.reload();
-    await expect(
-      page.getByRole('heading', {
-        level: 2,
-        name: cardHeadingName(first.cardId),
-      })
-    ).toBeVisible();
-    await expect(page.getByText(/오늘 뽑은 카드입니다/)).toBeVisible();
-    await expect(dailyDrawButton(page)).toHaveCount(0);
-    expect(await readStoredCard(page)).toEqual(first);
-  });
-
-  test.describe('날짜 경계', () => {
-    test.use({ timezoneId: 'America/Los_Angeles' });
-
-    test('기기 시간대가 달라도 한국 시간 자정이 지나면 새 카드를 뽑는다', async ({
-      page,
-    }) => {
-      // 2026-03-01 23:59:30 KST
-      await page.clock.setFixedTime(new Date('2026-03-01T14:59:30Z'));
-      await openIdle(page, DAILY_PATH);
-      const before = await drawDaily(page);
-      expect(before.date).toBe('2026-03-01');
-
-      // 2026-03-02 00:00:30 KST
-      await page.clock.setFixedTime(new Date('2026-03-01T15:00:30Z'));
-      await page.reload();
-      await waitForHydration(page);
-      await expect(dailyDrawButton(page)).toBeVisible();
-      expect(await readEntries(page)).toHaveLength(0);
-      const after = await drawDaily(page);
-      expect(after.date).toBe('2026-03-02');
-    });
-  });
-
-  test('역방향을 끄면 정방향만 나오고 분야 칩으로 분야 문장이 바뀐다', async ({
-    page,
-  }) => {
-    await openIdle(page, DAILY_PATH);
-    await expect(reversedSwitch(page)).toBeChecked();
+      )
+      .toBeVisible();
+    await expect.soft(reversedSwitch(page)).toBeChecked();
     await reversedSwitch(page).click();
-    await expect(reversedSwitch(page)).not.toBeChecked();
-    const stored = await drawDaily(page);
-    expect(stored.isReversed).toBe(false);
-    await expect(
-      page
-        .getByRole('img', {
-          name: `${TAROT_CARDS[stored.cardId].nameKo} 카드, 정방향`,
-          exact: true,
-        })
-        .first()
-    ).toBeVisible();
+    await expect.soft(reversedSwitch(page)).not.toBeChecked();
 
-    const card = TAROT_CARDS[stored.cardId];
-    const topic = FILTER_TOPICS[0];
-    const sentence = getTarotTopicReading(
-      card,
-      stored.isReversed,
-      topic.key as TarotTopicSelectionType
-    ) as string;
-    await expect(page.getByText(sentence, { exact: true })).toHaveCount(0);
-    await topicChip(page, topic.label).click();
-    await expect(topicChip(page, topic.label)).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    );
-    await expect(page.getByText(sentence, { exact: true })).toBeVisible();
-    await topicChip(page, '전체').click();
-    await expect(page.getByText(sentence, { exact: true })).toHaveCount(0);
-    expect(await readStoredCard(page)).toEqual(stored);
+    const stored = await drawDaily(page);
+    await test.step('결과, 면책, 상담전화', async () => {
+      expect.soft(stored.cardId).toBeGreaterThanOrEqual(0);
+      expect.soft(stored.cardId).toBeLessThan(78);
+      await expect
+        .soft(page.getByRole('img', { name: CARD_FACE_NAME }).first())
+        .toBeVisible();
+      await expect
+        .soft(page.getByText(/타로는 오락과 자기 성찰을 위한 콘텐츠/).first())
+        .toBeVisible();
+      await expectPhoneList(page, testInfo);
+    });
+
+    await test.step('역방향을 끄면 정방향만 나오고 분야 칩으로 분야 문장이 바뀐다', async () => {
+      expect.soft(stored.isReversed).toBe(false);
+      await expect
+        .soft(
+          page
+            .getByRole('img', {
+              name: `${TAROT_CARDS[stored.cardId].nameKo} 카드, 정방향`,
+              exact: true,
+            })
+            .first()
+        )
+        .toBeVisible();
+
+      const card = TAROT_CARDS[stored.cardId];
+      const topic = FILTER_TOPICS[0];
+      const sentence = getTarotTopicReading(
+        card,
+        stored.isReversed,
+        topic.key as TarotTopicSelectionType
+      ) as string;
+      await expect
+        .soft(page.getByText(sentence, { exact: true }))
+        .toHaveCount(0);
+      await topicChip(page, topic.label).click();
+      await expect
+        .soft(topicChip(page, topic.label))
+        .toHaveAttribute('aria-pressed', 'true');
+      await expect
+        .soft(page.getByText(sentence, { exact: true }))
+        .toBeVisible();
+      await topicChip(page, '전체').click();
+      await expect
+        .soft(page.getByText(sentence, { exact: true }))
+        .toHaveCount(0);
+      expect.soft(await readStoredCard(page)).toEqual(stored);
+    });
+
+    await test.step('같은 날 재방문하면 같은 카드가 복원되고 재뽑기 버튼이 없다', async () => {
+      await page.reload();
+      await expect
+        .soft(
+          page.getByRole('heading', {
+            level: 2,
+            name: cardHeadingName(stored.cardId),
+          })
+        )
+        .toBeVisible();
+      await expect.soft(page.getByText(/오늘 뽑은 카드입니다/)).toBeVisible();
+      await expect.soft(dailyDrawButton(page)).toHaveCount(0);
+      expect.soft(await readStoredCard(page)).toEqual(stored);
+    });
+    expect.soft(pageErrors).toEqual([]);
+    expect.soft(hydration).toEqual([]);
+  }
+);
+
+test.describe('날짜 경계', () => {
+  test.use({ timezoneId: 'America/Los_Angeles' });
+
+  test('기기 시간대가 달라도 한국 시간 자정이 지나면 새 카드를 뽑는다', async ({
+    page,
+  }) => {
+    // 2026-03-01 23:59:30 KST
+    await page.clock.setFixedTime(new Date('2026-03-01T14:59:30Z'));
+    await openIdle(page, DAILY_PATH);
+    const before = await drawDaily(page);
+    expect(before.date).toBe('2026-03-01');
+
+    // 2026-03-02 00:00:30 KST
+    await page.clock.setFixedTime(new Date('2026-03-01T15:00:30Z'));
+    await page.reload();
+    await waitForHydration(page);
+    await expect(dailyDrawButton(page)).toBeVisible();
+    expect(await readEntries(page)).toHaveLength(0);
+    const after = await drawDaily(page);
+    expect(after.date).toBe('2026-03-02');
   });
 });
 
 // ---------- 3장 타로 ----------
 
-test.describe('3장 타로', () => {
-  test('3장 타로: 세 장 결과와 흐름 이야기가 나온다', {
-    tag: '@smoke',
-  }, async ({ page }) => {
-    const { pageErrors, hydration } = watchPageErrors(page);
-    await openIdle(page, THREE_PATH);
-    await drawThree(page);
+test('3장 타로: 세 장 결과와 흐름 이야기가 나온다', {
+  tag: '@smoke',
+}, async ({ page }) => {
+  const { pageErrors, hydration } = watchPageErrors(page);
+  await openIdle(page, THREE_PATH);
+  await drawThree(page);
 
-    const headings = page.getByRole('heading', {
-      level: 3,
-      name: /^(과거|현재|미래)$/,
-    });
-    await expect(headings).toHaveCount(3);
-    expect(await headings.allTextContents()).toEqual(['과거', '현재', '미래']);
-
-    const faces = page.getByRole('img', { name: CARD_FACE_NAME });
-    await expect(faces).toHaveCount(3);
-    const labels = await faces.evaluateAll((els) =>
-      els.map((el) => el.getAttribute('aria-label') ?? '')
-    );
-    expect(new Set(labels.map((l) => l.split(' 카드')[0])).size).toBe(3);
-
-    await expect(
-      page.getByRole('heading', { level: 2, name: '흐름 이야기' })
-    ).toBeVisible();
-    expect(pageErrors).toEqual([]);
-    expect(hydration).toEqual([]);
+  const headings = page.getByRole('heading', {
+    level: 3,
+    name: /^(과거|현재|미래)$/,
   });
+  await expect(headings).toHaveCount(3);
+  expect(await headings.allTextContents()).toEqual(['과거', '현재', '미래']);
+
+  const faces = page.getByRole('img', { name: CARD_FACE_NAME });
+  await expect(faces).toHaveCount(3);
+  const labels = await faces.evaluateAll((els) =>
+    els.map((el) => el.getAttribute('aria-label') ?? '')
+  );
+  expect(new Set(labels.map((l) => l.split(' 카드')[0])).size).toBe(3);
+
+  await expect(
+    page.getByRole('heading', { level: 2, name: '흐름 이야기' })
+  ).toBeVisible();
+  expect(pageErrors).toEqual([]);
+  expect(hydration).toEqual([]);
 });
 
 // ---------- 질문 비저장, 위기 안내 ----------
 
-test.describe('질문과 위기 안내', () => {
-  test('질문은 네트워크·저장소·URL·콘솔에 남지 않는다', async ({ page }) => {
-    const token = 'zxqa비밀토큰7391';
-    const messages: string[] = [];
-    await openIdle(page, DAILY_PATH);
-    page.on('console', (msg) => messages.push(msg.text()));
-    const requests = recordRequests(page);
+test('질문은 네트워크·저장소·URL·콘솔에 남지 않고, 위기 표현을 넣으면 상담 안내가 먼저 나오고 계속 보기로 결과를 본다', async ({
+  page,
+}) => {
+  const token = 'zxqa비밀토큰7391';
+  const messages: string[] = [];
+  await openIdle(page, DAILY_PATH);
+  page.on('console', (msg) => messages.push(msg.text()));
+  const requests = recordRequests(page);
 
+  await test.step('질문 비저장', async () => {
     await questionInput(page).fill(token);
     const stored = await drawDaily(page);
-    await expect(page.getByText(`질문: ${token}`)).toBeVisible();
+    await expect.soft(page.getByText(`질문: ${token}`)).toBeVisible();
 
     const encoded = encodeURIComponent(token);
     for (const req of requests) {
-      expect(req.url).not.toContain(encoded);
-      expect(req.url).not.toContain(token);
-      expect(req.body).not.toContain(token);
-      expect(req.body).not.toContain(encoded);
+      expect.soft(req.url).not.toContain(encoded);
+      expect.soft(req.url).not.toContain(token);
+      expect.soft(req.body).not.toContain(token);
+      expect.soft(req.body).not.toContain(encoded);
     }
-    expect(requests.map((r) => `${r.method} ${r.url}`)).toEqual([]);
+    expect.soft(requests.map((r) => `${r.method} ${r.url}`)).toEqual([]);
 
     const snapshot = await storageSnapshot(page);
-    expect(snapshot.local).not.toContain(token);
-    expect(snapshot.session).not.toContain(token);
-    expect(decodeURIComponent(snapshot.cookie)).not.toContain(token);
-    expect(decodeURIComponent(page.url())).not.toContain(token);
-    expect(messages.join('\n')).not.toContain(token);
+    expect.soft(snapshot.local).not.toContain(token);
+    expect.soft(snapshot.session).not.toContain(token);
+    expect.soft(decodeURIComponent(snapshot.cookie)).not.toContain(token);
+    expect.soft(decodeURIComponent(page.url())).not.toContain(token);
+    expect.soft(messages.join('\n')).not.toContain(token);
 
     // 저장 값은 날짜, 카드 번호, 방향뿐이다
-    expect(Object.keys(stored).sort()).toEqual(
-      ['cardId', 'date', 'isReversed', 'v'].sort()
-    );
+    expect
+      .soft(Object.keys(stored).sort())
+      .toEqual(['cardId', 'date', 'isReversed', 'v'].sort());
   });
 
-  test('위기 표현을 넣으면 상담 안내가 먼저 나오고 계속 보기로 결과를 본다', async ({
-    page,
-  }) => {
+  await test.step('위기 표현 안내', async () => {
+    // 뽑은 카드가 저장돼 있으면 뽑기 버튼이 없어서 저장소를 비우고 처음 상태로 연다
+    await page.evaluate(() => localStorage.clear());
     await openIdle(page, DAILY_PATH);
     await questionInput(page).fill(CRISIS_QUESTION);
     await dailyDrawButton(page).click();
 
     const region = page.getByRole('region', { name: CRISIS_TITLE });
-    await expect(region).toBeVisible();
-    await expect(
-      page.getByRole('heading', { level: 2, name: /\(.+\)$/ })
-    ).toHaveCount(0);
+    await expect.soft(region).toBeVisible();
+    await expect
+      .soft(page.getByRole('heading', { level: 2, name: /\(.+\)$/ }))
+      .toHaveCount(0);
 
     await region.getByRole('button', { name: '계속 보기' }).click();
-    await expect(region).toBeHidden();
+    await expect.soft(region).toBeHidden();
     const stored = await readStoredCard(page);
-    await expect(
-      page.getByRole('heading', {
-        level: 2,
-        name: cardHeadingName(stored.cardId),
-      })
-    ).toBeVisible();
-    await expect(
-      page.getByText(/전문가와 상담하시기 바랍니다/).first()
-    ).toBeVisible();
+    await expect
+      .soft(
+        page.getByRole('heading', {
+          level: 2,
+          name: cardHeadingName(stored.cardId),
+        })
+      )
+      .toBeVisible();
+    await expect
+      .soft(page.getByText(/전문가와 상담하시기 바랍니다/).first())
+      .toBeVisible();
   });
 });
 

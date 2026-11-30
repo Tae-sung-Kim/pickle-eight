@@ -312,16 +312,10 @@ test('2단계 AC-5: 삭제된 문구가 화면과 HTML에 없고 꿈 상세 안�
 test.describe('JS 끔 2단계', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('2단계 AC-4: 접힌 읽는 법과 동네 입력 안내가 서버 HTML에 있다', async ({
-    page,
-  }) => {
+  test('2단계 AC-4: 접힌 읽는 법이 서버 HTML에 있다', async ({ page }) => {
     await page.goto('/tarot/daily');
     await expect(
       page.locator('details', { hasText: '오늘의 타로 읽는 법' })
-    ).toBeAttached();
-    await page.goto('/meal');
-    await expect(
-      page.locator('details', { hasText: '동네 입력 안내 더 보기' })
     ).toBeAttached();
     await expect(page.locator('details[open]')).toHaveCount(0);
   });

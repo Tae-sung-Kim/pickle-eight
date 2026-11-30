@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
 import { FaqComponent } from '@/components/common/faq.component';
+import { NoscriptNoticeComponent } from '@/components/common/noscript-notice.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
@@ -13,6 +14,7 @@ import {
   FORTUNE_COMPATIBILITY_HUB_SEO,
   FORTUNE_COMPATIBILITY_STAR_SIGN_SEO,
 } from '@/features/fortune/constants/fortune-compatibility-seo.constant';
+import { FORTUNE_NOSCRIPT_NOTICE } from '@/features/fortune/constants/fortune-notice.constant';
 import { FORTUNE_BREADCRUMB_GROUP } from '@/features/fortune/constants/fortune-seo.constant';
 import { FortuneCalcBasisComponent } from '@/features/fortune/shared/components/calc-basis.component';
 import { FortuneCompatibilityCrossLinkComponent } from '@/features/fortune/shared/components/compatibility-cross-link.component';
@@ -21,7 +23,6 @@ import { FortuneCompatibilityInputNoticeComponent } from '@/features/fortune/sha
 import { FortuneCompatibilityResultNoticeComponent } from '@/features/fortune/shared/components/compatibility-result-notice.component';
 import { FortuneConsentResetComponent } from '@/features/fortune/shared/components/consent-reset.component';
 import { FortuneDetailNoticeComponent } from '@/features/fortune/shared/components/detail-notice.component';
-import { FortuneNoscriptNoticeComponent } from '@/features/fortune/shared/components/noscript-notice.component';
 import {
   buildMetadata,
   canonicalUrl,
@@ -76,7 +77,10 @@ export default function FortuneCompatibilityStarSignPage() {
           />
           <FortuneCompatibilityDisclaimerComponent />
           <FortuneCompatibilityInputNoticeComponent />
-          <FortuneNoscriptNoticeComponent />
+          <NoscriptNoticeComponent
+            text={FORTUNE_NOSCRIPT_NOTICE}
+            className="leading-5 break-keep"
+          />
         </div>
 
         <FortuneCompatibilityStarSignComponent />

@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
 import { FaqComponent } from '@/components/common/faq.component';
+import { NoscriptNoticeComponent } from '@/components/common/noscript-notice.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { TAROT_DAILY_FAQ } from '@/features/tarot/constants/tarot-faq.constant';
+import { TAROT_NOSCRIPT_NOTICE } from '@/features/tarot/constants/tarot-notice.constant';
 import {
   TAROT_BREADCRUMB_GROUP,
   TAROT_DAILY_SEO,
@@ -15,7 +17,6 @@ import { TarotDailyComponent } from '@/features/tarot/daily/components/root.comp
 import { TarotDailyStorageNoticeComponent } from '@/features/tarot/daily/components/storage-notice.component';
 import { TarotDetailNoticeComponent } from '@/features/tarot/shared/components/detail-notice.component';
 import { TarotDisclaimerNoticeComponent } from '@/features/tarot/shared/components/disclaimer-notice.component';
-import { TarotNoscriptNoticeComponent } from '@/features/tarot/shared/components/noscript-notice.component';
 import { TarotResultNoticeComponent } from '@/features/tarot/shared/components/result-notice.component';
 import {
   buildMetadata,
@@ -63,7 +64,10 @@ export default function TarotDailyPage() {
           />
           <TarotDisclaimerNoticeComponent />
           <TarotDailyStorageNoticeComponent />
-          <TarotNoscriptNoticeComponent />
+          <NoscriptNoticeComponent
+            text={TAROT_NOSCRIPT_NOTICE}
+            className="leading-5 break-keep"
+          />
         </div>
 
         <TarotDailyComponent />

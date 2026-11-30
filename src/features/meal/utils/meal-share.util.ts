@@ -5,10 +5,11 @@ import {
 } from '@/features/meal/constants/meal-share.constant';
 import type { ShareCardFrameType } from '@/types/share.type';
 
-/** 카드 입력. 동네 이름, 카테고리, 운세 문장, 후보 목록은 받지 않는다(AC-7) */
+/** 카드 입력. 동네 이름, 카테고리, 운세 문장은 받지 않는다(AC-7) */
 export type MealShareInputType = Readonly<{
   mealLabel: string;
   menuName: string;
+  alternativeNames: readonly string[];
 }>;
 
 export type MealShareCardType = Readonly<{
@@ -28,6 +29,10 @@ export function buildMealShareCard(
       notice: MEAL_SHARE_NOTICE,
       accent: 'meal',
     },
-    body: { mealLabel: input.mealLabel, menuName: input.menuName },
+    body: {
+      mealLabel: input.mealLabel,
+      menuName: input.menuName,
+      alternativeNames: input.alternativeNames,
+    },
   };
 }

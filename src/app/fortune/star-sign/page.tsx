@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
 import { FaqComponent } from '@/components/common/faq.component';
+import { NoscriptNoticeComponent } from '@/components/common/noscript-notice.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { FORTUNE_STAR_SIGN_FAQ } from '@/features/fortune/constants/fortune-faq.constant';
+import { FORTUNE_NOSCRIPT_NOTICE } from '@/features/fortune/constants/fortune-notice.constant';
 import {
   FORTUNE_BREADCRUMB_GROUP,
   FORTUNE_STAR_SIGN_SEO,
@@ -16,7 +18,6 @@ import { FortuneConsentResetComponent } from '@/features/fortune/shared/componen
 import { FortuneDetailNoticeComponent } from '@/features/fortune/shared/components/detail-notice.component';
 import { FortuneDisclaimerNoticeComponent } from '@/features/fortune/shared/components/disclaimer-notice.component';
 import { FortuneInputNoticeComponent } from '@/features/fortune/shared/components/input-notice.component';
-import { FortuneNoscriptNoticeComponent } from '@/features/fortune/shared/components/noscript-notice.component';
 import { FortuneResultNoticeComponent } from '@/features/fortune/shared/components/result-notice.component';
 import { FortuneTodayLinkComponent } from '@/features/fortune/shared/components/today-link.component';
 import { FortuneStarSignGuideComponent } from '@/features/fortune/star-sign/components/guide.component';
@@ -68,7 +69,10 @@ export default function FortuneStarSignPage() {
           />
           <FortuneDisclaimerNoticeComponent />
           <FortuneInputNoticeComponent />
-          <FortuneNoscriptNoticeComponent />
+          <NoscriptNoticeComponent
+            text={FORTUNE_NOSCRIPT_NOTICE}
+            className="leading-5 break-keep"
+          />
         </div>
 
         <FortuneStarSignComponent />

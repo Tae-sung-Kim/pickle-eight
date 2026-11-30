@@ -29,9 +29,9 @@ const names = (n: number, prefix = '이름') =>
   );
 
 describe('AC-7: 입력 타입에 개인정보 키가 없다', () => {
-  it('뭐 먹지 입력은 mealLabel, menuName만', () => {
+  it('뭐 먹지 입력은 mealLabel, menuName, alternativeNames(후보 메뉴 이름)만', () => {
     expectTypeOf<keyof MealShareInputType>().toEqualTypeOf<
-      'mealLabel' | 'menuName'
+      'mealLabel' | 'menuName' | 'alternativeNames'
     >();
   });
   it('궁합 입력에 생년월일, 날짜, 시각 키가 없다', () => {
@@ -57,8 +57,13 @@ describe('AC-7: 뭐 먹지 카드', () => {
     const card = buildMealShareCard({
       mealLabel: '점심',
       menuName: '김치찌개',
+      alternativeNames: ['쌀국수', '비빔밥'],
     });
-    expect(card?.body).toEqual({ mealLabel: '점심', menuName: '김치찌개' });
+    expect(card?.body).toEqual({
+      mealLabel: '점심',
+      menuName: '김치찌개',
+      alternativeNames: ['쌀국수', '비빔밥'],
+    });
     expect(flattenStrings(card).some((s) => /\d/.test(s))).toBe(false);
   });
 });

@@ -2,17 +2,18 @@ import type { Metadata } from 'next';
 
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
 import { FaqComponent } from '@/components/common/faq.component';
+import { NoscriptNoticeComponent } from '@/components/common/noscript-notice.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { TAROT_THREE_CARD_FAQ } from '@/features/tarot/constants/tarot-faq.constant';
+import { TAROT_NOSCRIPT_NOTICE } from '@/features/tarot/constants/tarot-notice.constant';
 import {
   TAROT_BREADCRUMB_GROUP,
   TAROT_THREE_CARD_SEO,
 } from '@/features/tarot/constants/tarot-seo.constant';
 import { TarotDetailNoticeComponent } from '@/features/tarot/shared/components/detail-notice.component';
 import { TarotDisclaimerNoticeComponent } from '@/features/tarot/shared/components/disclaimer-notice.component';
-import { TarotNoscriptNoticeComponent } from '@/features/tarot/shared/components/noscript-notice.component';
 import { TarotResultNoticeComponent } from '@/features/tarot/shared/components/result-notice.component';
 import { TarotThreeCardGuideComponent } from '@/features/tarot/three-card/components/guide.component';
 import { TarotThreeCardComponent } from '@/features/tarot/three-card/components/root.component';
@@ -62,7 +63,10 @@ export default function TarotThreeCardPage() {
             description={TAROT_THREE_CARD_SEO.headerDescription}
           />
           <TarotDisclaimerNoticeComponent />
-          <TarotNoscriptNoticeComponent />
+          <NoscriptNoticeComponent
+            text={TAROT_NOSCRIPT_NOTICE}
+            className="leading-5 break-keep"
+          />
         </div>
 
         <TarotThreeCardComponent />

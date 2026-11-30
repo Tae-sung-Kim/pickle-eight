@@ -236,40 +236,73 @@ async function countPillars(page: Page): Promise<number> {
 // =====================================================================
 
 test(
-  'AC-1: 허브에서 오늘의 운세로 들어가 동의하고 생년월일을 넣으면 결과와 상담전화가 나온다',
+  'AC-1, 2: 허브에서 오늘의 운세로 들어가 동의를 거절하면 이용 불가 안내가 나오고 돌아가기로 동의 화면이 다시 나오며, 동의하고 생년월일을 넣으면 결과와 상담전화가 나온다',
   {
     tag: '@smoke',
   },
   async ({ page }, testInfo) => {
     const { pageErrors } = watchPageErrors(page);
     await open(page, FORTUNE_ROUTES.hub);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect.soft(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     for (const [label, href] of [
       ['오늘의 운세', FORTUNE_ROUTES.today],
       ['띠별 운세', FORTUNE_ROUTES.tti],
       ['별자리 운세', FORTUNE_ROUTES.starSign],
       ['사주', FORTUNE_ROUTES.saju],
     ] as const) {
-      await expect(
-        page
-          .getByRole('main')
-          .getByRole('link', { name: new RegExp(`^${label}`) })
-      ).toHaveAttribute('href', href);
+      await expect
+        .soft(
+          page
+            .getByRole('main')
+            .getByRole('link', { name: new RegExp(`^${label}`) })
+        )
+        .toHaveAttribute('href', href);
     }
-    await expect(
-      page.getByText(FORTUNE_DISCLAIMER_TEXT, { exact: true })
-    ).toBeVisible();
+    await expect
+      .soft(page.getByText(FORTUNE_DISCLAIMER_TEXT, { exact: true }))
+      .toBeVisible();
 
     await page
       .getByRole('main')
       .getByRole('link', { name: /^오늘의 운세/ })
       .click();
-    await expect(page).toHaveURL(new RegExp(`${FORTUNE_ROUTES.today}$`));
+    await expect.soft(page).toHaveURL(new RegExp(`${FORTUNE_ROUTES.today}$`));
+
+    await test.step('AC-2: 동의 거절', async () => {
+      await expect.soft(consentHeading(page)).toBeVisible();
+      await page
+        .getByRole('button', {
+          name: FORTUNE_CONSENT_TEXTS.declineButton,
+          exact: true,
+        })
+        .click();
+      await expect
+        .soft(
+          page.getByRole('heading', {
+            level: 2,
+            name: FORTUNE_DECLINED_TEXTS.title,
+            exact: true,
+          })
+        )
+        .toBeVisible();
+      await expect
+        .soft(page.getByText(FORTUNE_DECLINED_TEXTS.body, { exact: true }))
+        .toBeVisible();
+      await expect.soft(page.locator('main input[type="text"]')).toHaveCount(0);
+      await page
+        .getByRole('button', {
+          name: FORTUNE_DECLINED_TEXTS.backButton,
+          exact: true,
+        })
+        .click();
+      await expect.soft(consentHeading(page)).toBeVisible();
+    });
+
     await grantConsent(page, '생년월일 입력');
     await submitBirth(page, '운세 보기', { year: 1990, month: 6, day: 15 });
 
     const result = todayResult(page);
-    await expect(result).toBeVisible();
+    await expect.soft(result).toBeVisible();
     for (const name of [
       '총운',
       '재물',
@@ -279,282 +312,275 @@ test(
       '오늘의 조언',
       '주의할 점',
     ]) {
-      await expect(
-        result.getByRole('heading', { level: 3, name, exact: true })
-      ).toBeVisible();
+      await expect
+        .soft(result.getByRole('heading', { level: 3, name, exact: true }))
+        .toBeVisible();
     }
-    await expect(result.getByText(SCORE_PATTERN)).toHaveCount(5);
-    await expect(
-      page.getByText(FORTUNE_RESULT_DISCLAIMER_TEXT, { exact: true })
-    ).toBeVisible();
-    await expect(
-      page.getByText(FORTUNE_LOTTO_NOTICE, { exact: true })
-    ).toBeVisible();
+    await expect.soft(result.getByText(SCORE_PATTERN)).toHaveCount(5);
+    await expect
+      .soft(page.getByText(FORTUNE_RESULT_DISCLAIMER_TEXT, { exact: true }))
+      .toBeVisible();
+    await expect
+      .soft(page.getByText(FORTUNE_LOTTO_NOTICE, { exact: true }))
+      .toBeVisible();
     await expectCrisisPhones(page, testInfo.project.name === 'desktop');
-    expect(pageErrors).toEqual([]);
+    expect.soft(pageErrors).toEqual([]);
   }
 );
 
-test('AC-2: 이용 동의를 하지 않으면 이용 불가 안내가 나오고 돌아가기로 동의 화면이 다시 나온다', async ({
-  page,
-}) => {
-  await open(page, FORTUNE_ROUTES.today);
-  await expect(consentHeading(page)).toBeVisible();
-  await page
-    .getByRole('button', {
-      name: FORTUNE_CONSENT_TEXTS.declineButton,
-      exact: true,
-    })
-    .click();
-  await expect(
-    page.getByRole('heading', {
-      level: 2,
-      name: FORTUNE_DECLINED_TEXTS.title,
-      exact: true,
-    })
-  ).toBeVisible();
-  await expect(
-    page.getByText(FORTUNE_DECLINED_TEXTS.body, { exact: true })
-  ).toBeVisible();
-  await expect(page.locator('main input[type="text"]')).toHaveCount(0);
-  await page
-    .getByRole('button', {
-      name: FORTUNE_DECLINED_TEXTS.backButton,
-      exact: true,
-    })
-    .click();
-  await expect(consentHeading(page)).toBeVisible();
-});
-
-test('AC-3: 만 14세 미만 생년월일은 연령 안내만 나오고 결과는 없다', async ({
+test('AC-3, 4: 빈 값·달력에 없는 날짜·지원 범위 밖은 상수와 같은 오류만 나오고, 만 14세 미만 생년월일은 연령 안내만 나오고 결과는 없다', async ({
   page,
 }) => {
   await openGranted(page, FORTUNE_ROUTES.today, '생년월일 입력');
-  await submitBirth(page, '운세 보기', { year: 2025, month: 1, day: 1 });
-  await expect(
-    page.getByRole('heading', {
-      level: 2,
-      name: FORTUNE_AGE_BLOCKED_TEXTS.title,
-      exact: true,
-    })
-  ).toBeVisible();
-  await expect(
-    page.getByText(FORTUNE_AGE_BLOCKED_TEXTS.body, { exact: true })
-  ).toBeVisible();
-  await expect(todayResult(page)).toHaveCount(0);
+  await test.step('AC-4: 입력 오류', async () => {
+    await page.getByRole('button', { name: '운세 보기', exact: true }).click();
+    await expect
+      .soft(page.getByText(FORTUNE_BIRTH_ERROR_MESSAGES.empty, { exact: true }))
+      .toBeVisible();
+    await submitBirth(page, '운세 보기', { year: 1990, month: 2, day: 31 });
+    await expect
+      .soft(
+        page.getByText(FORTUNE_BIRTH_ERROR_MESSAGES['invalid-date'], {
+          exact: true,
+        })
+      )
+      .toBeVisible();
+    await submitBirth(page, '운세 보기', { year: 1919, month: 12, day: 31 });
+    await expect
+      .soft(
+        page.getByText(FORTUNE_BIRTH_ERROR_MESSAGES['before-min'], {
+          exact: true,
+        })
+      )
+      .toBeVisible();
+    await expect.soft(todayResult(page)).toHaveCount(0);
+  });
+  await test.step('AC-3: 만 14세 미만', async () => {
+    await submitBirth(page, '운세 보기', { year: 2025, month: 1, day: 1 });
+    await expect
+      .soft(
+        page.getByRole('heading', {
+          level: 2,
+          name: FORTUNE_AGE_BLOCKED_TEXTS.title,
+          exact: true,
+        })
+      )
+      .toBeVisible();
+    await expect
+      .soft(page.getByText(FORTUNE_AGE_BLOCKED_TEXTS.body, { exact: true }))
+      .toBeVisible();
+    await expect.soft(todayResult(page)).toHaveCount(0);
+  });
 });
 
-test('AC-4: 빈 값·달력에 없는 날짜·지원 범위 밖은 상수와 같은 오류만 나온다', async ({
-  page,
-}) => {
-  await openGranted(page, FORTUNE_ROUTES.today, '생년월일 입력');
-  await page.getByRole('button', { name: '운세 보기', exact: true }).click();
-  await expect(
-    page.getByText(FORTUNE_BIRTH_ERROR_MESSAGES.empty, { exact: true })
-  ).toBeVisible();
-  await submitBirth(page, '운세 보기', { year: 1990, month: 2, day: 31 });
-  await expect(
-    page.getByText(FORTUNE_BIRTH_ERROR_MESSAGES['invalid-date'], {
-      exact: true,
-    })
-  ).toBeVisible();
-  await submitBirth(page, '운세 보기', { year: 1919, month: 12, day: 31 });
-  await expect(
-    page.getByText(FORTUNE_BIRTH_ERROR_MESSAGES['before-min'], { exact: true })
-  ).toBeVisible();
-  await expect(todayResult(page)).toHaveCount(0);
-});
-
-test('AC-5: 음력 2023년 2월은 윤달을 따로 변환하고 윤달이 없는 3월은 윤달 칸이 꺼진다', async ({
+test('AC-5, 6: 결과를 봐도 저장소·URL·요청에 생년월일이 남지 않고, 음력 2023년 2월은 윤달을 따로 변환하며 윤달이 없는 3월은 윤달 칸이 꺼진다', async ({
   page,
 }) => {
   await openGranted(page, FORTUNE_ROUTES.today, '생년월일 입력', LATER_NOW);
-  await submitBirth(page, '운세 보기', {
-    year: 2023,
-    month: 2,
-    day: 25,
-    lunar: true,
+  await test.step('AC-6: 저장소·URL·요청', async () => {
+    await expect
+      .soft(
+        page.getByText(FORTUNE_PRIVACY_INPUT_NOTICE, { exact: true }).first()
+      )
+      .toBeVisible();
+    const url = page.url();
+    const before = await storageSnapshot(page);
+    const requests = recordRequests(page);
+
+    await submitBirth(page, '운세 보기', { year: 1990, month: 6, day: 15 });
+    await expect.soft(todayResult(page)).toBeVisible();
+
+    expect.soft(page.url()).toBe(url);
+    expect.soft(await storageSnapshot(page)).toEqual(before);
+    expect
+      .soft(
+        requests
+          .filter((req) => req.method !== 'GET' || req.body !== '')
+          .map((req) => `${req.method} ${req.url}`)
+      )
+      .toEqual([]);
+    expect
+      .soft(
+        requests
+          .filter((req) => /1990|birth/.test(req.url))
+          .map((req) => req.url)
+      )
+      .toEqual([]);
   });
-  await expect(
-    page.getByText('음력 2023년 2월 25일 → 양력 2023년 3월 16일', {
-      exact: true,
-    })
-  ).toBeVisible();
-  const leap = page.getByRole('checkbox', { name: '윤달', exact: true });
-  await leap.check();
-  await page.getByRole('button', { name: '운세 보기', exact: true }).click();
-  await expect(
-    page.getByText('음력 2023년 2월 25일(윤달) → 양력 2023년 4월 15일', {
-      exact: true,
-    })
-  ).toBeVisible();
-  await page.getByLabel('월', { exact: true }).fill('3');
-  await expect(leap).toBeDisabled();
-});
-
-test('AC-6: 결과를 봐도 저장소·URL·요청에 생년월일이 남지 않는다', async ({
-  page,
-}) => {
-  await openGranted(page, FORTUNE_ROUTES.today, '생년월일 입력');
-  await expect(
-    page.getByText(FORTUNE_PRIVACY_INPUT_NOTICE, { exact: true }).first()
-  ).toBeVisible();
-  const url = page.url();
-  const before = await storageSnapshot(page);
-  const requests = recordRequests(page);
-
-  await submitBirth(page, '운세 보기', { year: 1990, month: 6, day: 15 });
-  await expect(todayResult(page)).toBeVisible();
-
-  expect(page.url()).toBe(url);
-  expect(await storageSnapshot(page)).toEqual(before);
-  expect(
-    requests
-      .filter((req) => req.method !== 'GET' || req.body !== '')
-      .map((req) => `${req.method} ${req.url}`)
-  ).toEqual([]);
-  expect(
-    requests.filter((req) => /1990|birth/.test(req.url)).map((req) => req.url)
-  ).toEqual([]);
+  await test.step('AC-5: 음력·윤달', async () => {
+    await submitBirth(page, '운세 보기', {
+      year: 2023,
+      month: 2,
+      day: 25,
+      lunar: true,
+    });
+    await expect
+      .soft(
+        page.getByText('음력 2023년 2월 25일 → 양력 2023년 3월 16일', {
+          exact: true,
+        })
+      )
+      .toBeVisible();
+    const leap = page.getByRole('checkbox', { name: '윤달', exact: true });
+    await leap.check();
+    await page.getByRole('button', { name: '운세 보기', exact: true }).click();
+    await expect
+      .soft(
+        page.getByText('음력 2023년 2월 25일(윤달) → 양력 2023년 4월 15일', {
+          exact: true,
+        })
+      )
+      .toBeVisible();
+    await page.getByLabel('월', { exact: true }).fill('3');
+    await expect.soft(leap).toBeDisabled();
+  });
 });
 
 // =====================================================================
 // 띠별·별자리
 // =====================================================================
 
-test('AC-7: 띠별 운세에서 생년월일로 찾으면 말띠 결과와 찾기 안내가 나온다', async ({
-  page,
-}) => {
-  await openGranted(page, FORTUNE_ROUTES.tti, '띠 고르기');
-  await expect(
-    page.getByText(FORTUNE_FINDER_BASIS_NOTICE, { exact: true })
-  ).toHaveCount(0);
-  await submitBirth(page, '내 띠 찾기', { year: 1990, month: 5, day: 10 });
-  await expect(
-    page.getByText('입춘 시각을 기준으로 말띠입니다.', { exact: true })
-  ).toBeVisible();
-  await expect(
-    page.getByText(FORTUNE_FINDER_BASIS_NOTICE, { exact: true })
-  ).toBeVisible();
-});
-
-test('AC-8: 입춘 전 설날 뒤 날짜는 설날 기준 띠를 병기하고 경계일은 시각을 묻는다', async ({
+test('AC-7, 8, 9: 띠별 운세는 말띠 결과·설날 기준 띠 병기·경계일 시각 질문을 보이고, 별자리 운세는 황소자리 결과와 찾기 안내를 보인다', async ({
   page,
 }) => {
   await openGranted(page, FORTUNE_ROUTES.tti, '띠 고르기', LATER_NOW);
-  await submitBirth(page, '내 띠 찾기', { year: 2025, month: 2, day: 1 });
-  await expect(
-    page.getByText('입춘 시각을 기준으로 용띠입니다.', { exact: true })
-  ).toBeVisible();
-  await expect(
-    page.getByText(FORTUNE_SEOLLAL_TEMPLATE.replace('{띠}', '뱀띠'), {
-      exact: true,
-    })
-  ).toBeVisible();
+  await test.step('AC-7: 말띠', async () => {
+    await expect
+      .soft(page.getByText(FORTUNE_FINDER_BASIS_NOTICE, { exact: true }))
+      .toHaveCount(0);
+    await submitBirth(page, '내 띠 찾기', { year: 1990, month: 5, day: 10 });
+    await expect
+      .soft(page.getByText('입춘 시각을 기준으로 말띠입니다.', { exact: true }))
+      .toBeVisible();
+    await expect
+      .soft(page.getByText(FORTUNE_FINDER_BASIS_NOTICE, { exact: true }))
+      .toBeVisible();
+  });
+  await test.step('AC-8: 설날·입춘 경계', async () => {
+    await submitBirth(page, '내 띠 찾기', { year: 2025, month: 2, day: 1 });
+    await expect
+      .soft(page.getByText('입춘 시각을 기준으로 용띠입니다.', { exact: true }))
+      .toBeVisible();
+    await expect
+      .soft(
+        page.getByText(FORTUNE_SEOLLAL_TEMPLATE.replace('{띠}', '뱀띠'), {
+          exact: true,
+        })
+      )
+      .toBeVisible();
 
-  await submitBirth(page, '내 띠 찾기', { year: 2025, month: 2, day: 3 });
-  await expect(timeHeading(page)).toBeVisible();
-  await submitTime(page, 23, 30);
-  await expect(
-    page.getByText('입춘 시각을 기준으로 뱀띠입니다.', { exact: true })
-  ).toBeVisible();
+    await submitBirth(page, '내 띠 찾기', { year: 2025, month: 2, day: 3 });
+    await expect.soft(timeHeading(page)).toBeVisible();
+    await submitTime(page, 23, 30);
+    await expect
+      .soft(page.getByText('입춘 시각을 기준으로 뱀띠입니다.', { exact: true }))
+      .toBeVisible();
 
-  await submitBirth(page, '내 띠 찾기', { year: 2025, month: 2, day: 3 });
-  await page.getByRole('button', { name: '시각 모름', exact: true }).click();
-  for (const name of ['용띠로 보기', '뱀띠로 보기']) {
-    await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
-  }
-});
-
-test('AC-9: 별자리 운세에서 생년월일로 찾으면 황소자리 결과와 찾기 안내가 나온다', async ({
-  page,
-}) => {
-  await openGranted(page, FORTUNE_ROUTES.starSign, '별자리 고르기');
-  await submitBirth(page, '내 별자리 찾기', { year: 1990, month: 5, day: 15 });
-  await expect(
-    page.getByText('황소자리입니다.', { exact: true })
-  ).toBeVisible();
-  await expect(
-    page.getByText(FORTUNE_FINDER_BASIS_STAR_SIGN_NOTICE, { exact: true })
-  ).toBeVisible();
+    await submitBirth(page, '내 띠 찾기', { year: 2025, month: 2, day: 3 });
+    await page.getByRole('button', { name: '시각 모름', exact: true }).click();
+    for (const name of ['용띠로 보기', '뱀띠로 보기']) {
+      await expect
+        .soft(page.getByRole('button', { name, exact: true }))
+        .toBeVisible();
+    }
+  });
+  await test.step('AC-9: 황소자리', async () => {
+    // 같은 탭의 이용 동의가 남아 있어서, 별자리 화면에서도 동의 화면이 뜨도록 비운다
+    await page.evaluate(() => {
+      localStorage.clear();
+      sessionStorage.clear();
+    });
+    await openGranted(
+      page,
+      FORTUNE_ROUTES.starSign,
+      '별자리 고르기',
+      LATER_NOW
+    );
+    await submitBirth(page, '내 별자리 찾기', {
+      year: 1990,
+      month: 5,
+      day: 15,
+    });
+    await expect
+      .soft(page.getByText('황소자리입니다.', { exact: true }))
+      .toBeVisible();
+    await expect
+      .soft(
+        page.getByText(FORTUNE_FINDER_BASIS_STAR_SIGN_NOTICE, { exact: true })
+      )
+      .toBeVisible();
+  });
 });
 
 // =====================================================================
 // 사주
 // =====================================================================
 
-test('AC-10: 사주에 생년월일과 태어난 시각을 넣으면 기둥 표 결과가 나온다', {
-  tag: '@smoke',
-}, async ({ page }) => {
-  const { pageErrors } = watchPageErrors(page);
-  await openSaju(page);
-  await submitSajuDate(page, { year: 1990, month: 6, day: 15 });
-  await page.getByLabel('시', { exact: true }).fill('12');
-  await page.getByLabel('분', { exact: true }).fill('30');
-  await page
-    .getByRole('button', {
-      name: FORTUNE_SAJU_PANEL_TEXTS.timeFormSubmit,
-      exact: true,
-    })
-    .click();
-  await expect(sajuResult(page)).toBeVisible();
-  expect(await countPillars(page)).toBe(4);
-  expect(pageErrors).toEqual([]);
-});
-
-test('AC-11: 시각을 모르면 시주 없이 안내가 나오고 지원 범위 끝 날짜도 결과가 나온다', async ({
-  page,
-}) => {
-  await openSaju(page);
-  await submitSajuDate(page, { year: 1990, month: 6, day: 15 });
-  await page
-    .getByRole('button', {
-      name: FORTUNE_SAJU_PANEL_TEXTS.timeFormUnknown,
-      exact: true,
-    })
-    .click();
-  await expect(sajuResult(page)).toBeVisible();
-  expect(await countPillars(page)).toBe(3);
-  await expect(
-    page
-      .getByRole('paragraph')
-      .filter({ hasText: FORTUNE_SAJU_TIME_UNKNOWN_NOTICE })
-  ).toBeVisible();
-
-  await submitSajuDate(page, { year: 2028, month: 12, day: 31 });
-  await page.getByLabel('시', { exact: true }).fill('23');
-  await page.getByLabel('분', { exact: true }).fill('30');
-  await page
-    .getByRole('button', {
-      name: FORTUNE_SAJU_PANEL_TEXTS.timeFormSubmit,
-      exact: true,
-    })
-    .click();
-  await expect(sajuResult(page)).toBeVisible();
-  expect(await countPillars(page)).toBe(4);
-});
-
-test('AC-12: 사주 결과 화면에 면책·로또 고지·기준 안내와 상담전화가 있다', async ({
-  page,
-}, testInfo) => {
-  await openSaju(page);
-  await submitSajuDate(page, { year: 1990, month: 6, day: 15 });
-  await page
-    .getByRole('button', {
-      name: FORTUNE_SAJU_PANEL_TEXTS.timeFormUnknown,
-      exact: true,
-    })
-    .click();
-  await expect(sajuResult(page)).toBeVisible();
-  for (const text of [
-    FORTUNE_RESULT_DISCLAIMER_TEXT,
-    FORTUNE_LOTTO_NOTICE,
-    FORTUNE_METHOD_B_NOTICE,
-  ]) {
-    await expect(page.getByText(text, { exact: true }).first()).toBeVisible();
+test(
+  'AC-10, 11, 12: 사주에 생년월일과 태어난 시각을 넣으면 기둥 표 결과가 나오고, 시각을 모르면 시주 없이 안내가 나오며, 결과 화면에 고지와 상담전화가 있다',
+  {
+    tag: '@smoke',
+  },
+  async ({ page }, testInfo) => {
+    const { pageErrors } = watchPageErrors(page);
+    await openSaju(page);
+    await test.step('AC-10: 시각을 넣으면 4기둥', async () => {
+      await submitSajuDate(page, { year: 1990, month: 6, day: 15 });
+      await page.getByLabel('시', { exact: true }).fill('12');
+      await page.getByLabel('분', { exact: true }).fill('30');
+      await page
+        .getByRole('button', {
+          name: FORTUNE_SAJU_PANEL_TEXTS.timeFormSubmit,
+          exact: true,
+        })
+        .click();
+      await expect.soft(sajuResult(page)).toBeVisible();
+      expect.soft(await countPillars(page)).toBe(4);
+    });
+    await test.step('AC-11, 12: 시각 모름, 고지·상담전화', async () => {
+      await submitSajuDate(page, { year: 1990, month: 6, day: 15 });
+      await page
+        .getByRole('button', {
+          name: FORTUNE_SAJU_PANEL_TEXTS.timeFormUnknown,
+          exact: true,
+        })
+        .click();
+      await expect.soft(sajuResult(page)).toBeVisible();
+      expect.soft(await countPillars(page)).toBe(3);
+      await expect
+        .soft(
+          page
+            .getByRole('paragraph')
+            .filter({ hasText: FORTUNE_SAJU_TIME_UNKNOWN_NOTICE })
+        )
+        .toBeVisible();
+      for (const text of [
+        FORTUNE_RESULT_DISCLAIMER_TEXT,
+        FORTUNE_LOTTO_NOTICE,
+        FORTUNE_METHOD_B_NOTICE,
+      ]) {
+        await expect
+          .soft(page.getByText(text, { exact: true }).first())
+          .toBeVisible();
+      }
+      await expectCrisisPhones(page, testInfo.project.name === 'desktop');
+    });
+    await test.step('AC-11: 지원 범위 끝 날짜', async () => {
+      await submitSajuDate(page, { year: 2028, month: 12, day: 31 });
+      await page.getByLabel('시', { exact: true }).fill('23');
+      await page.getByLabel('분', { exact: true }).fill('30');
+      await page
+        .getByRole('button', {
+          name: FORTUNE_SAJU_PANEL_TEXTS.timeFormSubmit,
+          exact: true,
+        })
+        .click();
+      await expect.soft(sajuResult(page)).toBeVisible();
+      expect.soft(await countPillars(page)).toBe(4);
+    });
+    expect.soft(pageErrors).toEqual([]);
   }
-  await expectCrisisPhones(page, testInfo.project.name === 'desktop');
-});
+);
 
 // =====================================================================
 // 기기 시계, JS 끔, SEO

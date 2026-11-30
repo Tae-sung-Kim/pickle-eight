@@ -2,18 +2,21 @@ import type { Metadata } from 'next';
 
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
 import { FaqComponent } from '@/components/common/faq.component';
+import { NoscriptNoticeComponent } from '@/components/common/noscript-notice.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { DREAM_HUB_FAQ } from '@/features/dream/constants/dream-faq.constant';
-import { DREAM_HUB_DESCRIPTION } from '@/features/dream/constants/dream-notice.constant';
+import {
+  DREAM_HUB_DESCRIPTION,
+  DREAM_SEARCH_NOSCRIPT_TEXT,
+} from '@/features/dream/constants/dream-notice.constant';
 import {
   DREAM_HUB_SEO,
   DREAM_METADATA_CATEGORY,
 } from '@/features/dream/constants/dream-seo.constant';
 import { DREAM_TOPICS } from '@/features/dream/constants/dream-topics.constant';
 import { DreamHubDetailNoticeComponent } from '@/features/dream/hub/components/detail-notice.component';
-import { DreamHubNoscriptNoticeComponent } from '@/features/dream/hub/components/noscript-notice.component';
 import { DreamHubComponent } from '@/features/dream/hub/components/root.component';
 import { DreamBasisNoticeComponent } from '@/features/dream/shared/components/basis-notice.component';
 import { DreamBreadcrumbComponent } from '@/features/dream/shared/components/breadcrumb.component';
@@ -71,7 +74,10 @@ export default function DreamHubPage() {
             description={DREAM_HUB_DESCRIPTION}
           />
           <DreamDisclaimerNoticeComponent />
-          <DreamHubNoscriptNoticeComponent />
+          <NoscriptNoticeComponent
+            text={DREAM_SEARCH_NOSCRIPT_TEXT}
+            className="mx-auto max-w-2xl"
+          />
         </div>
 
         <DreamHubComponent groups={groups} />
