@@ -19,7 +19,6 @@ import {
   main,
   mapLinks,
   openPage,
-  resultRegion,
   spinButton,
   spinOnce,
   stubMaps,
@@ -83,18 +82,8 @@ test.describe('뭐 먹지 동네 이름 입력', () => {
     await expect(previewLabel(page)).toHaveCount(0);
     await expect(resultNotice(page)).toHaveCount(0);
     await expectQueries(page, menuQueries(first.name));
-    // 입력칸 비전송 한 줄(1번)은 항상 보이고, 나머지 4줄은 접혀 HTML에만 있다(text-slim 2단계 F-6)
-    await expect(
-      main(page).getByText(MEAL_AREA_NOTICE_LINES[0], { exact: true })
-    ).toBeVisible();
-    const folded = MEAL_AREA_NOTICE_LINES.filter((_, i) => i !== 0);
-    for (const line of folded) {
-      await expect(main(page).getByText(line, { exact: true })).toBeHidden();
-    }
-    await main(page)
-      .getByRole('heading', { name: '동네 입력 안내 더 보기' })
-      .click();
-    for (const line of folded) {
+    // 입력칸 비전송 안내는 한 줄이고 항상 보인다
+    for (const line of MEAL_AREA_NOTICE_LINES) {
       await expect(main(page).getByText(line, { exact: true })).toBeVisible();
     }
 
@@ -103,7 +92,7 @@ test.describe('뭐 먹지 동네 이름 입력', () => {
     await expect(previewLabel(page)).toBeVisible();
     await expect(resultNotice(page)).toBeVisible();
     await expect(
-      resultRegion(page).getByText(
+      main(page).getByText(
         new RegExp(`^${AREA} (${menuQueries(first.name).join('|')})$`)
       )
     ).toBeVisible();
@@ -116,7 +105,7 @@ test.describe('뭐 먹지 동네 이름 입력', () => {
     const second = await spinOnce(page);
     await expect(areaInput(page)).toHaveValue(AREA);
     await expect(
-      resultRegion(page).getByText(
+      main(page).getByText(
         new RegExp(`^${AREA} (${menuQueries(second.name).join('|')})$`)
       )
     ).toBeVisible();
@@ -217,17 +206,17 @@ test.describe('뭐 먹지 동네 이름 입력', () => {
     const focused = (loc: ReturnType<Page['locator']>) =>
       loc.evaluate((el) => el === document.activeElement);
 
-    // Tab만으로 돌리기 버튼 → 입력란
+    // 입력란은 돌리기 버튼 앞에 있어 Shift+Tab으로 닿는다
     const spin = spinButton(page);
     await spin.focus();
     await page.keyboard.press('Enter');
     await expect(previewLabel(page)).toHaveCount(0);
     let reached = false;
-    for (let i = 0; i < 12 && !reached; i += 1) {
-      await page.keyboard.press('Tab');
+    for (let i = 0; i < 20 && !reached; i += 1) {
+      await page.keyboard.press('Shift+Tab');
       reached = await focused(input);
     }
-    expect(reached, '돌리기 뒤 Tab으로 입력란에 닿는다').toBe(true);
+    expect(reached, '돌리기 앞쪽 Shift+Tab으로 입력란에 닿는다').toBe(true);
     await input.fill(AREA);
     await expect(
       main(page).getByText(MEAL_AREA_NOTICE_LINES[0], { exact: true })
@@ -237,7 +226,7 @@ test.describe('뭐 먹지 동네 이름 입력', () => {
     // Tab만으로 지도 링크
     const firstLink = mapLinks(page).first();
     let linkReached = false;
-    for (let i = 0; i < 12 && !linkReached; i += 1) {
+    for (let i = 0; i < 20 && !linkReached; i += 1) {
       await page.keyboard.press('Tab');
       linkReached = await focused(firstLink);
     }
