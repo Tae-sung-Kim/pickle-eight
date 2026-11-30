@@ -1,19 +1,23 @@
 import type { Metadata } from 'next';
 
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
+import { DisclaimerNoticeComponent } from '@/components/common/disclaimer-notice.component';
 import { FaqComponent } from '@/components/common/faq.component';
+import { NoscriptNoticeComponent } from '@/components/common/noscript-notice.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { MEAL_FAQ } from '@/features/meal/constants/meal-faq.constant';
-import { MEAL_PAGE_DESCRIPTION } from '@/features/meal/constants/meal-notice.constant';
+import {
+  MEAL_DISCLAIMER_TEXT,
+  MEAL_NOSCRIPT_TEXT,
+  MEAL_PAGE_DESCRIPTION,
+} from '@/features/meal/constants/meal-notice.constant';
 import {
   MEAL_BREADCRUMB,
   MEAL_HUB_SEO,
 } from '@/features/meal/constants/meal-seo.constant';
-import { MealRouletteDisclaimerNoticeComponent } from '@/features/meal/roulette/components/disclaimer-notice.component';
 import { MealRouletteIntroComponent } from '@/features/meal/roulette/components/intro.component';
-import { MealRouletteNoscriptNoticeComponent } from '@/features/meal/roulette/components/noscript-notice.component';
 import { MealRouletteRandomNoticeComponent } from '@/features/meal/roulette/components/random-notice.component';
 import { MealRouletteComponent } from '@/features/meal/roulette/components/root.component';
 import {
@@ -57,8 +61,11 @@ export default function MealPage() {
             title={MEAL_HUB_SEO.heading}
             description={MEAL_PAGE_DESCRIPTION}
           />
-          <MealRouletteDisclaimerNoticeComponent />
-          <MealRouletteNoscriptNoticeComponent />
+          <DisclaimerNoticeComponent
+            text={MEAL_DISCLAIMER_TEXT}
+            className="mx-auto max-w-2xl text-left text-muted-foreground"
+          />
+          <NoscriptNoticeComponent text={MEAL_NOSCRIPT_TEXT} />
         </div>
 
         <MealRouletteComponent />

@@ -20,6 +20,8 @@ export const MEAL_WEATHER_TAGS: {
       'yukgaejang',
       'jjamppong',
       'samgyetang',
+      'sundubu-jjigae',
+      'dak-gomtang',
     ],
     rain: [
       'kalguksu',
@@ -27,6 +29,8 @@ export const MEAL_WEATHER_TAGS: {
       'jjamppong',
       'haemul-jjamppong',
       'gamjatang',
+      'sundubu-jjigae',
+      'biji-jjigae',
     ],
     hot: [
       'naengmyeon',
@@ -45,6 +49,9 @@ export const MEAL_WEATHER_TAGS: {
       'jjamppong',
       'samgyetang',
       'gomtang',
+      'sundubu-jjigae',
+      'dak-gomtang',
+      'tonkotsu-ramen',
     ],
   },
   dinner: {
@@ -56,6 +63,8 @@ export const MEAL_WEATHER_TAGS: {
       'samgyetang',
       'eomuk',
       'hotteok',
+      'sundubu-jjigae',
+      'tonkotsu-ramen',
     ],
     rain: [
       'kalguksu',
@@ -63,6 +72,8 @@ export const MEAL_WEATHER_TAGS: {
       'budae-jjigae',
       'jjamppong',
       'haejangguk',
+      'sundubu-jjigae',
+      'haemul-jjamppong',
     ],
     hot: [
       'naengmyeon',
@@ -82,6 +93,8 @@ export const MEAL_WEATHER_TAGS: {
       'jjamppong',
       'eomuk',
       'hotteok',
+      'sundubu-jjigae',
+      'tonkotsu-ramen',
     ],
   },
   breakfast: {
@@ -92,6 +105,8 @@ export const MEAL_WEATHER_TAGS: {
       'sogogi-mutguk',
       'hwangtae-guk',
       'bugeoguk',
+      'kongnamul-guk',
+      'gesal-soup',
     ],
     rain: [
       'kimchi-jjigae',
@@ -99,6 +114,7 @@ export const MEAL_WEATHER_TAGS: {
       'kongnamul-gukbap',
       'kalguksu',
       'kimchi-jeon',
+      'kongnamul-guk',
     ],
     hot: [
       'yogurt-bowl',
@@ -107,6 +123,7 @@ export const MEAL_WEATHER_TAGS: {
       'fruit-dosirak',
       'salmon-salad',
       'avocado-salad',
+      'dakgaseumsal-salad',
     ],
     cold: [
       'dak-juk',
@@ -116,6 +133,8 @@ export const MEAL_WEATHER_TAGS: {
       'tteokguk',
       'potato-soup',
       'mushroom-soup',
+      'gesal-soup',
+      'onion-soup',
     ],
   },
 };

@@ -50,7 +50,7 @@
     "sonner": "^2.0.8",
     "swagger-ui-react": "^5.35.0",
     "tailwind-merge": "^3.7.0",
-    "zod": "^3.25.76",
+    "zod": "^4.6.7",
     "zustand": "^5.0.16"
   },
   "devDependencies": {

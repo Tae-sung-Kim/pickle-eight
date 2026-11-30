@@ -1,3 +1,4 @@
+import { track } from '@vercel/analytics';
 import download from 'downloadjs';
 import {
   type RefObject,
@@ -146,6 +147,12 @@ export function useShare({
 
   const url = useMemo(() => buildShareUrl(target.pathname), [target.pathname]);
 
+  // 어느 화면에서 어떤 방식으로 공유가 끝났는지만 센다(개인 정보 없음, 쿠키 없는 집계)
+  const trackShare = useCallback(
+    (action: string) => track('share', { action, path: target.pathname }),
+    [target.pathname]
+  );
+
   const revokeImageUrl = useCallback(() => {
     if (urlRef.current) URL.revokeObjectURL(urlRef.current);
     urlRef.current = null;
@@ -250,7 +257,8 @@ export function useShare({
     }
     download(blob, target.fileName, 'image/png');
     toast.success(SHARE_TEXTS.imageSaved);
-  }, [ensureBlob, target.fileName]);
+    trackShare('download');
+  }, [ensureBlob, target.fileName, trackShare]);
 
   const copyImage = useCallback(async () => {
     try {
@@ -262,10 +270,11 @@ export function useShare({
       });
       await navigator.clipboard.write([item]);
       toast.success(SHARE_TEXTS.imageCopied);
+      trackShare('copy-image');
     } catch {
       toast.error(SHARE_TEXTS.imageCopyFailed);
     }
-  }, [ensureBlob]);
+  }, [ensureBlob, trackShare]);
 
   const shareNative = useCallback(async () => {
     const blob = blobRef.current;
@@ -291,6 +300,7 @@ export function useShare({
           url,
         });
       }
+      trackShare('share');
     } catch (error) {
       if (classifyShareError(error) === 'abort') return;
       if (envRef.current.isInApp) {
@@ -303,7 +313,7 @@ export function useShare({
         mode: { kind: 'desktop', canCopyImage: envRef.current.canCopyImage },
       });
     }
-  }, [target.fileName, target.title, target.text, url]);
+  }, [target.fileName, target.title, target.text, url, trackShare]);
 
   const runImageAction = useCallback(
     (action: ShareImageActionType): Promise<void> => {
@@ -338,11 +348,12 @@ export function useShare({
         }
         await navigator.clipboard.writeText(url);
         toast.success(SHARE_TEXTS.linkCopied);
+        trackShare('copy-link');
       } catch {
         dispatch({ type: 'guide', guide: 'clipboard' });
       }
     });
-  }, [runExclusive, url]);
+  }, [runExclusive, url, trackShare]);
 
   const handleImageButton = useCallback(
     (action: Exclude<ShareImageActionType, 'share'>) => {

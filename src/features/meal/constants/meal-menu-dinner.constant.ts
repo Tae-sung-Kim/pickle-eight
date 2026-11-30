@@ -4,10 +4,10 @@ import type {
 } from '@/features/meal/types/meal.type';
 
 /**
- * 저녁 메뉴 180개. 배열 순서가 돌림판 칸 순서다. 렌더링 중에 섞지 않는다.
- * 카테고리별: 한식 21, 중식 20, 일식 21, 양식 21, 분식 20, 세계·기타 20, 야식 57.
+ * 저녁 메뉴 200개. 배열 순서가 돌림판 칸 순서다. 렌더링 중에 섞지 않는다.
+ * 카테고리별: 한식 23, 중식 22, 일식 23, 양식 23, 분식 22, 세계·기타 22, 야식 65.
  * 야식은 맨 끝 묶음이며 단독 선택(다른 칩과 같이 켜지지 않음), 칩 기본 꺼짐이라
- * 기본 후보는 야식을 뺀 123개다.
+ * 기본 후보는 야식을 뺀 135개다.
  * 점심과 같은 메뉴는 id와 국물 값이 같다.
  * 국물 기준: 주 요리가 국물에 담겨 나오고 국물을 떠먹으면 soup, 그 밖은 dry.
  */
@@ -44,6 +44,13 @@ export const MEAL_DINNER_MENUS = [
     broth: 'soup',
   },
   { id: 'bugeoguk', name: '북엇국', category: 'korean', broth: 'soup' },
+  {
+    id: 'sundubu-jjigae',
+    name: '순두부찌개',
+    category: 'korean',
+    broth: 'soup',
+  },
+  { id: 'biji-jjigae', name: '비지찌개', category: 'korean', broth: 'soup' },
   // 중식
   { id: 'tangsuyuk', name: '탕수육', category: 'chinese', broth: 'dry' },
   { id: 'kkanpunggi', name: '깐풍기', category: 'chinese', broth: 'dry' },
@@ -75,6 +82,18 @@ export const MEAL_DINNER_MENUS = [
     broth: 'dry',
   },
   { id: 'yangjangpi', name: '양장피', category: 'chinese', broth: 'dry' },
+  {
+    id: 'haemul-jjamppong',
+    name: '해물짬뽕',
+    category: 'chinese',
+    broth: 'soup',
+  },
+  {
+    id: 'jaengban-jjajang',
+    name: '쟁반짜장',
+    category: 'chinese',
+    broth: 'dry',
+  },
   // 일식
   { id: 'ramen', name: '라멘', category: 'japanese', broth: 'soup' },
   { id: 'udon', name: '우동', category: 'japanese', broth: 'soup' },
@@ -107,6 +126,13 @@ export const MEAL_DINNER_MENUS = [
     broth: 'dry',
   },
   { id: 'miso-ramen', name: '미소라멘', category: 'japanese', broth: 'soup' },
+  { id: 'tempura-udon', name: '튀김우동', category: 'japanese', broth: 'soup' },
+  {
+    id: 'tonkotsu-ramen',
+    name: '돈코츠라멘',
+    category: 'japanese',
+    broth: 'soup',
+  },
   // 양식
   { id: 'pasta', name: '파스타', category: 'western', broth: 'dry' },
   { id: 'steak', name: '스테이크', category: 'western', broth: 'dry' },
@@ -159,6 +185,13 @@ export const MEAL_DINNER_MENUS = [
     broth: 'dry',
   },
   { id: 'beef-stew', name: '비프스튜', category: 'western', broth: 'soup' },
+  {
+    id: 'seafood-pasta',
+    name: '해물파스타',
+    category: 'western',
+    broth: 'dry',
+  },
+  { id: 'cream-pasta', name: '크림파스타', category: 'western', broth: 'dry' },
   // 분식
   { id: 'ramyeon', name: '라면', category: 'bunsik', broth: 'soup' },
   { id: 'janchi-guksu', name: '잔치국수', category: 'bunsik', broth: 'soup' },
@@ -195,6 +228,8 @@ export const MEAL_DINNER_MENUS = [
   { id: 'gyeran-ppang', name: '계란빵', category: 'bunsik', broth: 'dry' },
   { id: 'gun-mandu', name: '군만두', category: 'bunsik', broth: 'dry' },
   { id: 'kongguksu', name: '콩국수', category: 'bunsik', broth: 'soup' },
+  { id: 'yachae-gimbap', name: '야채김밥', category: 'bunsik', broth: 'dry' },
+  { id: 'sundae', name: '순대', category: 'bunsik', broth: 'dry' },
   // 세계·기타
   { id: 'pho', name: '쌀국수', category: 'world', broth: 'soup' },
   { id: 'shabu-shabu', name: '샤브샤브', category: 'world', broth: 'soup' },
@@ -216,6 +251,13 @@ export const MEAL_DINNER_MENUS = [
   { id: 'paella', name: '파에야', category: 'world', broth: 'dry' },
   { id: 'falafel', name: '팔라펠', category: 'world', broth: 'dry' },
   { id: 'shawarma', name: '샤와르마', category: 'world', broth: 'dry' },
+  { id: 'laksa', name: '락사', category: 'world', broth: 'soup' },
+  {
+    id: 'tandoori-chicken',
+    name: '탄두리치킨',
+    category: 'world',
+    broth: 'dry',
+  },
   // 야식
   { id: 'jokbal', name: '족발', category: 'lateNight', broth: 'dry' },
   { id: 'bossam', name: '보쌈', category: 'lateNight', broth: 'dry' },
@@ -396,4 +438,32 @@ export const MEAL_DINNER_MENUS = [
     category: 'lateNight',
     broth: 'soup',
   },
+  { id: 'nokdu-jeon', name: '녹두전', category: 'lateNight', broth: 'dry' },
+  {
+    id: 'ojingeo-twigim',
+    name: '오징어튀김',
+    category: 'lateNight',
+    broth: 'dry',
+  },
+  {
+    id: 'golbaengi-somyeon',
+    name: '골뱅이소면',
+    category: 'lateNight',
+    broth: 'dry',
+  },
+  { id: 'eomuk-kkochi', name: '어묵꼬치', category: 'lateNight', broth: 'dry' },
+  {
+    id: 'dak-bokkeum-tang',
+    name: '닭볶음탕',
+    category: 'lateNight',
+    broth: 'soup',
+  },
+  { id: 'jogae-tang', name: '조개탕', category: 'lateNight', broth: 'soup' },
+  {
+    id: 'chicken-tenders',
+    name: '치킨텐더',
+    category: 'lateNight',
+    broth: 'dry',
+  },
+  { id: 'saeu-gui', name: '새우구이', category: 'lateNight', broth: 'dry' },
 ] as const satisfies readonly MealMenuType<MealDinnerCategoryKeyType>[];

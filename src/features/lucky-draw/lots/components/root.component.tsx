@@ -3,14 +3,13 @@
 import { MotionConfig } from 'framer-motion';
 import { CircleAlert } from 'lucide-react';
 import { type JSX, useEffect, useMemo, useRef, useState } from 'react';
-
+import { StatusComponent } from '@/components/common/status.component';
 import { ShareCardHostComponent } from '@/components/share/share-card-host.component';
 import { SharePanelComponent } from '@/components/share/share-panel.component';
 import { cn } from '@/lib/utils';
 import { LUCKY_DRAW_LOTS_RULE } from '../../constants/lucky-draw-limit.constant';
 import { LUCKY_DRAW_ACCENT_BG_CLASS } from '../../constants/lucky-draw-theme.constant';
 import { LuckyDrawLinesInputComponent } from '../../shared/components/lines-input.component';
-import { LuckyDrawStatusComponent } from '../../shared/components/status.component';
 import { LuckyDrawToolNavComponent } from '../../shared/components/tool-nav.component';
 import type { LuckyDrawLotsDeckType } from '../../types/lucky-draw.type';
 import { parseLuckyDrawLines } from '../../utils/lucky-draw-input.util';
@@ -131,7 +130,7 @@ export function LuckyDrawLotsComponent(): JSX.Element {
     <MotionConfig reducedMotion="user">
       <div className="space-y-6">
         <LuckyDrawToolNavComponent current="lots" isLocked={false} />
-        <LuckyDrawStatusComponent message={statusMessage} />
+        <StatusComponent message={statusMessage} />
 
         {isRandomAvailable ? null : (
           <p className="flex items-start gap-2 text-sm leading-6 text-destructive">

@@ -1,4 +1,4 @@
-// 임시 산출값, 출시 전 공식 표 대조 필요 (docs/meal-weather/grid-check.md 9장)
+// 임시 산출값, 출시 전 공식 표 대조 필요 (docs/archive/meal-weather/grid-check.md 9장)
 export const MEAL_WEATHER_REGIONS = [
   { key: 'seoul', label: '서울', nx: 60, ny: 127 },
   { key: 'busan', label: '부산', nx: 98, ny: 76 },

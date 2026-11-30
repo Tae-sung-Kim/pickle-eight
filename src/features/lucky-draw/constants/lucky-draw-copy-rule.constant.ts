@@ -1,3 +1,5 @@
+import { COPY_RULE_COMMON_FORBIDDEN_TERMS } from '@/constants/copy-rule-common.constant';
+
 /**
  * 검사 전용 상수. 테스트(unit/lucky-draw/lucky-draw-copy.test.ts)만 import한다.
  * 화면 코드는 import하지 않는다.
@@ -19,18 +21,7 @@ export const LUCKY_DRAW_FORBIDDEN_WORDS: readonly string[] = [
   '밥값',
   '커피값',
   '쏘기',
-  '반드시',
-  '무조건',
-  '확실',
-  '100%',
-  '최고',
-  '대박',
-  '인기',
-  '베스트',
-  '1위',
-  '추천합니다',
-  '추천 메뉴',
-  '광고',
+  ...COPY_RULE_COMMON_FORBIDDEN_TERMS,
 ];
 
 /** 단어 단위로만 검사하는 금지어 ("돈까스" 같은 이름은 예외) */

@@ -2,7 +2,7 @@
 
 import { CircleAlert } from 'lucide-react';
 import { type JSX, useEffect, useRef, useState } from 'react';
-
+import { StatusComponent } from '@/components/common/status.component';
 import { ShareCardHostComponent } from '@/components/share/share-card-host.component';
 import { SharePanelComponent } from '@/components/share/share-panel.component';
 import { Switch } from '@/components/ui/switch';
@@ -15,7 +15,6 @@ import {
 import { LuckyDrawLinesInputComponent } from '../../shared/components/lines-input.component';
 import { LuckyDrawRevealModeComponent } from '../../shared/components/reveal-mode.component';
 import { LuckyDrawShareOptionsComponent } from '../../shared/components/share-options.component';
-import { LuckyDrawStatusComponent } from '../../shared/components/status.component';
 import { LuckyDrawToolNavComponent } from '../../shared/components/tool-nav.component';
 import { parseLuckyDrawLines } from '../../utils/lucky-draw-input.util';
 import {
@@ -132,7 +131,7 @@ export function LuckyDrawRouletteComponent(): JSX.Element {
   return (
     <div className="space-y-6">
       <LuckyDrawToolNavComponent current="roulette" isLocked={isSpinning} />
-      <LuckyDrawStatusComponent message={statusMessage} />
+      <StatusComponent message={statusMessage} />
 
       {isRandomAvailable ? null : (
         <p className="flex items-start gap-2 text-sm leading-6 text-destructive">

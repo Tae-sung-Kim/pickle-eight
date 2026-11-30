@@ -1,18 +1,21 @@
 import type { Metadata } from 'next';
 
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
+import { DisclaimerNoticeComponent } from '@/components/common/disclaimer-notice.component';
 import { FaqComponent } from '@/components/common/faq.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { LUCKY_DRAW_FAQ } from '@/features/lucky-draw/constants/lucky-draw-faq.constant';
-import { LUCKY_DRAW_HUB_NOTE } from '@/features/lucky-draw/constants/lucky-draw-notice.constant';
+import {
+  LUCKY_DRAW_DISCLAIMER_TEXT,
+  LUCKY_DRAW_HUB_NOTE,
+} from '@/features/lucky-draw/constants/lucky-draw-notice.constant';
 import {
   LUCKY_DRAW_HUB_SEO,
   LUCKY_DRAW_METADATA_CATEGORY,
 } from '@/features/lucky-draw/constants/lucky-draw-seo.constant';
 import { LuckyDrawToolLinksComponent } from '@/features/lucky-draw/hub/components/tool-links.component';
-import { LuckyDrawDisclaimerNoticeComponent } from '@/features/lucky-draw/shared/components/disclaimer-notice.component';
 import { LuckyDrawGuideComponent } from '@/features/lucky-draw/shared/components/guide.component';
 import {
   getLuckyDrawJsonLd,
@@ -44,7 +47,10 @@ export default function LuckyDrawHubPage() {
           title={LUCKY_DRAW_HUB_SEO.heading}
           description={LUCKY_DRAW_HUB_SEO.headerDescription}
         />
-        <LuckyDrawDisclaimerNoticeComponent />
+        <DisclaimerNoticeComponent
+          text={LUCKY_DRAW_DISCLAIMER_TEXT}
+          className="text-foreground"
+        />
         <LuckyDrawToolLinksComponent />
         <p className="text-sm leading-6 text-muted-foreground">
           {LUCKY_DRAW_HUB_NOTE}

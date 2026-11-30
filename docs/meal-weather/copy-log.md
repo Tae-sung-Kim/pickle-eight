@@ -3,9 +3,9 @@
 코드: `src/features/meal/constants/meal-notice.constant.ts`, `meal-faq.constant.ts`, `meal-copy-rule.constant.ts`
 
 ## 출처
-- `MEAL_WEATHER_SOURCE_URL` = `https://www.weather.go.kr/w/index.do` (source-check.md 결정 (b), 날씨누리, https).
+- `MEAL_WEATHER_SOURCE_URL` = `https://www.weather.go.kr/w/index.do` (docs/archive/meal-weather/source-check.md 결정 (b), 날씨누리, https).
 - 출처 문구: "날씨 정보: 기상청 단기예보(공공데이터포털, 공공누리 제1유형). 기상청 홈페이지: <URL>"
-- 작성연도: 확인 전이라 문구에서 뺐다(source-check.md "미확인"). 확정되면 `MEAL_WEATHER_SOURCE_TEXT`에 한 곳만 추가한다. design.md의 `{year}` 자리표시는 쓰지 않는다. 출시 전 PM 확인 항목.
+- 작성연도: 확인 전이라 문구에서 뺐다(docs/archive/meal-weather/source-check.md "미확인"). 확정되면 `MEAL_WEATHER_SOURCE_TEXT`에 한 곳만 추가한다. design.md의 `{year}` 자리표시는 쓰지 않는다. 출시 전 PM 확인 항목.
 
 ## 확정 문구
 - 날씨 한 줄 4종: ui-ux-design.md 확정 문구 그대로(메뉴 이름 없음, "결과는 여전히 무작위예요." 포함).

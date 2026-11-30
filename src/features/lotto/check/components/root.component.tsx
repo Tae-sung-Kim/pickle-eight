@@ -27,27 +27,8 @@ import type {
   TicketFieldNameType,
 } from '@/features/lotto/types/lotto.type';
 import { LottoUtils } from '@/features/lotto/utils/lotto.util';
+import { toNumber } from '@/features/lotto/utils/lotto-form.util';
 import { LottoCheckResultCardComponent } from './result-card.component';
-
-// 문자열(빈 값 포함)을 숫자로 전처리하는 유틸 스키마
-const toNumber = (min: number, max?: number) =>
-  z.preprocess(
-    (v) => {
-      if (v === '' || v === null || v === undefined) return undefined;
-      const n = Number(v);
-      return Number.isFinite(n) ? n : v;
-    },
-    z
-      .number({
-        required_error: '필수 입력입니다.',
-        invalid_type_error: '숫자를 입력하세요.',
-      })
-      .int('정수를 입력하세요.')
-      .min(min, `${min} 이상이어야 합니다.`)
-      .refine((n) => (typeof max === 'number' ? n <= max : true), {
-        message: `${max} 이하이어야 합니다.`,
-      })
-  );
 
 const ticketSchema = z
   .object({

@@ -1,4 +1,3 @@
-import { execSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import {
   MEAL_MENU_COUNTS,
@@ -11,30 +10,15 @@ const MEALS: MealKeyType[] = ['breakfast', 'lunch', 'dinner'];
 const TAGS = ['snow', 'rain', 'hot', 'cold'] as const;
 const ids = (meal: MealKeyType) => MEAL_MENUS[meal].map((m) => m.id as string);
 
-describe('아침 메뉴 보충', () => {
-  it('앞 80개는 보충 전(HEAD)과 같은 순서, 마지막 2개가 보충, 총 82개', () => {
-    const before = execSync(
-      'git show HEAD:src/features/meal/constants/meal-menu-breakfast.constant.ts',
-      { encoding: 'utf8' }
-    );
-    const oldIds = [...before.matchAll(/\bid: '([^']+)'/g)].map((m) => m[1]);
-    const now = ids('breakfast');
-    expect(oldIds).toHaveLength(80);
-    expect(now).toHaveLength(82);
-    expect(now.slice(0, 80)).toEqual(oldIds);
-    expect(now.slice(80)).toEqual(['kalguksu', 'kimchi-jeon']);
-  });
-});
-
 describe('MEAL_MENU_COUNTS', () => {
-  it('실제 길이와 같고 아침 82·점심 120·저녁 180', () => {
+  it('실제 길이와 같고 아침 100·점심 140·저녁 200', () => {
     for (const meal of MEALS) {
       expect(MEAL_MENU_COUNTS[meal]).toBe(MEAL_MENUS[meal].length);
     }
     expect(MEAL_MENU_COUNTS).toEqual({
-      breakfast: 82,
-      lunch: 120,
-      dinner: 180,
+      breakfast: 100,
+      lunch: 140,
+      dinner: 200,
     });
   });
 });

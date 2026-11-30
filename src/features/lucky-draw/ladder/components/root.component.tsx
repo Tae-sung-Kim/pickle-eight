@@ -10,7 +10,7 @@ import {
   useRef,
   useState,
 } from 'react';
-
+import { StatusComponent } from '@/components/common/status.component';
 import { ShareCardHostComponent } from '@/components/share/share-card-host.component';
 import { SharePanelComponent } from '@/components/share/share-panel.component';
 import { cn } from '@/lib/utils';
@@ -23,7 +23,6 @@ import { LuckyDrawLinesInputComponent } from '../../shared/components/lines-inpu
 import { LuckyDrawResultNoticeComponent } from '../../shared/components/result-notice.component';
 import { LuckyDrawRevealModeComponent } from '../../shared/components/reveal-mode.component';
 import { LuckyDrawShareOptionsComponent } from '../../shared/components/share-options.component';
-import { LuckyDrawStatusComponent } from '../../shared/components/status.component';
 import { LuckyDrawToolNavComponent } from '../../shared/components/tool-nav.component';
 import {
   getLuckyDrawLadderBlock,
@@ -216,7 +215,7 @@ export function LuckyDrawLadderRootComponent(): JSX.Element {
   return (
     <MotionConfig reducedMotion="user">
       <div className="mx-auto w-full max-w-3xl space-y-6">
-        <LuckyDrawStatusComponent message={statusMessage} />
+        <StatusComponent message={statusMessage} />
         <LuckyDrawToolNavComponent current="ladder" isLocked={isLocked} />
 
         <section className="space-y-4 rounded-panel border border-border bg-card p-4 sm:p-6">

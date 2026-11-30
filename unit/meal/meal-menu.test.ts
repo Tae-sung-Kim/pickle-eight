@@ -98,6 +98,14 @@ const LATE_NIGHT_NAMES = [
   '콩나물국밥',
   '닭곰탕',
   '짬뽕',
+  '녹두전',
+  '오징어튀김',
+  '골뱅이소면',
+  '어묵꼬치',
+  '닭볶음탕',
+  '조개탕',
+  '치킨텐더',
+  '새우구이',
 ];
 const MOVED_NAMES = LATE_NIGHT_NAMES.slice(0, 14);
 
@@ -147,30 +155,29 @@ describe('AC-9: 끼니별 메뉴 데이터', () => {
 
   const EXPECTED_BY_CATEGORY = {
     lunch: {
-      korean: 22,
-      chinese: 20,
-      japanese: 20,
-      western: 20,
-      bunsik: 19,
-      world: 19,
+      korean: 26,
+      chinese: 23,
+      japanese: 23,
+      western: 23,
+      bunsik: 22,
+      world: 23,
     },
     dinner: {
-      korean: 21,
-      chinese: 20,
-      japanese: 21,
-      western: 21,
-      bunsik: 20,
-      world: 20,
-      lateNight: 57,
+      korean: 23,
+      chinese: 22,
+      japanese: 23,
+      western: 23,
+      bunsik: 22,
+      world: 22,
+      lateNight: 65,
     },
-    // 아침 보충(승인): 칼국수·김치전 추가로 korean 16
     breakfast: {
-      korean: 16,
-      porridge: 13,
-      bread: 13,
-      sandwich: 13,
-      brunch: 13,
-      quick: 14,
+      korean: 19,
+      porridge: 16,
+      bread: 16,
+      sandwich: 16,
+      brunch: 16,
+      quick: 17,
     },
   } as const;
 
@@ -181,10 +188,10 @@ describe('AC-9: 끼니별 메뉴 데이터', () => {
     expect(actual).toEqual(EXPECTED_BY_CATEGORY[meal]);
   });
 
-  test('AC-5: 저녁 기본 후보는 야식을 뺀 123개', () => {
+  test('AC-5: 저녁 기본 후보는 야식을 뺀 135개', () => {
     expect(
       MEAL_MENUS.dinner.filter((m) => m.category !== 'lateNight')
-    ).toHaveLength(123);
+    ).toHaveLength(135);
   });
 
   test('점심 국물 경계 메뉴 일치', () => {
@@ -239,7 +246,11 @@ describe('AC-9: 끼니별 메뉴 데이터', () => {
   test('AC-36·37: 야식 메뉴가 lateNight이고 옮긴 14개는 원래 카테고리에 없다', () => {
     const dinner = MEAL_MENUS.dinner;
     const late = dinner.filter((m) => m.category === 'lateNight');
+    // 기존 57개 순서 그대로, 새 8개는 맨 끝
     expect(late.map((m) => m.name)).toEqual(LATE_NIGHT_NAMES);
+    expect(late.slice(57).map((m) => m.name)).toEqual(
+      LATE_NIGHT_NAMES.slice(-8)
+    );
     expect(late.filter((m) => m.broth === 'soup').map((m) => m.name)).toEqual([
       '감자탕',
       '라면',
@@ -253,6 +264,8 @@ describe('AC-9: 끼니별 메뉴 데이터', () => {
       '콩나물국밥',
       '닭곰탕',
       '짬뽕',
+      '닭볶음탕',
+      '조개탕',
     ]);
     for (const name of MOVED_NAMES) {
       expect(

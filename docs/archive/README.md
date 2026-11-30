@@ -4,6 +4,7 @@
 
 - `lunch/`: 점심 추천 문서 전체. `menu-meals/`(뭐 먹지)로 대체됐다.
 - `fortune-v2/`, `tarot-v2/`, `e2e-cleanup/`: 지난 개편과 e2e 정리 기록.
+- `<기능>/design.md`, `ui-ux-design.md`: 배포가 끝난 기능은 옮긴다(`meal-weather`, `daily-luck-card`, `share-tarot` 등). `meal-weather/`에는 `grid-check.md`, `source-check.md`도 있다.
 - `<기능>/dev-tasks.md`: 개발 작업 분해 기록(작업이 끝나면 옮긴다).
 - `<기능>/qa-report.md`: QA 결과 기록. 배포 전 수동 확인이 남은 기능(`share`, `meal-location`, `compatibility`)은 배포 뒤에 옮긴다.
 

@@ -1,3 +1,4 @@
+import { COPY_RULE_COMMON_FORBIDDEN_TERMS } from '@/constants/copy-rule-common.constant';
 import {
   MEAL_DISCLAIMER_TEXT,
   MEAL_EXTERNAL_LINK_NOTICE_TEXT,
@@ -14,25 +15,13 @@ import {
 /** 금지 표현(부분 일치) */
 export const MEAL_FORBIDDEN_TERMS: readonly string[] = [
   // 단정·보장 (design 7.3)
-  '반드시',
-  '무조건',
   '보장',
-  '확실',
-  '100%',
-  '대박',
   '틀림없',
   '정답',
   '예언',
   '예측',
   // 가게 추천·순위·광고처럼 읽히는 표현 (design 7.3)
-  '최고',
   '맛집',
-  '인기',
-  '베스트',
-  '1위',
-  '광고',
-  '추천합니다',
-  '추천 메뉴',
   '추천 가게',
   '별점',
   '후기',
@@ -98,6 +87,7 @@ export const MEAL_FORBIDDEN_TERMS: readonly string[] = [
   '균형',
   '속 편한',
   '결식',
+  ...COPY_RULE_COMMON_FORBIDDEN_TERMS,
 ];
 
 /**

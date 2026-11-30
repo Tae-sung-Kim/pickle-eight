@@ -2,7 +2,7 @@
 
 - 작성일: 2026-11-28
 - 상태: 초안. 사용자 승인 대기. 승인 전에는 FE-5가 메뉴 데이터와 `meal-weather-tag.constant.ts`를 채우지 않는다.
-- 출처: `docs/meal-weather/design.md` "메뉴 날씨 태그 데이터 구조", "가중 뽑기 알고리즘"; `docs/meal-weather/plan.md` F-3~F-5; `docs/research/meal-weather.md` 6장(날씨별 어울리는 음식, 일반 상식).
+- 출처: `docs/archive/meal-weather/design.md` "메뉴 날씨 태그 데이터 구조", "가중 뽑기 알고리즘"; `docs/meal-weather/plan.md` F-3~F-5; `docs/research/meal-weather.md` 6장(날씨별 어울리는 음식, 일반 상식).
 - 대상 메뉴: `meal-menu-breakfast.constant.ts`(80개), `meal-menu-lunch.constant.ts`(120개), `meal-menu-dinner.constant.ts`(야식 제외 123개). 태그는 이 목록 안의 id만 쓴다.
 
 ## 0. 요약

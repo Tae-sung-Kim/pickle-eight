@@ -4,7 +4,7 @@ import type {
 } from '@/features/meal/types/meal.type';
 
 /**
- * 아침·브런치 메뉴 82개. 배열 순서가 돌림판 칸 순서다. 렌더링 중에 섞지 않는다.
+ * 아침·브런치 메뉴 100개. 배열 순서가 돌림판 칸 순서다. 렌더링 중에 섞지 않는다.
  * 국물 기준: 주 요리가 국물에 담겨 나오고 국물을 떠먹으면 soup, 그 밖은 dry.
  * 죽은 dry, 수프는 soup으로 둔다.
  */
@@ -49,6 +49,9 @@ export const MEAL_BREAKFAST_MENUS = [
   { id: 'godeungeo-gui', name: '고등어구이', category: 'korean', broth: 'dry' },
   { id: 'bugeoguk', name: '북엇국', category: 'korean', broth: 'soup' },
   { id: 'tteokguk', name: '떡국', category: 'korean', broth: 'soup' },
+  { id: 'kongnamul-guk', name: '콩나물국', category: 'korean', broth: 'soup' },
+  { id: 'gyeran-jjim', name: '계란찜', category: 'korean', broth: 'dry' },
+  { id: 'gyeran-mari', name: '계란말이', category: 'korean', broth: 'dry' },
   // 죽·수프
   { id: 'jeonbok-juk', name: '전복죽', category: 'porridge', broth: 'dry' },
   { id: 'hobak-juk', name: '호박죽', category: 'porridge', broth: 'dry' },
@@ -78,6 +81,9 @@ export const MEAL_BREAKFAST_MENUS = [
     category: 'porridge',
     broth: 'soup',
   },
+  { id: 'saeu-juk', name: '새우죽', category: 'porridge', broth: 'dry' },
+  { id: 'gesal-soup', name: '게살수프', category: 'porridge', broth: 'soup' },
+  { id: 'onion-soup', name: '양파수프', category: 'porridge', broth: 'soup' },
   // 빵·토스트
   { id: 'toast', name: '토스트', category: 'bread', broth: 'dry' },
   { id: 'french-toast', name: '프렌치토스트', category: 'bread', broth: 'dry' },
@@ -97,6 +103,9 @@ export const MEAL_BREAKFAST_MENUS = [
   { id: 'muffin', name: '머핀', category: 'bread', broth: 'dry' },
   { id: 'sikppang', name: '식빵', category: 'bread', broth: 'dry' },
   { id: 'cream-ppang', name: '크림빵', category: 'bread', broth: 'dry' },
+  { id: 'sogeum-ppang', name: '소금빵', category: 'bread', broth: 'dry' },
+  { id: 'morning-ppang', name: '모닝빵', category: 'bread', broth: 'dry' },
+  { id: 'ciabatta', name: '치아바타', category: 'bread', broth: 'dry' },
   // 샌드위치
   {
     id: 'ham-cheese-sandwich',
@@ -161,6 +170,24 @@ export const MEAL_BREAKFAST_MENUS = [
     category: 'sandwich',
     broth: 'dry',
   },
+  {
+    id: 'egg-mayo-sandwich',
+    name: '에그마요 샌드위치',
+    category: 'sandwich',
+    broth: 'dry',
+  },
+  {
+    id: 'chicken-sandwich',
+    name: '치킨 샌드위치',
+    category: 'sandwich',
+    broth: 'dry',
+  },
+  {
+    id: 'cheese-sandwich',
+    name: '치즈 샌드위치',
+    category: 'sandwich',
+    broth: 'dry',
+  },
   // 브런치 요리
   { id: 'omelette', name: '오믈렛', category: 'brunch', broth: 'dry' },
   {
@@ -200,6 +227,19 @@ export const MEAL_BREAKFAST_MENUS = [
     category: 'brunch',
     broth: 'dry',
   },
+  {
+    id: 'ricotta-salad',
+    name: '리코타치즈 샐러드',
+    category: 'brunch',
+    broth: 'dry',
+  },
+  { id: 'bacon-egg', name: '베이컨 에그', category: 'brunch', broth: 'dry' },
+  {
+    id: 'sausage-plate',
+    name: '소시지 플레이트',
+    category: 'brunch',
+    broth: 'dry',
+  },
   // 간편식
   { id: 'gimbap', name: '김밥', category: 'quick', broth: 'dry' },
   { id: 'jumeokbap', name: '주먹밥', category: 'quick', broth: 'dry' },
@@ -222,4 +262,12 @@ export const MEAL_BREAKFAST_MENUS = [
   },
   { id: 'kalguksu', name: '칼국수', category: 'korean', broth: 'soup' },
   { id: 'kimchi-jeon', name: '김치전', category: 'korean', broth: 'dry' },
+  { id: 'sameun-gyeran', name: '삶은 계란', category: 'quick', broth: 'dry' },
+  { id: 'banana', name: '바나나', category: 'quick', broth: 'dry' },
+  {
+    id: 'dakgaseumsal-salad',
+    name: '닭가슴살 샐러드',
+    category: 'quick',
+    broth: 'dry',
+  },
 ] as const satisfies readonly MealMenuType<MealBreakfastCategoryKeyType>[];

@@ -4,6 +4,7 @@ import type { JSX } from 'react';
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { ResultNextLinksComponent } from '@/components/common/result-next-links.component';
+import { StatusComponent } from '@/components/common/status.component';
 import { ShareCardFrameComponent } from '@/components/share/share-card-frame.component';
 import { ShareCardHostComponent } from '@/components/share/share-card-host.component';
 import { SharePanelComponent } from '@/components/share/share-panel.component';
@@ -19,7 +20,6 @@ import { MealRouletteMealPickerComponent } from '@/features/meal/roulette/compon
 import { MealRouletteResultComponent } from '@/features/meal/roulette/components/result.component';
 import { MealRouletteShareCardComponent } from '@/features/meal/roulette/components/share-card.component';
 import { MealRouletteSpinPanelComponent } from '@/features/meal/roulette/components/spin-panel.component';
-import { MealRouletteStatusComponent } from '@/features/meal/roulette/components/status.component';
 import { MealRouletteWeatherPanelComponent } from '@/features/meal/roulette/components/weather-panel.component';
 import { useMealAreaInput } from '@/features/meal/roulette/hooks/use-meal-area-input.hook';
 import { useMealRoulette } from '@/features/meal/roulette/hooks/use-meal-roulette.hook';
@@ -234,7 +234,7 @@ export function MealRouletteComponent(): JSX.Element {
           </div>
         ) : null}
       </div>
-      <MealRouletteStatusComponent message={announcement} />
+      <StatusComponent message={announcement} />
       {shareCard ? (
         <ShareCardHostComponent ref={cardRef}>
           <ShareCardFrameComponent frame={shareCard.frame}>

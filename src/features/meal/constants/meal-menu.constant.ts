@@ -20,7 +20,7 @@ export const MEAL_MENUS: {
 
 /** 끼니별 메뉴 개수. 메뉴 목록을 바꾸면 이 값도 같이 바꾼다 */
 export const MEAL_MENU_COUNTS = {
-  lunch: 120,
-  dinner: 180,
-  breakfast: 82,
+  lunch: 140,
+  dinner: 200,
+  breakfast: 100,
 } as const;
