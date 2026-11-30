@@ -7,6 +7,9 @@ const rule = [
 
 process.stdout.write(
   JSON.stringify({
-    hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: rule },
+    hookSpecificOutput: {
+      hookEventName: 'SessionStart',
+      additionalContext: rule,
+    },
   })
 );
