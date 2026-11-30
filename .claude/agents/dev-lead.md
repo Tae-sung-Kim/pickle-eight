@@ -30,3 +30,5 @@ effort: medium
 - ui-ux-design.md에 없는 화면을 임의로 만들지 않는다. 필요하면 ui-ux-designer에게 되돌린다.
 - 파일은 `docs/` 폴더에만 쓴다. 코드 파일은 만들거나 고치지 않는다.
 - `docs/_templates/dev-tasks.md` 틀을 복사해서 채운다. 항목을 빼지 말고, 해당 없으면 "없음"으로 적는다.
+
+- 티켓이 5개 이상인 대형 작업에만 호출된다. dev-tasks.md는 간단히 쓴다.

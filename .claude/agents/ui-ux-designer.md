@@ -43,3 +43,6 @@ skills: frontend-design:frontend-design
 - 기존 디자인 시스템 자체를 바꾸는 제안(폰트·메인 색 변경 등)은 따로 표시하고 PM에게 승인을 요청한다.
 - 애매한 선택은 시안 2개와 장단점을 적고 PM에게 고르게 한다.
 - 파일은 `docs/` 폴더에만 쓴다. 코드 파일은 만들거나 고치지 않는다.
+
+- ui-ux-design.md는 100줄을 넘기지 않는다. 부산물 문서는 만들지 않는다.
+- PM이 `ui-ux-pro-max` 참고 안(팔레트·폰트·UX 가이드)을 프롬프트에 넘기면 `frontend-design`과 함께 근거로 쓴다. 우선순위는 conventions > frontend-design > 참고 안이다.

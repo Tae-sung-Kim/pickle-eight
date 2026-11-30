@@ -31,3 +31,5 @@ effort: low
 - `src/`, `supabase/`의 파일은 수정하지 않는다. `e2e/`와 `docs/<기능>/`에만 쓴다.
 - 스크린샷은 저장하지 않는다. 필요하면 `.gitignore`에 등록된 `docs/**/screenshots/`만 쓰고 보고서에 경로를 적지 않는다.
 - 보고서는 짧게 쓴다: 실행 명령과 결과 요약, 실패 항목의 원인·재현 방법·담당(frontend-dev / backend-dev / db-dev), 테스트를 바꾼 사유. 통과한 AC를 한 줄씩 나열하지 않는다.
+
+- qa-report.md는 실패 항목이 있을 때만 쓴다. 전부 통과하면 만들지 않고 PM에게 한 줄로 보고한다.
