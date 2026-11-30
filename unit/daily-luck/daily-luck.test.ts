@@ -7,6 +7,7 @@ import {
   getDailyLuckUpcomingNoSon,
   parseDailyLuckSelection,
   pickDailyLuckMeal,
+  pickDailyLuckMeals,
   toDailyLuckSelectValue,
 } from '@/features/daily-luck/utils/daily-luck.util';
 import { FORTUNE_STAR_SIGNS } from '@/features/fortune/constants/fortune-star-sign.constant';
@@ -92,6 +93,66 @@ describe('AC-4: 메뉴 seed', () => {
       names.add(pickDailyLuckMeal(key, 'lunch')?.name ?? '');
     }
     expect(names.size).toBeGreaterThan(1);
+  });
+});
+
+describe('meal-picks AC-3~5: 메뉴 후보 3개', () => {
+  const MEALS = ['breakfast', 'lunch', 'dinner'] as const;
+  const keys = Array.from({ length: 40 }, (_, i) =>
+    new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10)
+  );
+
+  test('AC-3: 같은 날짜·끼니면 이름과 순서가 같다', () => {
+    const spy = vi.spyOn(random, 'secureRandomInt');
+    for (const meal of MEALS) {
+      const a = pickDailyLuckMeals('2026-11-30', meal).map((m) => m.name);
+      const b = pickDailyLuckMeals('2026-11-30', meal).map((m) => m.name);
+      expect(a).toEqual(b);
+    }
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  test.each([
+    ['03:59', 'dinner'],
+    ['04:00', 'breakfast'],
+    ['10:59', 'breakfast'],
+    ['11:00', 'lunch'],
+    ['15:59', 'lunch'],
+    ['16:00', 'dinner'],
+  ] as const)('AC-3: %s 끼니 %s의 후보를 쓴다', (time, meal) => {
+    const slot = getDailyLuckMealSlot(kst(`2026-11-30T${time}:00`));
+    expect(slot).toBe(meal);
+    expect(pickDailyLuckMeals('2026-11-30', slot)).toEqual(
+      pickDailyLuckMeals('2026-11-30', meal)
+    );
+  });
+
+  test('AC-4: 첫 번째는 pickDailyLuckMeal 결과와 같다', () => {
+    for (const key of keys) {
+      for (const meal of MEALS) {
+        expect(pickDailyLuckMeals(key, meal)[0], `${key} ${meal}`).toBe(
+          pickDailyLuckMeal(key, meal)
+        );
+      }
+    }
+  });
+
+  test('AC-5: 3개, 서로 다른 category, 이름 중복 없음, 저녁은 야식 없음', () => {
+    for (const key of keys) {
+      for (const meal of MEALS) {
+        const picks = pickDailyLuckMeals(key, meal);
+        const at = `${key} ${meal}`;
+        expect(picks, at).toHaveLength(3);
+        expect(new Set(picks.map((m) => m.category)).size, at).toBe(3);
+        expect(new Set(picks.map((m) => m.name)).size, at).toBe(3);
+        if (meal === 'dinner') {
+          expect(
+            picks.some((m) => m.category === 'lateNight'),
+            at
+          ).toBe(false);
+        }
+      }
+    }
   });
 });
 

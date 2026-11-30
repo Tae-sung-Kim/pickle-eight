@@ -29,3 +29,12 @@
 
 - NO_SON_DAYS_VIEW.home (`src/features/no-son-days/constants/no-son-days-view.constant.ts`): upcoming "앞으로 7일 손 없는 날", calendarButton "손 없는 날 달력 보기", separator " · ", date(월, 일, 요일) 형식 "12/2(수)"
 - 다음 줄 제목은 기존 NO_SON_DAYS_VIEW.next.heading "다음 손 없는 날" 재사용
+
+## 메뉴 후보 3개 (2026-11-30, 초안, 검수 대기)
+
+기획: `docs/daily-luck-meal-picks/plan.md`. 위치: `DAILY_LUCK_TEXTS.meal`(`daily-luck.constant.ts`).
+
+- `candidates`: "후보". 홈 줄은 "오늘의 점심 메뉴 후보: A · B · C"로 조립한다.
+- `separator`: " · "
+- `primary`: "대표 메뉴", `alternative`: "대안"
+- 공유 이미지는 메뉴 이름 칩 3개만 쓰고 라벨을 더하지 않는다.

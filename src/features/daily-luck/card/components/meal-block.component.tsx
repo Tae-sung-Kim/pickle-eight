@@ -12,18 +12,20 @@ type DailyLuckMealBlockPropsType = Readonly<{
   /** 날짜 키 계산 전이면 null */
   mealKey: MealKeyType | null;
   /** 후보가 없으면 null. 블록 제목과 안내를 숨기고 버튼만 남긴다 */
-  mealName: string | null;
+  mealNames: readonly string[];
 }>;
 
 export function DailyLuckMealBlockComponent({
   isLoading,
   mealKey,
-  mealName,
+  mealNames,
 }: DailyLuckMealBlockPropsType): JSX.Element {
   const titleId = useId();
   const texts = DAILY_LUCK_TEXTS.meal;
 
-  if (!isLoading && !mealName) {
+  const [primary, ...alternatives] = mealNames;
+
+  if (!isLoading && !primary) {
     return (
       <div className="border-t border-border pt-6">
         <DailyLuckLinkComponent
@@ -52,8 +54,19 @@ export function DailyLuckMealBlockComponent({
       ) : (
         <>
           <p className="text-lg leading-snug font-semibold break-keep text-foreground">
-            {mealName}
+            <span className="mr-2 text-sm font-medium text-muted-foreground">
+              {texts.primary}
+            </span>
+            {primary}
           </p>
+          {alternatives.length > 0 ? (
+            <p className="text-base leading-snug break-keep text-foreground">
+              <span className="mr-2 text-sm text-muted-foreground">
+                {texts.alternative}
+              </span>
+              {alternatives.join(texts.separator)}
+            </p>
+          ) : null}
           <p className="text-sm leading-6 break-keep text-muted-foreground">
             {texts.note}
           </p>

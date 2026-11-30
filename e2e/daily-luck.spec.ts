@@ -6,7 +6,10 @@ import {
   DAILY_LUCK_SEO,
   DAILY_LUCK_TEXTS,
 } from '@/features/daily-luck/constants/daily-luck.constant';
-import { getDailyLuckUpcomingNoSon } from '@/features/daily-luck/utils/daily-luck.util';
+import {
+  getDailyLuckUpcomingNoSon,
+  pickDailyLuckMeals,
+} from '@/features/daily-luck/utils/daily-luck.util';
 import { FORTUNE_CONSENT_TEXTS } from '@/features/fortune/constants/fortune-notice.constant';
 import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
 import { NO_SON_DAYS_VIEW } from '@/features/no-son-days/constants/no-son-days-view.constant';
@@ -26,6 +29,9 @@ const PATH = '/daily-luck';
 const NOON = '2026-11-30T12:00:00+09:00';
 const TTI = FORTUNE_ZODIAC[0].name;
 const FORTUNE = DAILY_LUCK_TEXTS.fortune;
+const LUNCH_NAMES = pickDailyLuckMeals('2026-11-30', 'lunch').map(
+  (m) => m.name
+);
 
 const overflow = (page: Page) =>
   page.evaluate(
@@ -118,6 +124,22 @@ test('AC-1, 2: 카드 화면 대표 흐름(타로 미뽑기 -> 뽑은 뒤 복원
   await expect(
     page.getByRole('heading', { name: DAILY_LUCK_TEXTS.meal.titles.lunch })
   ).toBeVisible();
+  // AC-2: 블록에 대표 1개와 대안 2개
+  const [main, ...alts] = LUNCH_NAMES;
+  const mealBlock = page.getByRole('region', {
+    name: DAILY_LUCK_TEXTS.meal.titles.lunch,
+  });
+  await expect(
+    mealBlock.getByText(`${DAILY_LUCK_TEXTS.meal.primary}${main}`, {
+      exact: true,
+    })
+  ).toBeVisible();
+  await expect(
+    mealBlock.getByText(
+      `${DAILY_LUCK_TEXTS.meal.alternative}${alts.join(DAILY_LUCK_TEXTS.meal.separator)}`,
+      { exact: true }
+    )
+  ).toBeVisible();
   await expect(page.getByText(DAILY_LUCK_TEXTS.meal.note)).toBeVisible();
   await expect(
     page.getByRole('link', { name: DAILY_LUCK_TEXTS.meal.link })
@@ -174,6 +196,12 @@ test('AC-1, 2: 카드 화면 대표 흐름(타로 미뽑기 -> 뽑은 뒤 복원
   const buf = readFileSync((await (await download).path()) as string);
   expect(buf.length).toBeGreaterThan(0);
   expect(buf.subarray(1, 4).toString('ascii')).toBe('PNG');
+  // 이미지 메뉴 영역: 칩 3개(화면 밖 카드)
+  for (const name of LUNCH_NAMES) {
+    await expect(
+      page.locator('li').filter({ hasText: new RegExp(`^${name}$`) })
+    ).toHaveCount(1);
+  }
 
   // 선택값은 저장하지 않는다: 새 키는 타로 키 하나와 기존 동의 키뿐
   const after = await storageSnapshot(page);
@@ -297,7 +325,10 @@ test('AC-10, 11 / home-no-son AC-1: 홈 요약 카드의 7일 줄·다음 줄·�
   await declineCookies(page);
   await expect(card.getByText(/^2026년 11월 30일/)).toBeVisible();
   await expect(
-    card.getByText(DAILY_LUCK_TEXTS.meal.titles.lunch)
+    card.getByText(
+      `${DAILY_LUCK_TEXTS.meal.titles.lunch} ${DAILY_LUCK_TEXTS.meal.candidates}: ${LUNCH_NAMES.join(DAILY_LUCK_TEXTS.meal.separator)}`,
+      { exact: true }
+    )
   ).toBeVisible();
 
   // 입력·공유 없음

@@ -163,6 +163,33 @@ export function pickDailyLuckMeal(
   return pickMealMenu(candidates, null, (max) => Math.floor(rng() * max));
 }
 
+const DAILY_LUCK_MEAL_PICK_COUNT = 3;
+
+/**
+ * 대표 1개와 대안 2개(최대 3개). 같은 시드 난수를 이어 뽑아 첫 번째는 pickDailyLuckMeal과 같다.
+ * 대안은 이미 뽑은 카테고리를 뺀 후보에서 뽑는다. 후보가 모자라면 있는 만큼만 돌려준다.
+ */
+export function pickDailyLuckMeals(
+  dateKey: string,
+  meal: MealKeyType
+): MealMenuType[] {
+  let pool = filterMealMenus(MEAL_MENUS[meal], {
+    categories: [],
+    broth: 'all',
+  });
+  const rng = createFortuneRng(
+    hashFortuneSeed(`${DAILY_LUCK_MEAL_SEED_PREFIX}|${dateKey}|${meal}`)
+  );
+  const picked: MealMenuType[] = [];
+  while (picked.length < DAILY_LUCK_MEAL_PICK_COUNT) {
+    const menu = pickMealMenu(pool, null, (max) => Math.floor(rng() * max));
+    if (!menu) break;
+    picked.push(menu);
+    pool = pool.filter((m) => m.category !== menu.category);
+  }
+  return picked;
+}
+
 export function buildDailyLuckTarot(
   drawn: TarotDrawnCardType
 ): DailyLuckTarotType | null {

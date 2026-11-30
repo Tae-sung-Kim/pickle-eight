@@ -12,7 +12,7 @@ import { formatDailyLuckDate } from '../../utils/daily-luck.util';
 export function DailyLuckShareCardComponent({
   body,
 }: Readonly<{ body: DailyLuckShareBodyType }>): JSX.Element {
-  const { tarot, fortune, isNoSonDay, mealKey, mealName } = body;
+  const { tarot, fortune, isNoSonDay, mealKey, mealNames } = body;
   return (
     <div
       className={cn(
@@ -53,10 +53,22 @@ export function DailyLuckShareCardComponent({
           </p>
         </div>
       ) : null}
-      {mealName ? (
-        <p className={'pt-3 text-lg leading-snug font-semibold'}>
-          {`${DAILY_LUCK_TEXTS.meal.titles[mealKey]} ${mealName}`}
-        </p>
+      {mealNames.length > 0 ? (
+        <div className={'pt-3'}>
+          <p className="text-lg leading-snug font-semibold">
+            {DAILY_LUCK_TEXTS.meal.titles[mealKey]}
+          </p>
+          <ul className="mt-1 flex flex-wrap gap-2">
+            {mealNames.map((name) => (
+              <li
+                key={name}
+                className="max-w-full truncate rounded-full border border-menu-lucky px-3 py-1 text-base leading-6 font-semibold text-menu-lucky"
+              >
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : null}
     </div>
   );

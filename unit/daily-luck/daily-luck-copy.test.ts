@@ -7,6 +7,7 @@ import {
   DAILY_LUCK_SHARE_TARGET,
   DAILY_LUCK_TEXTS,
 } from '@/features/daily-luck/constants/daily-luck.constant';
+import { pickDailyLuckMeals } from '@/features/daily-luck/utils/daily-luck.util';
 import {
   FORTUNE_FORBIDDEN_PATTERNS,
   FORTUNE_FORBIDDEN_TERMS,
@@ -86,6 +87,24 @@ describe('AC-5: daily-luck 문구 검사', () => {
         }
       }
     }
+    expect(hits, hits.join('\n')).toEqual([]);
+  });
+
+  test('meal-picks AC-6: 새 문구 4개와 홈 줄 조립 결과가 검사 대상이고 통과한다', () => {
+    const m = DAILY_LUCK_TEXTS.meal;
+    const names = pickDailyLuckMeals('2026-11-30', 'lunch').map((x) => x.name);
+    expect(names.length).toBeLessThanOrEqual(3);
+    const line = `${m.titles.lunch} ${m.candidates}: ${names.join(m.separator)}`;
+    const wheres = general.map((g) => g.where);
+    for (const k of ['candidates', 'separator', 'primary', 'alternative']) {
+      expect(
+        wheres.some((w) => w.includes(`meal.${k}`)),
+        k
+      ).toBe(true);
+    }
+    const hits = collectTexts([['HOME_LINE', { line }]]).flatMap((item) =>
+      RULES.flatMap((rule) => findForbidden(item, rule))
+    );
     expect(hits, hits.join('\n')).toEqual([]);
   });
 

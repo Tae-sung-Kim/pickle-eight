@@ -16,7 +16,7 @@ import {
   formatDailyLuckDate,
   getDailyLuckNoSon,
   getDailyLuckUpcomingNoSon,
-  pickDailyLuckMeal,
+  pickDailyLuckMeals,
 } from '../../utils/daily-luck.util';
 
 const BUTTONS = [
@@ -33,7 +33,7 @@ export function DailyLuckHomeSummaryComponent(): JSX.Element {
   const now = useDailyLuckNow();
   const dateKey = now?.dateKey ?? null;
   const noSon = dateKey ? getDailyLuckNoSon(dateKey) : null;
-  const meal = now ? pickDailyLuckMeal(now.dateKey, now.meal) : null;
+  const meals = now ? pickDailyLuckMeals(now.dateKey, now.meal) : [];
   const upcoming = dateKey ? getDailyLuckUpcomingNoSon(dateKey) : null;
 
   return (
@@ -58,12 +58,13 @@ export function DailyLuckHomeSummaryComponent(): JSX.Element {
                 ? ` · ${noSon.isNoSonDay ? DAILY_LUCK_TEXTS.noSon.yes : DAILY_LUCK_TEXTS.noSon.no}`
                 : null}
             </p>
-            {meal ? (
+            {now && meals.length > 0 ? (
               <p className="break-keep text-foreground">
                 <span className="text-menu-lucky">
-                  {now ? DAILY_LUCK_TEXTS.meal.titles[now.meal] : null}
-                </span>{' '}
-                {meal.name}
+                  {`${DAILY_LUCK_TEXTS.meal.titles[now.meal]} ${DAILY_LUCK_TEXTS.meal.candidates}`}
+                </span>
+                {': '}
+                {meals.map((m) => m.name).join(DAILY_LUCK_TEXTS.meal.separator)}
               </p>
             ) : null}
             {upcoming ? (

@@ -67,6 +67,9 @@ export const MEAL_PLACEHOLDER_IDLE_TEXT =
   '룰렛을 돌리면 오늘의 메뉴가 이곳에 나옵니다.';
 export const MEAL_PLACEHOLDER_SPINNING_TEXT = '룰렛이 도는 중입니다.';
 
+/** 결과 카드의 다른 후보 줄 앞 문구 */
+export const MEAL_ALTERNATIVES_LABEL = '다른 후보';
+
 /** 결과 알림(sr-only) 문장 */
 export function getMealResultAnnouncement(
   menuName: string,

@@ -26,6 +26,7 @@ import type {
 import {
   carryOverMealCategories,
   filterMealMenus,
+  pickMealAlternatives,
   pickMealLuckLine,
   pickMealMenu,
   toggleMealCategory,
@@ -40,6 +41,7 @@ type MealSpinStateType =
       spinId: number;
       menuId: string;
       luckLine: string;
+      altMenuIds: readonly string[];
       /** 뽑은 순간의 날씨. 이후 지역·스위치가 바뀌어도 고정 */
       weather: MealWeatherSnapshotType;
     }>
@@ -48,6 +50,7 @@ type MealSpinStateType =
       spinId: number;
       menuId: string;
       luckLine: string;
+      altMenuIds: readonly string[];
       weather: MealWeatherSnapshotType;
     }>;
 
@@ -72,6 +75,7 @@ type MealRouletteActionType =
       spinId: number;
       menuId: string;
       luckLine: string;
+      altMenuIds: readonly string[];
       weather: MealWeatherSnapshotType;
     }
   | { type: 'SPIN_END'; spinId: number };
@@ -156,6 +160,7 @@ function mealRouletteReducer(
           spinId: action.spinId,
           menuId: action.menuId,
           luckLine: action.luckLine,
+          altMenuIds: action.altMenuIds,
           weather: action.weather,
         },
         spinSeq: action.spinId,
@@ -196,6 +201,12 @@ export function useMealRoulette() {
   const doneMenuId = state.spin.status === 'done' ? state.spin.menuId : null;
   const resultMenu: MealMenuType | null =
     mealMenus.find((menu) => menu.id === doneMenuId) ?? null;
+  const alternativeMenus: readonly MealMenuType[] =
+    state.spin.status === 'done'
+      ? state.spin.altMenuIds.flatMap(
+          (id) => mealMenus.find((menu) => menu.id === id) ?? []
+        )
+      : [];
   const canSpin = candidates.length > 0 && state.spin.status !== 'spinning';
   const spinButtonLabel =
     state.spin.status === 'done'
@@ -230,11 +241,18 @@ export function useMealRoulette() {
       if (!picked) {
         return;
       }
+      const weightOf = getMealWeatherWeightOf(state.meal, weather);
       dispatch({
         type: 'SPIN_START',
         spinId: state.spinSeq + 1,
         menuId: picked.id,
         luckLine: pickMealLuckLine(state.meal, picked.category),
+        altMenuIds: pickMealAlternatives(
+          candidates,
+          picked,
+          undefined,
+          weightOf
+        ).map((menu) => menu.id),
         weather,
       });
     },
@@ -249,6 +267,7 @@ export function useMealRoulette() {
     state,
     candidates,
     resultMenu,
+    alternativeMenus,
     categoryOptions,
     mealLabel,
     luckLabel,

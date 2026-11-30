@@ -2,6 +2,7 @@ import type { JSX } from 'react';
 import { useId } from 'react';
 
 import {
+  MEAL_ALTERNATIVES_LABEL,
   MEAL_PLACEHOLDER_IDLE_TEXT,
   MEAL_PLACEHOLDER_SPINNING_TEXT,
   MEAL_RESULT_NOTICE_TEXT,
@@ -22,6 +23,8 @@ export type MealRouletteResultComponentPropsType = Readonly<{
   spinning: boolean;
   /** 뽑은 순간의 날씨. done일 때만 값, 그 밖은 null */
   weather: MealWeatherSnapshotType | null;
+  /** 결과 외 다른 후보(최대 2개). 비면 줄을 그리지 않는다 */
+  alternatives: readonly MealMenuType[];
 }>;
 
 /**
@@ -35,6 +38,7 @@ export function MealRouletteResultComponent({
   luckLine,
   spinning,
   weather,
+  alternatives,
 }: MealRouletteResultComponentPropsType): JSX.Element {
   const titleId = useId();
 
@@ -73,6 +77,16 @@ export function MealRouletteResultComponent({
           {luckLine}
         </p>
       </div>
+      {alternatives.length > 0 ? (
+        <div className="space-y-1 rounded-lg border border-border px-4 py-3">
+          <p className="text-sm font-semibold leading-6 text-menu-meal">
+            {MEAL_ALTERNATIVES_LABEL}
+          </p>
+          <p className="break-keep text-lg font-semibold leading-7 text-foreground">
+            {alternatives.map((m) => m.name).join(' · ')}
+          </p>
+        </div>
+      ) : null}
       {weather ? <MealRouletteWeatherNoteComponent weather={weather} /> : null}
       <p className="border-t border-border pt-4 text-sm leading-6 text-muted-foreground">
         {MEAL_RESULT_NOTICE_TEXT}

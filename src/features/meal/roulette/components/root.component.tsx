@@ -38,6 +38,7 @@ export function MealRouletteComponent(): JSX.Element {
     state,
     candidates,
     resultMenu,
+    alternativeMenus,
     categoryOptions,
     mealLabel,
     luckLabel,
@@ -214,6 +215,7 @@ export function MealRouletteComponent(): JSX.Element {
             luckLine={luckLine}
             spinning={spinning}
             weather={state.spin.status === 'done' ? state.spin.weather : null}
+            alternatives={alternativeMenus}
           />
           {resultMenu && shareCard ? (
             <SharePanelComponent

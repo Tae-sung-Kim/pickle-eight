@@ -20,7 +20,7 @@ import {
   buildDailyLuckTarot,
   formatDailyLuckDate,
   getDailyLuckNoSon,
-  pickDailyLuckMeal,
+  pickDailyLuckMeals,
 } from '../../utils/daily-luck.util';
 import { DailyLuckFortuneBlockComponent } from './fortune-block.component';
 import { DailyLuckMealBlockComponent } from './meal-block.component';
@@ -55,8 +55,9 @@ export function DailyLuckCardComponent(): JSX.Element {
     () => (dateKey ? getDailyLuckNoSon(dateKey) : null),
     [dateKey]
   );
-  const meal = useMemo(
-    () => (now ? pickDailyLuckMeal(now.dateKey, now.meal) : null),
+  const mealNames = useMemo(
+    () =>
+      now ? pickDailyLuckMeals(now.dateKey, now.meal).map((m) => m.name) : [],
     [now]
   );
   const fortune = useMemo(
@@ -74,7 +75,7 @@ export function DailyLuckCardComponent(): JSX.Element {
           fortune: status === 'granted' ? fortune : null,
           isNoSonDay: noSon ? noSon.isNoSonDay : null,
           mealKey: now?.meal ?? 'lunch',
-          mealName: meal?.name ?? null,
+          mealNames,
         }
       : null;
 
@@ -119,7 +120,7 @@ export function DailyLuckCardComponent(): JSX.Element {
         <DailyLuckMealBlockComponent
           isLoading={!dateKey}
           mealKey={now?.meal ?? null}
-          mealName={meal?.name ?? null}
+          mealNames={mealNames}
         />
         <p className="border-t border-border pt-4 text-sm leading-6 break-keep text-muted-foreground">
           {DAILY_LUCK_NOTICE}

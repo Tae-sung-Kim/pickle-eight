@@ -34,5 +34,6 @@ export type DailyLuckShareBodyType = Readonly<{
   isNoSonDay: boolean | null;
   /** 보이는 끼니(한국 시간 시각대) */
   mealKey: MealKeyType;
-  mealName: string | null;
+  /** 대표 1개 + 대안 최대 2개. 후보가 없으면 빈 배열 */
+  mealNames: readonly string[];
 }>;

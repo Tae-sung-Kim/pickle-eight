@@ -63,6 +63,32 @@ export function pickMealMenu(
   return null;
 }
 
+/**
+ * 결과 메뉴 외의 다른 후보를 최대 2개 뽑는다. 결과와 다르고 서로 다른 카테고리만(결과 카테고리 제외).
+ * 후보가 모자라면 있는 만큼, 없으면 빈 배열. 가중치는 pickMealMenu와 같다.
+ */
+export function pickMealAlternatives(
+  candidates: readonly MealMenuType[],
+  picked: MealMenuType,
+  randomInt: RandomIntFnType = secureRandomInt,
+  weightOf: (menu: MealMenuType) => number = () => 1
+): readonly MealMenuType[] {
+  const result: MealMenuType[] = [];
+  const used = new Set<string>([picked.category]);
+  for (let i = 0; i < 2; i++) {
+    const pool = candidates.filter(
+      (m) => m.id !== picked.id && !used.has(m.category)
+    );
+    const alt = pickMealMenu(pool, null, randomInt, weightOf);
+    if (!alt) {
+      break;
+    }
+    result.push(alt);
+    used.add(alt.category);
+  }
+  return result;
+}
+
 /** 끼니와 카테고리의 운세 문구 중 하나를 같은 확률로 고른다. 문구가 없으면 빈 문자열 */
 export function pickMealLuckLine(
   meal: MealKeyType,
