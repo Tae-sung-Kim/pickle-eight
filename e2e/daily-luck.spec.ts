@@ -101,7 +101,7 @@ test('AC-1, 2: 카드 화면 대표 흐름(타로 미뽑기 -> 뽑은 뒤 복원
   });
   const tarotName = tarotBlock.locator('p').first();
   await expect(tarotName).toContainText(/정방향|역방향/);
-  const drawnName = await tarotName.innerText();
+  const drawnName = (await tarotName.textContent()) ?? '';
   await page.reload();
   await waitForHydration(page);
   await expect(
@@ -149,10 +149,10 @@ test('AC-1, 2: 카드 화면 대표 흐름(타로 미뽑기 -> 뽑은 뒤 복원
     page.getByText(FORTUNE.luckyColor, { exact: true })
   ).toBeVisible();
   const numbers = (
-    await page
+    (await page
       .locator('dt', { hasText: FORTUNE.luckyNumbers })
       .locator('xpath=following-sibling::dd')
-      .innerText()
+      .textContent()) ?? ''
   )
     .split(',')
     .map((s) => Number(s.trim()));
