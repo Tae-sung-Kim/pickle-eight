@@ -9,7 +9,7 @@ import { collectTexts } from '../helpers/copy-check.util';
 
 // 고지의 부정 문장 허용
 const ALLOWED_SENTENCES = ['어떤 결과도 보장하지 않습니다'];
-// "복"이 단어 일부에 걸리는 오탐 허용 (docs/no-son-days/copy-log.md)
+// "복"이 단어 일부에 걸리는 오탐 허용 (docs/archive/no-son-days/copy-log.md)
 const BOK_COMPOUND_OK = /복(잡|사|원|구|수|습|귀|합)|(반|중|회|왕)복/;
 
 function strip(text: string): string {

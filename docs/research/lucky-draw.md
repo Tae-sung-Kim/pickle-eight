@@ -183,7 +183,7 @@
 
 ### 8-1. 공용 돌림판 `src/components/common/roulette.component.tsx`
 
-현재 워킹 트리에 변경이 있어 커밋된 기준과 다르다(git 상태: 해당 파일과 `src/types/roulette.type.ts`가 수정됨, `unit/shared/roulette.test.ts`와 `docs/roulette-common/`이 새 파일). 기획 시작 전에 API가 확정되었는지 확인한다.
+현재 워킹 트리에 변경이 있어 커밋된 기준과 다르다(git 상태: 해당 파일과 `src/types/roulette.type.ts`가 수정됨, `unit/shared/roulette.test.ts`와 `docs/archive/roulette-common/`이 새 파일). 기획 시작 전에 API가 확정되었는지 확인한다.
 
 현재 API 요약(코드 주석 기준):
 

@@ -2,7 +2,7 @@
 
 작성일: 2026-11-26
 작성: planner
-입력: `docs/share/plan.md`(법적 요구사항, 열린 질문 23), `docs/share-phase2/plan.md`(카드 내용 표, AC 구조), `docs/conventions/seo.md`, `src/features/tarot/shared/components/tarot-card.component.tsx`, `src/features/tarot/constants/tarot-notice.constant.ts`, `src/features/tarot/constants/tarot-copy-rule.constant.ts`, `src/features/tarot/constants/tarot-safety.constant.ts`, `docs/archive/tarot/design.md` 6.2·7.1·4.1·15장, `THIRD_PARTY_NOTICES.md` 41~46행, `COMPLIANCE.md` 11장(Disclaimers), `docs/TODO.md` 9~11번
+입력: `docs/share/plan.md`(법적 요구사항, 열린 질문 23), `docs/archive/share-phase2/plan.md`(카드 내용 표, AC 구조), `docs/conventions/seo.md`, `src/features/tarot/shared/components/tarot-card.component.tsx`, `src/features/tarot/constants/tarot-notice.constant.ts`, `src/features/tarot/constants/tarot-copy-rule.constant.ts`, `src/features/tarot/constants/tarot-safety.constant.ts`, `docs/archive/tarot/design.md` 6.2·7.1·4.1·15장, `THIRD_PARTY_NOTICES.md` 41~46행, `COMPLIANCE.md` 11장(Disclaimers), `docs/TODO.md` 9~11번
 구현 위치(1·2차 공통, 설계 참고용): `src/components/share/`(카드 틀, 버튼 패널, 미리보기, 안내), `src/lib/share.ts`, `src/lib/share-capture.ts`, `src/lib/share-env.ts`
 사용자 결정(2026-11-26): 타로 그림을 다시 그리지 않고 타로 공유를 추가한다. 그림 권리 문제는 "그림 위험 재점검" 절에서 사용자가 눈으로 확인하고, 닮았다고 판단되면 별도 재제작 작업으로 분리한다. 이번 범위에 재제작을 넣지 않는다.
 

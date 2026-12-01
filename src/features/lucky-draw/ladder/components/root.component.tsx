@@ -10,9 +10,11 @@ import {
   useRef,
   useState,
 } from 'react';
+import { DisclaimerNoticeComponent } from '@/components/common/disclaimer-notice.component';
 import { StatusComponent } from '@/components/common/status.component';
 import { ShareCardHostComponent } from '@/components/share/share-card-host.component';
 import { SharePanelComponent } from '@/components/share/share-panel.component';
+import { LUCKY_DRAW_RESULT_NOTICE_TEXT } from '@/features/lucky-draw/constants/lucky-draw-notice.constant';
 import { cn } from '@/lib/utils';
 import {
   LUCKY_DRAW_LADDER_RULE,
@@ -20,7 +22,6 @@ import {
 } from '../../constants/lucky-draw-limit.constant';
 import { LUCKY_DRAW_INPUT_NOTICE_TEXT } from '../../constants/lucky-draw-notice.constant';
 import { LuckyDrawLinesInputComponent } from '../../shared/components/lines-input.component';
-import { LuckyDrawResultNoticeComponent } from '../../shared/components/result-notice.component';
 import { LuckyDrawRevealModeComponent } from '../../shared/components/reveal-mode.component';
 import { LuckyDrawShareOptionsComponent } from '../../shared/components/share-options.component';
 import { LuckyDrawToolNavComponent } from '../../shared/components/tool-nav.component';
@@ -401,7 +402,10 @@ export function LuckyDrawLadderRootComponent(): JSX.Element {
           </section>
         ) : null}
 
-        <LuckyDrawResultNoticeComponent />
+        <DisclaimerNoticeComponent
+          text={LUCKY_DRAW_RESULT_NOTICE_TEXT}
+          className="text-foreground"
+        />
       </div>
     </MotionConfig>
   );

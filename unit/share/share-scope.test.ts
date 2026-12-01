@@ -54,9 +54,8 @@ describe('AC-10, 15: 공유 범위', () => {
     }
   });
 
-  it('html-to-image import는 share-capture.ts와 use-capture.hook.ts뿐', () => {
+  it('html-to-image import는 share-capture.ts뿐', () => {
     expect(withText(/from ['"]html-to-image['"]/).sort()).toEqual([
-      'src/hooks/use-capture.hook.ts',
       'src/lib/share-capture.ts',
     ]);
   });

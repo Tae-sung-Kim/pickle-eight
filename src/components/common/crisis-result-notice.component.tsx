@@ -6,22 +6,21 @@ import {
   CRISIS_PHONES,
   CRISIS_RESULT_LINE,
 } from '@/constants/crisis-phone.constant';
-import { TAROT_RESULT_DISCLAIMER_TEXT } from '@/features/tarot/constants/tarot-notice.constant';
 
 /**
- * TarotResultNoticeComponent
- * - 결과 하단 면책 + 상담전화 5개. 뽑기 전에도 항상 렌더링한다. 서버 컴포넌트.
- * - 터치 상태는 tel: 링크, PC 상태((hover: hover) and (pointer: fine))는 링크 없는 글자.
+ * CrisisResultNoticeComponent
+ * - 결과 하단 면책(text) + 상담전화 5곳. 동의 전·이용 불가·연령 안내 상태에서도 항상 렌더링한다. 서버 컴포넌트.
+ * - 터치 상태는 tel: 링크, PC 상태((hover: hover) and (pointer: fine))는 링크 없는 글자(D15, 8.4).
  *   두 쪽 높이가 같게(min-h-11 py-1) 둬서 상태가 바뀌어도 위치가 흔들리지 않는다.
  */
-export function TarotResultNoticeComponent(): JSX.Element {
+export function CrisisResultNoticeComponent({
+  text,
+}: Readonly<{ text: string }>): JSX.Element {
   const lineId = useId();
 
   return (
     <section className="space-y-3 rounded-panel border border-border bg-background p-4 text-sm leading-6 sm:p-5">
-      <p className="text-muted-foreground break-keep">
-        {TAROT_RESULT_DISCLAIMER_TEXT}
-      </p>
+      <p className="text-muted-foreground break-keep">{text}</p>
       <div className="space-y-2 border-t border-border pt-3">
         <p
           id={lineId}

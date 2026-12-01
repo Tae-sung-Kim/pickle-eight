@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
+import { DisclaimerNoticeComponent } from '@/components/common/disclaimer-notice.component';
 import { FaqComponent } from '@/components/common/faq.component';
 import { NoscriptNoticeComponent } from '@/components/common/noscript-notice.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
@@ -8,6 +8,7 @@ import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { DREAM_HUB_FAQ } from '@/features/dream/constants/dream-faq.constant';
 import {
+  DREAM_DISCLAIMER_TEXT,
   DREAM_HUB_DESCRIPTION,
   DREAM_SEARCH_NOSCRIPT_TEXT,
 } from '@/features/dream/constants/dream-notice.constant';
@@ -21,7 +22,6 @@ import { DreamHubComponent } from '@/features/dream/hub/components/root.componen
 import { DreamBasisNoticeComponent } from '@/features/dream/shared/components/basis-notice.component';
 import { DreamBreadcrumbComponent } from '@/features/dream/shared/components/breadcrumb.component';
 import { DreamCrisisPhonesComponent } from '@/features/dream/shared/components/crisis-phones.component';
-import { DreamDisclaimerNoticeComponent } from '@/features/dream/shared/components/disclaimer-notice.component';
 import {
   buildDreamHubGroups,
   buildDreamSearchItems,
@@ -73,7 +73,10 @@ export default function DreamHubPage() {
             title={DREAM_HUB_SEO.heading}
             description={DREAM_HUB_DESCRIPTION}
           />
-          <DreamDisclaimerNoticeComponent />
+          <DisclaimerNoticeComponent
+            text={DREAM_DISCLAIMER_TEXT}
+            align="left"
+          />
           <NoscriptNoticeComponent
             text={DREAM_SEARCH_NOSCRIPT_TEXT}
             className="mx-auto max-w-2xl"

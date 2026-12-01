@@ -1,13 +1,18 @@
 import type { Metadata } from 'next';
-
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
+import { CrisisResultNoticeComponent } from '@/components/common/crisis-result-notice.component';
+import { DisclaimerNoticeComponent } from '@/components/common/disclaimer-notice.component';
 import { FaqComponent } from '@/components/common/faq.component';
 import { NoscriptNoticeComponent } from '@/components/common/noscript-notice.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { TAROT_DAILY_FAQ } from '@/features/tarot/constants/tarot-faq.constant';
-import { TAROT_NOSCRIPT_NOTICE } from '@/features/tarot/constants/tarot-notice.constant';
+import {
+  TAROT_DISCLAIMER_TEXT,
+  TAROT_NOSCRIPT_NOTICE,
+  TAROT_RESULT_DISCLAIMER_TEXT,
+} from '@/features/tarot/constants/tarot-notice.constant';
 import {
   TAROT_BREADCRUMB_GROUP,
   TAROT_DAILY_SEO,
@@ -16,8 +21,6 @@ import { TarotDailyGuideComponent } from '@/features/tarot/daily/components/guid
 import { TarotDailyComponent } from '@/features/tarot/daily/components/root.component';
 import { TarotDailyStorageNoticeComponent } from '@/features/tarot/daily/components/storage-notice.component';
 import { TarotDetailNoticeComponent } from '@/features/tarot/shared/components/detail-notice.component';
-import { TarotDisclaimerNoticeComponent } from '@/features/tarot/shared/components/disclaimer-notice.component';
-import { TarotResultNoticeComponent } from '@/features/tarot/shared/components/result-notice.component';
 import {
   buildMetadata,
   canonicalUrl,
@@ -62,7 +65,10 @@ export default function TarotDailyPage() {
             title={TAROT_DAILY_SEO.heading}
             description={TAROT_DAILY_SEO.headerDescription}
           />
-          <TarotDisclaimerNoticeComponent />
+          <DisclaimerNoticeComponent
+            text={TAROT_DISCLAIMER_TEXT}
+            align="center"
+          />
           <TarotDailyStorageNoticeComponent />
           <NoscriptNoticeComponent
             text={TAROT_NOSCRIPT_NOTICE}
@@ -71,7 +77,7 @@ export default function TarotDailyPage() {
         </div>
 
         <TarotDailyComponent />
-        <TarotResultNoticeComponent />
+        <CrisisResultNoticeComponent text={TAROT_RESULT_DISCLAIMER_TEXT} />
         <TarotDailyGuideComponent />
         <FaqComponent items={TAROT_DAILY_FAQ} />
         <TarotDetailNoticeComponent />

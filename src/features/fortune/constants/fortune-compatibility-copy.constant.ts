@@ -4,7 +4,7 @@ import type {
 } from '@/features/fortune/types/fortune-compatibility.type';
 
 /**
- * 관계 유형 문단. 전체 키를 강제한다. 작성 이력은 docs/compatibility/copy-log.md에만 둔다.
+ * 관계 유형 문단. 전체 키를 강제한다. 작성 이력은 docs/archive/compatibility/copy-log.md에만 둔다.
  */
 
 /** 띠 관계 유형 문단 */

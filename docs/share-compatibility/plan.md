@@ -2,7 +2,7 @@
 
 작성일: 2026-11-26
 작성: planner
-입력: `docs/share-phase2/plan.md`(위치·동작 기준, 공유 버튼과 카드 공통 규칙), `docs/share/plan.md`(궁합 행 41행 근처, 카드 내용 80행, 법적 요구사항 178·188행), `docs/TODO.md` 29번(공유 후속), 궁합 코드 확인(`fortune-compatibility-share.constant.ts`, `fortune-compatibility-copy-rule.constant.ts`, `fortune-compatibility-notice.constant.ts`, `compatibility-result.component.tsx`, `fortune-compatibility-copy.constant.ts`), `COMPLIANCE.md` 11장(Disclaimers, 궁합 고지 기준 없음. 오락 고지 형식만 참고)
+입력: `docs/archive/share-phase2/plan.md`(위치·동작 기준, 공유 버튼과 카드 공통 규칙), `docs/share/plan.md`(궁합 행 41행 근처, 카드 내용 80행, 법적 요구사항 178·188행), `docs/TODO.md` 29번(공유 후속), 궁합 코드 확인(`fortune-compatibility-share.constant.ts`, `fortune-compatibility-copy-rule.constant.ts`, `fortune-compatibility-notice.constant.ts`, `compatibility-result.component.tsx`, `fortune-compatibility-copy.constant.ts`), `COMPLIANCE.md` 11장(Disclaimers, 궁합 고지 기준 없음. 오락 고지 형식만 참고)
 사용자 확정(2026-11-26): 새로 만들지 않고 있는 카드·상수를 띠 궁합(`/fortune/compatibility/tti`)과 별자리 궁합(`/fortune/compatibility/star-sign`) 결과 화면 아래에 연결만 한다. 위치와 동작은 2차 운세 공유와 같다. 설계·UI/UX 단계는 생략한다.
 
 ## 목표
@@ -72,7 +72,7 @@
   - 이 문구에는 "보장"이 없어 운세 금지어 규칙에 걸리지 않는다.
   - 결과 화면의 기존 고지(궁합 결과 하단 오락 고지, 면책, 연령 고지)는 그대로 둔다.
 - 상업적 이용: 광고 요소, 광고 링크, 로고, 새 글꼴을 넣지 않는다. 그래서 `DEPENDENCY_LICENSES.md`와 `THIRD_PARTY_NOTICES.md`는 바뀌지 않는다.
-- 문구 권리: 한 줄 요약은 궁합 문구 풀(AI 작성, PM 검수, `docs/compatibility/copy-log.md`)에서 가져온다. "AI 문구 권리"는 2026-11-24 위험 수용 기록에 있다. 별도 조치는 없다.
+- 문구 권리: 한 줄 요약은 궁합 문구 풀(AI 작성, PM 검수, `docs/archive/compatibility/copy-log.md`)에서 가져온다. "AI 문구 권리"는 2026-11-24 위험 수용 기록에 있다. 별도 조치는 없다.
 
 ## 열린 질문
 

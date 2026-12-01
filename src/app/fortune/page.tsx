@@ -1,11 +1,16 @@
 import type { Metadata } from 'next';
-
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
+import { CrisisResultNoticeComponent } from '@/components/common/crisis-result-notice.component';
+import { DisclaimerNoticeComponent } from '@/components/common/disclaimer-notice.component';
 import { FaqComponent } from '@/components/common/faq.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { FORTUNE_HUB_FAQ } from '@/features/fortune/constants/fortune-faq.constant';
+import {
+  FORTUNE_DISCLAIMER_TEXT,
+  FORTUNE_RESULT_DISCLAIMER_TEXT,
+} from '@/features/fortune/constants/fortune-notice.constant';
 import {
   FORTUNE_BREADCRUMB_GROUP,
   FORTUNE_HUB_SEO,
@@ -15,8 +20,6 @@ import {
   getFortuneHubItems,
 } from '@/features/fortune/hub/components/root.component';
 import { FortuneDetailNoticeComponent } from '@/features/fortune/shared/components/detail-notice.component';
-import { FortuneDisclaimerNoticeComponent } from '@/features/fortune/shared/components/disclaimer-notice.component';
-import { FortuneResultNoticeComponent } from '@/features/fortune/shared/components/result-notice.component';
 import {
   buildMetadata,
   canonicalUrl,
@@ -72,12 +75,15 @@ export default function FortuneHubPage() {
             title={FORTUNE_HUB_SEO.heading}
             description={FORTUNE_HUB_SEO.headerDescription}
           />
-          <FortuneDisclaimerNoticeComponent />
+          <DisclaimerNoticeComponent
+            text={FORTUNE_DISCLAIMER_TEXT}
+            align="center"
+          />
         </div>
 
         <FortuneHubComponent />
         <FaqComponent items={FORTUNE_HUB_FAQ} />
-        <FortuneResultNoticeComponent />
+        <CrisisResultNoticeComponent text={FORTUNE_RESULT_DISCLAIMER_TEXT} />
         <FortuneDetailNoticeComponent />
       </div>
     </ContentWrapperComponent>

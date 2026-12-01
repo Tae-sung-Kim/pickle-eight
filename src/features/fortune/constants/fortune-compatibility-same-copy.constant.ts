@@ -5,7 +5,7 @@ import type {
 
 /**
  * 같은 띠, 같은 별자리 전용 문단. 클라이언트 결과 화면에서만 import한다.
- * 전체 키를 강제한다. 작성 이력은 docs/compatibility/copy-log.md에만 둔다.
+ * 전체 키를 강제한다. 작성 이력은 docs/archive/compatibility/copy-log.md에만 둔다.
  */
 
 /** 같은 띠 전용 문단 */

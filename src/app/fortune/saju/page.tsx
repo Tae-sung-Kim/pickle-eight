@@ -1,13 +1,18 @@
 import type { Metadata } from 'next';
-
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
+import { CrisisResultNoticeComponent } from '@/components/common/crisis-result-notice.component';
+import { DisclaimerNoticeComponent } from '@/components/common/disclaimer-notice.component';
 import { FaqComponent } from '@/components/common/faq.component';
 import { NoscriptNoticeComponent } from '@/components/common/noscript-notice.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { FORTUNE_SAJU_FAQ } from '@/features/fortune/constants/fortune-faq.constant';
-import { FORTUNE_NOSCRIPT_NOTICE } from '@/features/fortune/constants/fortune-notice.constant';
+import {
+  FORTUNE_DISCLAIMER_TEXT,
+  FORTUNE_NOSCRIPT_NOTICE,
+  FORTUNE_RESULT_DISCLAIMER_TEXT,
+} from '@/features/fortune/constants/fortune-notice.constant';
 import { FORTUNE_SAJU_CALC_BASIS_ANCHOR_ID } from '@/features/fortune/constants/fortune-saju-view.constant';
 import {
   FORTUNE_BREADCRUMB_GROUP,
@@ -18,9 +23,7 @@ import { FortuneSajuComponent } from '@/features/fortune/saju/components/root.co
 import { FortuneCalcBasisComponent } from '@/features/fortune/shared/components/calc-basis.component';
 import { FortuneConsentResetComponent } from '@/features/fortune/shared/components/consent-reset.component';
 import { FortuneDetailNoticeComponent } from '@/features/fortune/shared/components/detail-notice.component';
-import { FortuneDisclaimerNoticeComponent } from '@/features/fortune/shared/components/disclaimer-notice.component';
 import { FortuneInputNoticeComponent } from '@/features/fortune/shared/components/input-notice.component';
-import { FortuneResultNoticeComponent } from '@/features/fortune/shared/components/result-notice.component';
 import {
   buildMetadata,
   canonicalUrl,
@@ -65,7 +68,10 @@ export default function FortuneSajuPage() {
             title={FORTUNE_SAJU_SEO.heading}
             description={FORTUNE_SAJU_SEO.headerDescription}
           />
-          <FortuneDisclaimerNoticeComponent />
+          <DisclaimerNoticeComponent
+            text={FORTUNE_DISCLAIMER_TEXT}
+            align="center"
+          />
           <FortuneInputNoticeComponent />
           <NoscriptNoticeComponent
             text={FORTUNE_NOSCRIPT_NOTICE}
@@ -74,7 +80,7 @@ export default function FortuneSajuPage() {
         </div>
 
         <FortuneSajuComponent />
-        <FortuneResultNoticeComponent />
+        <CrisisResultNoticeComponent text={FORTUNE_RESULT_DISCLAIMER_TEXT} />
         <FortuneSajuGuideComponent />
         <div id={FORTUNE_SAJU_CALC_BASIS_ANCHOR_ID} className="scroll-mt-20">
           <FortuneCalcBasisComponent

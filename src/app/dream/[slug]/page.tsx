@@ -1,13 +1,16 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
+import { DisclaimerNoticeComponent } from '@/components/common/disclaimer-notice.component';
 import { ResultNextLinksComponent } from '@/components/common/result-next-links.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { DREAM_CATEGORIES } from '@/features/dream/constants/dream-category.constant';
-import { DREAM_TOPIC_DESCRIPTION_TEMPLATE } from '@/features/dream/constants/dream-notice.constant';
+import {
+  DREAM_DISCLAIMER_TEXT,
+  DREAM_TOPIC_DESCRIPTION_TEMPLATE,
+} from '@/features/dream/constants/dream-notice.constant';
 import { DREAM_HUB_PATH } from '@/features/dream/constants/dream-route.constant';
 import {
   DREAM_BREADCRUMB_GROUP,
@@ -17,7 +20,6 @@ import { DREAM_TOPICS } from '@/features/dream/constants/dream-topics.constant';
 import { DreamBottomNoticeComponent } from '@/features/dream/shared/components/bottom-notice.component';
 import { DreamBreadcrumbComponent } from '@/features/dream/shared/components/breadcrumb.component';
 import { DreamCrisisPhonesComponent } from '@/features/dream/shared/components/crisis-phones.component';
-import { DreamDisclaimerNoticeComponent } from '@/features/dream/shared/components/disclaimer-notice.component';
 import { DreamTopicBackLinkComponent } from '@/features/dream/topic/components/back-link.component';
 import { DreamTopicComponent } from '@/features/dream/topic/components/root.component';
 import {
@@ -100,7 +102,10 @@ export default async function DreamTopicPage({
             title={`${topic.keywordName} 해몽`}
             description={description}
           />
-          <DreamDisclaimerNoticeComponent />
+          <DisclaimerNoticeComponent
+            text={DREAM_DISCLAIMER_TEXT}
+            align="left"
+          />
         </div>
 
         <DreamTopicComponent topic={topic} relatedTopics={relatedTopics} />

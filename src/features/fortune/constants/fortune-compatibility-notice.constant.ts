@@ -8,7 +8,7 @@ import type {
 /**
  * 궁합 고정 문구 초안 (합니다체). CP-2 승인 전에는 화면에 연결하지 않는다.
  * 운세 승인 문구(fortune-notice.constant.ts)는 바꾸지 않고 재사용만 한다.
- * 상담전화 안내는 넣지 않는다. 작성 기록은 docs/compatibility/copy-log.md에만 둔다.
+ * 상담전화 안내는 넣지 않는다. 작성 기록은 docs/archive/compatibility/copy-log.md에만 둔다.
  */
 
 /** 상시 면책에 더하는 궁합 문장 (확정 답변 15번) */
