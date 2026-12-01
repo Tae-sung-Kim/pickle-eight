@@ -16,6 +16,7 @@ import type {
   NoSonMonthCursorType,
   NoSonMonthType,
   NoSonTodayStatusType,
+  NoSonUpcomingDaysType,
   NoSonYearType,
 } from '../types/no-son-days.type';
 
@@ -143,6 +144,23 @@ export function getNoSonTodayStatus(
     }
   }
   return { kind: 'in-range', today: todayInfo, next: null };
+}
+
+/** 기준일(포함) 이후 손 없는 날 count개. 범위 끝에서 모자라면 isRangeEnd */
+export function getUpcomingNoSonDays(
+  from: CalendarYmdType,
+  count: number
+): NoSonUpcomingDaysType {
+  const days: NoSonDayInfoType[] = [];
+  for (
+    let jdn = Math.max(toJulianDayNumber(from), RANGE_START_JDN);
+    jdn <= RANGE_END_JDN && days.length < count;
+    jdn += 1
+  ) {
+    const info = infoFromJdn(jdn);
+    if (info?.isNoSonDay) days.push(info);
+  }
+  return { days, isRangeEnd: days.length < count };
 }
 
 /** 허브 달력의 처음 달. 항상 표시 범위 안의 커서를 돌려준다 */

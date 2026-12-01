@@ -27,3 +27,15 @@ export type LunarDateType = Readonly<{
   day: number;
   isLeapMonth: boolean;
 }>;
+
+/** 음력 → 양력 변환 결과. 던지지 않고 오류 코드로 돌려준다 */
+export type LunarToSolarResultType =
+  | Readonly<{ ok: true; solar: CalendarYmdType }>
+  | Readonly<{
+      ok: false;
+      error:
+        | 'out-of-table'
+        | 'invalid-date'
+        | 'lunar-no-leap'
+        | 'lunar-invalid-day';
+    }>;

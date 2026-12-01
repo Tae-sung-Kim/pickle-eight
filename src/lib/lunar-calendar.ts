@@ -3,6 +3,7 @@ import { fromJulianDayNumber, toJulianDayNumber } from '@/lib/date';
 import type {
   CalendarYmdType,
   LunarDateType,
+  LunarToSolarResultType,
   LunarYearType,
 } from '@/types/calendar.type';
 
@@ -70,4 +71,50 @@ export function convertSolarToLunar(
     }
   }
   return null;
+}
+
+/**
+ * 음력 → 양력. 윤달은 같은 번호 평달 바로 뒤에 온다. 던지지 않는다.
+ * 판정 순서: 표 범위 → 달·일 형식(invalid-date) → 윤달 존재(lunar-no-leap) → 일 범위(lunar-invalid-day)
+ */
+export function convertLunarToSolar(
+  lunar: LunarDateType
+): LunarToSolarResultType {
+  const { year, month, day, isLeapMonth } = lunar;
+  const row = findLunarYearRow(year);
+  if (!row) {
+    return { ok: false, error: 'out-of-table' };
+  }
+  if (
+    !Number.isInteger(month) ||
+    !Number.isInteger(day) ||
+    month < 1 ||
+    month > MONTH_COUNT ||
+    day < 1
+  ) {
+    return { ok: false, error: 'invalid-date' };
+  }
+  if (isLeapMonth && row.leapMonth !== month) {
+    return { ok: false, error: 'lunar-no-leap' };
+  }
+  if (day > readLunarMonthLength(row, month, isLeapMonth)) {
+    return { ok: false, error: 'lunar-invalid-day' };
+  }
+
+  let offsetDays = 0;
+  for (let m = 1; m < month; m += 1) {
+    offsetDays += readLunarMonthLength(row, m, false);
+    if (row.leapMonth === m) {
+      offsetDays += readLunarMonthLength(row, m, true);
+    }
+  }
+  if (isLeapMonth) {
+    offsetDays += readLunarMonthLength(row, month, false);
+  }
+  offsetDays += day - 1;
+
+  return {
+    ok: true,
+    solar: fromJulianDayNumber(newYearJdn(row) + offsetDays),
+  };
 }

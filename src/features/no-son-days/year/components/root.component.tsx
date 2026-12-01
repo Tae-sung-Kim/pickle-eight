@@ -1,6 +1,10 @@
 import Link from 'next/link';
 import { CollapsibleComponent } from '@/components/common/collapsible.component';
-import { NO_SON_DAYS_HUB_PATH } from '@/features/no-son-days/constants/no-son-days-route.constant';
+import { NO_SON_DAYS_MOVING } from '@/features/no-son-days/constants/no-son-days-moving.constant';
+import {
+  NO_SON_DAYS_HUB_PATH,
+  NO_SON_DAYS_MOVING_PATH,
+} from '@/features/no-son-days/constants/no-son-days-route.constant';
 import { NO_SON_DAYS_VIEW } from '@/features/no-son-days/constants/no-son-days-view.constant';
 import { NoSonDaysBottomNoticeComponent } from '@/features/no-son-days/shared/components/bottom-notice.component';
 import { NoSonDaysCalendarComponent } from '@/features/no-son-days/shared/components/calendar.component';
@@ -39,6 +43,12 @@ export function NoSonDaysYearComponent({ year }: NoSonDaysYearPropsType) {
           className="text-sm font-medium text-primary underline-offset-4 hover:underline"
         >
           {NO_SON_DAYS_VIEW.backToHub}
+        </Link>
+        <Link
+          href={NO_SON_DAYS_MOVING_PATH}
+          className="ml-4 text-sm font-medium text-primary underline-offset-4 hover:underline"
+        >
+          {NO_SON_DAYS_MOVING.view.link}
         </Link>
       </div>
 

@@ -1,13 +1,13 @@
 'use client';
 
 import { NoSonDaysCalendarComponent } from '@/features/no-son-days/shared/components/calendar.component';
+import { useKoreaToday } from '@/features/no-son-days/shared/hooks/use-korea-today.hook';
 import {
   getNoSonInitialMonth,
   getNoSonTodayStatus,
 } from '@/features/no-son-days/utils/no-son-days.util';
 import { toDateKey } from '@/lib/date';
 import type { CalendarYmdType } from '@/types/calendar.type';
-import { useKoreaToday } from '../hooks/use-korea-today.hook';
 import { NoSonDaysHubTodayStatusComponent } from './today-status.component';
 
 type NoSonDaysHubTodayCalendarPropsType = Readonly<{

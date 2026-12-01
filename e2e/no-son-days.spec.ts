@@ -231,9 +231,73 @@ for (const width of [1024, 1280]) {
     for (const b of boxes) expect(b.x + b.width).toBeLessThanOrEqual(width);
     const headerBox = await header.boundingBox();
     expect(headerBox?.height ?? 0).toBeLessThanOrEqual(65);
-    await expect(
-      header.getByRole('link', { name: '손 없는 날' })
-    ).toBeVisible();
+    await expect(header.getByRole('link', { name: '날짜·달력' })).toBeVisible();
     await expectNoHorizontalScroll(page);
   });
 }
+
+test('이사 페이지: 허브 링크, 목록 6개, 고지, 서버 HTML·JSON-LD, 연도 링크, 320px', async ({
+  page,
+  request,
+}) => {
+  const errors = watchPageErrors(page);
+  await openHub(page, '2026-11-25');
+
+  // 허브의 이사 링크로 이동
+  await page.getByRole('link', { name: '이사 날짜 손 없는 날 보기' }).click();
+  await expect(page).toHaveURL(/\/no-son-days\/moving$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  await expect(page).toHaveTitle(/이사/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    /.+/
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /\/no-son-days\/moving$/
+  );
+
+  // 목록 6개와 날짜 형식
+  const items = page
+    .getByRole('heading', { level: 2, name: '다가오는 손 없는 날' })
+    .locator('xpath=following-sibling::ul[1]')
+    .getByRole('listitem');
+  await expect(items).toHaveCount(6);
+  for (let i = 0; i < 6; i += 1) {
+    await expect
+      .soft(items.nth(i))
+      .toContainText(/\d{1,2}월 \d{1,2}일 [일월화수목금토]요일/);
+    await expect
+      .soft(items.nth(i))
+      .toContainText(/음력 윤?\d{1,2}월 \d{1,2}일/);
+  }
+
+  // 면책이 h1 아래, 일정 고지
+  const notice = page
+    .getByRole('complementary')
+    .filter({ hasText: '민간 풍습' });
+  await expect(notice).toBeVisible();
+  const h1Box = await page.getByRole('heading', { level: 1 }).boundingBox();
+  const noticeBox = await notice.boundingBox();
+  expect(noticeBox?.y ?? 0).toBeGreaterThan(h1Box?.y ?? 0);
+  await expect(page.getByText(/업체 일정과 계약 조건/)).toBeVisible();
+  await expect(page.getByText(/한국천문연구원/)).toBeVisible();
+
+  await page.setViewportSize({ width: 320, height: 800 });
+  await expectNoHorizontalScroll(page);
+  expect(errors.pageErrors).toEqual([]);
+
+  // 서버 HTML(JS 없음): 본문·FAQ·JSON-LD
+  const html = await (await request.get('/no-son-days/moving')).text();
+  const body = html
+    .replace(/<style[\s\S]*?<\/style>/g, '')
+    .replace(/<script[\s\S]*?<\/script>/g, '');
+  expect.soft(body).toContain('이사에 손 없는 날을 쓰는 관례');
+  expect.soft(body).toContain('이사할 때 손 없는 날은 언제인가요?');
+  expect.soft(html).toContain('"@type":"BreadcrumbList"');
+  expect.soft(html).toContain('"@type":"FAQPage"');
+
+  // 연도 페이지의 이사 링크
+  const year = await (await request.get('/no-son-days/2027')).text();
+  expect.soft(year).toContain('href="/no-son-days/moving"');
+});

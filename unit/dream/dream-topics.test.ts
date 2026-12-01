@@ -7,12 +7,12 @@ import {
 } from '@/features/dream/constants/dream-topics.constant';
 
 const EXPECTED_COUNTS: Record<string, number> = {
-  animal: 24,
-  people: 14,
+  animal: 36,
+  people: 28,
   body: 12,
-  nature: 14,
-  action: 24,
-  object: 24,
+  nature: 26,
+  action: 30,
+  object: 40,
   death: 8,
 };
 
@@ -21,9 +21,9 @@ function norm(text: string): string {
 }
 
 describe('AC-5 f: 소재 개수·slug·이름·별칭', () => {
-  test('AC-42: 소재 120개, 카테고리별 개수', () => {
-    expect(DREAM_TOPIC_COUNT).toBe(120);
-    expect(DREAM_TOPICS).toHaveLength(120);
+  test('AC-42: 소재 180개, 카테고리별 개수', () => {
+    expect(DREAM_TOPIC_COUNT).toBe(180);
+    expect(DREAM_TOPICS).toHaveLength(180);
     expect(DREAM_CATEGORIES).toHaveLength(7);
     for (const c of DREAM_CATEGORIES) {
       const n = DREAM_TOPICS.filter((t) => t.category === c.key).length;

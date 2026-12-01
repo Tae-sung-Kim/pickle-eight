@@ -1,21 +1,16 @@
 import type {
-  FortuneBirthErrorType,
   FortuneBirthResolvedType,
   FortuneYmdType,
 } from '@/features/fortune/types/fortune.type';
 import {
-  fromJulianDayNumber,
-  toJulianDayNumber,
-} from '@/features/fortune/utils/fortune-date.util';
-import { findLunarYearRow, readLunarMonthLength } from '@/lib/lunar-calendar';
+  convertLunarToSolar as convertLunarToSolarShared,
+  findLunarYearRow,
+  readLunarMonthLength,
+} from '@/lib/lunar-calendar';
 import type { LunarYearType } from '@/types/calendar.type';
 
 const MONTH_MIN = 1;
 const MONTH_MAX = 12;
-
-function fail(error: FortuneBirthErrorType): FortuneBirthResolvedType {
-  return { ok: false, error };
-}
 
 /** 그 음력 연도의 윤달 번호(1~12). 없으면 0, 표 범위 밖이면 null */
 export function getLunarLeapMonth(lunarYear: number): number | null {
@@ -65,8 +60,7 @@ export function getSeollalDate(solarYear: number): FortuneYmdType {
 }
 
 /**
- * 음력 → 양력. 윤달은 같은 번호 평달 바로 뒤에 온다.
- * 순서: 표 범위 → 달·일 형식(invalid-date) → 윤달 존재(lunar-no-leap) → 일 범위(lunar-invalid-day).
+ * 음력 → 양력(공용 `convertLunarToSolar` 호출, isFromLunar만 붙인다).
  * 1920-01-01 이전·2028-12-31 이후 판정은 하지 않는다(resolveFortuneBirth가 양력 환산 날짜로 한다)
  */
 export function convertLunarToSolar(
@@ -75,40 +69,6 @@ export function convertLunarToSolar(
   day: number,
   isLeapMonth: boolean
 ): FortuneBirthResolvedType {
-  const row = findLunarYearRow(year);
-  if (!row) {
-    return fail('out-of-table');
-  }
-  if (
-    !Number.isInteger(month) ||
-    !Number.isInteger(day) ||
-    month < MONTH_MIN ||
-    month > MONTH_MAX ||
-    day < 1
-  ) {
-    return fail('invalid-date');
-  }
-  if (isLeapMonth && row.leapMonth !== month) {
-    return fail('lunar-no-leap');
-  }
-  if (day > readLunarMonthLength(row, month, isLeapMonth)) {
-    return fail('lunar-invalid-day');
-  }
-
-  let offsetDays = 0;
-  for (let m = MONTH_MIN; m < month; m += 1) {
-    offsetDays += readLunarMonthLength(row, m, false);
-    if (row.leapMonth === m) {
-      offsetDays += readLunarMonthLength(row, m, true);
-    }
-  }
-  if (isLeapMonth) {
-    offsetDays += readLunarMonthLength(row, month, false);
-  }
-  offsetDays += day - 1;
-
-  const solar = fromJulianDayNumber(
-    toJulianDayNumber(toNewYearYmd(row)) + offsetDays
-  );
-  return { ok: true, solar, isFromLunar: true };
+  const result = convertLunarToSolarShared({ year, month, day, isLeapMonth });
+  return result.ok ? { ...result, isFromLunar: true } : result;
 }

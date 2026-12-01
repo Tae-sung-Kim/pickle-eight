@@ -32,9 +32,9 @@ export function buildNoSonDaysYearSeo(year: number): NoSonDaysSeoType {
   };
 }
 
-/** 홈 > 손 없는 날 달력 [> {year}년 손 없는 날] */
+/** 홈 > 손 없는 날 달력 [> current] */
 export function buildNoSonDaysBreadcrumb(
-  year?: number
+  current?: Readonly<{ name: string; pathname: string }>
 ): ReadonlyArray<{ name: string; item: string }> {
   const crumbs = [
     { name: SITE_NAME, item: canonicalUrl('/') },
@@ -43,12 +43,9 @@ export function buildNoSonDaysBreadcrumb(
       item: canonicalUrl(NO_SON_DAYS_HUB_PATH),
     },
   ];
-  if (year === undefined) return crumbs;
+  if (!current) return crumbs;
   return [
     ...crumbs,
-    {
-      name: NO_SON_DAYS_SEO.year.breadcrumbName(year),
-      item: canonicalUrl(getNoSonDaysYearPath(year)),
-    },
+    { name: current.name, item: canonicalUrl(current.pathname) },
   ];
 }

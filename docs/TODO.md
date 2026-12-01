@@ -45,6 +45,7 @@
 
 # 나중에 확인할 일
 
+0. 2050년이 가까워지면 음력 표(`src/constants/lunar-table.constant.ts`, 1919~2049)를 한국천문연구원 자료로 늘린다. 만 나이·변환기·손 없는 날이 이 표에 묶여 있다.
 1. README 정리: 기능을 추가할 때마다 계속 갱신한다.
 2. SEO 확인: 구글, 네이버 URL 관리. 점심 공개 후 sitemap 등록을 다시 본다.
 3. 전체적인 문구 정리.
@@ -100,3 +101,4 @@
 - 2026-12-01: 부산물 정리. `REFACTORING.md`(옛 진행표)를 지웠다. plan.md만 남은 폴더 11개(`result-next-links`, `roulette-common`, `site-polish`, `swagger-docs`, `text-slim`, `e2e-merge`, `home-no-son`, `share-phase2`, `menu-add`, `menu-add-2`, `daily-luck-meal-picks`)와 끝난 기능의 `copy-log.md`·`verification.md`(compatibility, daily-luck-card, meal-location, meal-weather, menu-meals, no-son-days)를 `docs/archive/`로 옮기고 코드·문서의 경로를 고쳤다. `docs/archive/` 안 옛 문서의 `docs/<기능>/` 링크는 당시 기록이라 그대로 둔다. `fortune`, `tarot`, `dream`의 `copy-log.md`는 아직 쓰는 폴더라 두었다.
 - 2026-12-01 컴포넌트 합치기(사용자가 화면 확인함): 안 쓰던 `coming-soon.component`와 `use-capture.hook`을 지웠다. fortune·tarot `result-notice`는 `src/components/common/crisis-result-notice.component.tsx`로, dream·fortune·tarot `disclaimer-notice`와 lucky-draw `result-notice`는 공용 `DisclaimerNoticeComponent`(`align` prop)로 합쳤다. 띠·별자리 궁합 `root`는 `features/fortune/shared/components/compatibility-root.component.tsx`를 같이 쓴다. 영향 e2e 5개 spec 54건과 vitest 1098건 통과.
 - 합치지 않기로 한 것(2026-12-01 검토): share-card 9종(레이아웃이 다름), dream·tarot `crisis-notice`(동작 다름), dream·no-son-days `breadcrumb`(데이터 방식 다름), fortune `tti`·`star-sign` 및 두 궁합의 `panel`·`guide`(문구와 입력이 다름), `lucky-draw`·`meal` `spin-panel`(마크업 다름, 한쪽을 다시 고칠 때 같이 본다). 12줄 이하 파일 24개는 `constants`·`types` 분리 규칙에 따른 것이라 그대로 둔다.
+- 2026-12-01 방문자 늘리기 작업(사용자가 문구·화면·법령 근거를 확인함): 꿈 소재 120개에서 180개로(`docs/dream-expand/plan.md`, 이력은 `docs/dream/copy-log.md`), 만 나이 계산기 `/age-calculator`와 음력↔양력 변환기 `/lunar-converter`(`docs/date-tools/`, 헤더 그룹 이름을 "날짜·달력"으로 바꿈), 손 없는 날 2차 중 이사 날짜 `/no-son-days/moving`(`docs/no-son-days-2/`). 건제12신·황도·결혼·개업 길일은 하지 않았다(출처 기준 결정이 먼저).

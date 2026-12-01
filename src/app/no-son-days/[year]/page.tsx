@@ -5,6 +5,7 @@ import { ContentWrapperComponent } from '@/components/common/content-wrapper.com
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
+import { NO_SON_DAYS_SEO } from '@/features/no-son-days/constants/no-son-days-seo.constant';
 import { NO_SON_DAYS_VIEW } from '@/features/no-son-days/constants/no-son-days-view.constant';
 import { NoSonDaysBreadcrumbComponent } from '@/features/no-son-days/shared/components/breadcrumb.component';
 import { NoSonDaysDisclaimerNoticeComponent } from '@/features/no-son-days/shared/components/disclaimer-notice.component';
@@ -16,6 +17,7 @@ import {
 import {
   buildNoSonDaysBreadcrumb,
   buildNoSonDaysYearSeo,
+  getNoSonDaysYearPath,
 } from '@/features/no-son-days/utils/no-son-days-seo.util';
 import { NoSonDaysYearComponent } from '@/features/no-son-days/year/components/root.component';
 import { buildMetadata, jsonLdBreadcrumb } from '@/lib/seo';
@@ -54,10 +56,15 @@ export default async function NoSonDaysYearPage({ params }: YearPagePropsType) {
   return (
     <ContentWrapperComponent type={MENU_GROUP_NAME_ENUM.NO_SON_DAYS}>
       <JsonLdComponent
-        data={jsonLdBreadcrumb([...buildNoSonDaysBreadcrumb(year)])}
+        data={jsonLdBreadcrumb([
+          ...buildNoSonDaysBreadcrumb({
+            name: NO_SON_DAYS_SEO.year.breadcrumbName(year),
+            pathname: getNoSonDaysYearPath(year),
+          }),
+        ])}
       />
       <div className="px-4 py-8">
-        <NoSonDaysBreadcrumbComponent year={year} />
+        <NoSonDaysBreadcrumbComponent current={`${year}년`} />
         <TitleWrapperComponent
           type={MENU_GROUP_NAME_ENUM.NO_SON_DAYS}
           title={NO_SON_DAYS_VIEW.year.title(year)}

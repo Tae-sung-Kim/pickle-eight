@@ -1,0 +1,33 @@
+import type { CalendarYmdType, LunarDateType } from '@/types/calendar.type';
+
+export type DateToolsAgeErrorType =
+  | 'empty'
+  | 'invalid-date'
+  | 'future-birth'
+  | 'base-before-birth';
+
+export type DateToolsAgeResultType =
+  | Readonly<{ ok: true; manAge: number; yearAge: number }>
+  | Readonly<{ ok: false; error: DateToolsAgeErrorType }>;
+
+export type DateToolsSolarToLunarErrorType =
+  | 'empty'
+  | 'invalid-date'
+  | 'out-of-table';
+
+export type DateToolsSolarToLunarResultType =
+  | Readonly<{ ok: true; lunar: LunarDateType }>
+  | Readonly<{ ok: false; error: DateToolsSolarToLunarErrorType }>;
+
+export type DateToolsLunarToSolarErrorType =
+  | 'empty'
+  | 'invalid-date'
+  | 'out-of-table'
+  | 'lunar-no-leap'
+  | 'lunar-invalid-day';
+
+export type DateToolsLunarToSolarResultType =
+  | Readonly<{ ok: true; solar: CalendarYmdType }>
+  | Readonly<{ ok: false; error: DateToolsLunarToSolarErrorType }>;
+
+export type DateToolsDirectionType = 'solar-to-lunar' | 'lunar-to-solar';

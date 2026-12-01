@@ -1,9 +1,13 @@
 import { CollapsibleComponent } from '@/components/common/collapsible.component';
 import { NO_SON_DAYS_GUIDE } from '@/features/no-son-days/constants/no-son-days-guide.constant';
+import { NO_SON_DAYS_RULE_GUIDE_ID } from '@/features/no-son-days/constants/no-son-days-route.constant';
 
 export function NoSonDaysRuleGuideComponent() {
   return (
-    <section className="mx-auto mt-10 w-full max-w-2xl text-left">
+    <section
+      id={NO_SON_DAYS_RULE_GUIDE_ID}
+      className="mx-auto mt-10 w-full max-w-2xl text-left"
+    >
       <CollapsibleComponent heading={NO_SON_DAYS_GUIDE.heading} level={2}>
         {NO_SON_DAYS_GUIDE.sections.map((section) => (
           <div key={section.id} className="mt-4">

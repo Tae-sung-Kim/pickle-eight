@@ -3,13 +3,13 @@ import { NO_SON_DAYS_HUB_PATH } from '@/features/no-son-days/constants/no-son-da
 import { NO_SON_DAYS_SEO } from '@/features/no-son-days/constants/no-son-days-seo.constant';
 
 type NoSonDaysBreadcrumbPropsType = Readonly<{
-  /** 연도 화면이면 연도. 없으면 허브 */
-  year?: number;
+  /** 마지막 항목 라벨. 없으면 허브 */
+  current?: string;
 }>;
 
 /** PageHeaderComponent의 breadcrumb 마크업·클래스를 그대로 옮김 */
 export function NoSonDaysBreadcrumbComponent({
-  year,
+  current,
 }: NoSonDaysBreadcrumbPropsType) {
   const hubName = NO_SON_DAYS_SEO.hub.breadcrumbName;
   return (
@@ -22,7 +22,7 @@ export function NoSonDaysBreadcrumbComponent({
       </Link>
       <span className="flex items-center gap-2">
         <span aria-hidden="true">/</span>
-        {year === undefined ? (
+        {current === undefined ? (
           <span className="text-foreground">{hubName}</span>
         ) : (
           <Link
@@ -33,10 +33,10 @@ export function NoSonDaysBreadcrumbComponent({
           </Link>
         )}
       </span>
-      {year !== undefined && (
+      {current !== undefined && (
         <span className="flex items-center gap-2">
           <span aria-hidden="true">/</span>
-          <span className="text-foreground">{`${year}년`}</span>
+          <span className="text-foreground">{current}</span>
         </span>
       )}
     </nav>

@@ -6,6 +6,7 @@ import {
   getNoSonDaysYears,
   getNoSonInitialMonth,
   getNoSonTodayStatus,
+  getUpcomingNoSonDays,
   isNoSonLunarDay,
   moveNoSonMonth,
   parseNoSonDaysYear,
@@ -202,5 +203,35 @@ describe('손 없는 날 규칙', () => {
       if (ey === 2026 && em === 1) expect(moveNoSonMonth(cur, -1)).toBeNull();
       if (ey === 2049 && em === 12) expect(moveNoSonMonth(cur, 1)).toBeNull();
     }
+  });
+});
+
+describe('getUpcomingNoSonDays', () => {
+  test('기준일 이후 6개를 오름차순으로 돌려주고 모두 손 없는 날이다', () => {
+    const { days, isRangeEnd } = getUpcomingNoSonDays(
+      { year: 2026, month: 12, day: 1 },
+      6
+    );
+    expect(days).toHaveLength(6);
+    expect(isRangeEnd).toBe(false);
+    const jdns = days.map((d) => toJulianDayNumber(d.solar));
+    expect(jdns).toEqual([...jdns].sort((a, b) => a - b));
+    for (const d of days) expect(d.isNoSonDay).toBe(true);
+  });
+
+  test('기준일이 손 없는 날이면 첫 칸이 기준일이다', () => {
+    const first = allInfos().find((i) => i?.isNoSonDay);
+    if (!first) throw new Error('손 없는 날이 없다');
+    const { days } = getUpcomingNoSonDays(first.solar, 3);
+    expect(days[0].solar).toEqual(first.solar);
+  });
+
+  test('표시 범위 끝에서는 모자라고 isRangeEnd가 참이다', () => {
+    const near = getUpcomingNoSonDays({ year: 2049, month: 12, day: 25 }, 6);
+    expect(near.days.length).toBeLessThan(6);
+    expect(near.isRangeEnd).toBe(true);
+    const past = getUpcomingNoSonDays({ year: 2050, month: 1, day: 1 }, 6);
+    expect(past.days).toEqual([]);
+    expect(past.isRangeEnd).toBe(true);
   });
 });

@@ -2,6 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { CRISIS_PHONES } from '@/constants/crisis-phone.constant';
 import {
   DREAM_CRISIS_PANEL_TITLE,
+  DREAM_DISCLAIMER_TEXT,
   DREAM_EMPTY_BUTTON_LABEL,
   DREAM_EMPTY_TITLE,
   DREAM_SEARCH_LABEL,
@@ -198,4 +199,25 @@ test.describe('SEO', () => {
       }
     });
   });
+});
+
+test('새 소재 3개가 열리고 sitemap에 있으며 허브에서 "고추잠자리"가 검색된다', async ({
+  page,
+  request,
+}) => {
+  for (const slug of ['lake', 'job-interview', 'television']) {
+    const res = await page.goto(`${HUB}/${slug}`);
+    expect.soft(res?.status()).toBeLessThan(400);
+    await expect.soft(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect.soft(page.getByText(DREAM_DISCLAIMER_TEXT)).toBeVisible();
+  }
+  const xml = await (await request.get('/sitemap.xml')).text();
+  for (const slug of ['lake', 'job-interview', 'television']) {
+    expect.soft(xml).toContain(`/dream/${slug}<`);
+  }
+  await openHub(page);
+  await searchBox(page).fill('고추잠자리');
+  await expect(
+    page.getByText(/“고추잠자리” 검색 결과 [1-9]\d*개/)
+  ).toBeVisible();
 });

@@ -150,7 +150,7 @@ export const MENU_LIST: MenuGroupType[] = [
   },
   {
     group: MENU_GROUP_NAME_ENUM.NO_SON_DAYS,
-    label: '손 없는 날',
+    label: '날짜·달력',
     href: `/${MENU_GROUP_NAME_ENUM.NO_SON_DAYS}`,
     items: [
       {
@@ -161,6 +161,30 @@ export const MENU_LIST: MenuGroupType[] = [
         description:
           '음력 9·10·19·20·29·30일에 해당하는 손 없는 날을 양력 달력으로 확인.',
         example: '예: 이사 날짜를 고르기 전에 이번 달 손 없는 날 확인',
+      },
+      {
+        href: `/${MENU_GROUP_NAME_ENUM.NO_SON_DAYS}/moving`,
+        label: '이사 날짜',
+        icon: 'Truck',
+        colorClass: 'text-menu-no-son-days',
+        description: '오늘부터 가까운 손 없는 날을 양력·요일·음력 날짜로 확인.',
+        example: '예: 이사 날짜를 정하기 전에 가까운 손 없는 날 6일 확인',
+      },
+      {
+        href: '/age-calculator',
+        label: '만 나이 계산기',
+        icon: 'Cake',
+        colorClass: 'text-menu-no-son-days',
+        description: '생년월일과 기준일로 만 나이와 연 나이를 계산.',
+        example: '예: 생일이 지났는지 헷갈릴 때 오늘 기준 만 나이 확인',
+      },
+      {
+        href: '/lunar-converter',
+        label: '음력 양력 변환기',
+        icon: 'ArrowLeftRight',
+        colorClass: 'text-menu-no-son-days',
+        description: '음력 날짜와 양력 날짜를 윤달까지 포함해 서로 변환.',
+        example: '예: 음력 생일이 올해 양력으로 며칠인지 확인',
       },
     ],
   },

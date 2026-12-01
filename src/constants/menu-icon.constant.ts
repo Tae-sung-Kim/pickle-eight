@@ -1,7 +1,9 @@
 import {
+  ArrowLeftRight,
   BarChart2,
   Bookmark,
   BookOpenText,
+  Cake,
   CalendarDays,
   CalendarSearch,
   CheckCircle2,
@@ -19,6 +21,7 @@ import {
   Star,
   Telescope,
   Ticket,
+  Truck,
   Utensils,
   Wand2,
 } from 'lucide-react';
@@ -46,4 +49,7 @@ export const MENU_ICONS: Readonly<Record<string, LucideIcon>> = {
   Shuffle,
   FerrisWheel,
   CalendarDays,
+  Truck,
+  Cake,
+  ArrowLeftRight,
 };

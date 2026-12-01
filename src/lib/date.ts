@@ -67,3 +67,77 @@ export function fromJulianDayNumber(jdn: number): CalendarYmdType {
     day: e - Math.floor((153 * m + 2) / 5) + 1,
   };
 }
+
+const DATE_KEY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
+const DAYS_IN_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] as const;
+
+function isLeapYear(year: number): boolean {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+function getDaysInMonth(year: number, month: number): number {
+  if (month === 2 && isLeapYear(year)) {
+    return 29;
+  }
+  return DAYS_IN_MONTH[month - 1];
+}
+
+/** 그레고리력에 실제로 있는 날짜인지 확인한다(2월 30일, 평년 2월 29일은 false) */
+export function isValidSolarDate(ymd: CalendarYmdType): boolean {
+  const { year, month, day } = ymd;
+  if (
+    !Number.isInteger(year) ||
+    !Number.isInteger(month) ||
+    !Number.isInteger(day)
+  ) {
+    return false;
+  }
+  if (month < 1 || month > 12 || day < 1) {
+    return false;
+  }
+  return day <= getDaysInMonth(year, month);
+}
+
+export function compareYmd(a: CalendarYmdType, b: CalendarYmdType): -1 | 0 | 1 {
+  if (a.year !== b.year) {
+    return a.year < b.year ? -1 : 1;
+  }
+  if (a.month !== b.month) {
+    return a.month < b.month ? -1 : 1;
+  }
+  if (a.day !== b.day) {
+    return a.day < b.day ? -1 : 1;
+  }
+  return 0;
+}
+
+/** 'YYYY-MM-DD' → CalendarYmdType. 형식이 다르거나 없는 날짜면 null */
+export function parseDateKey(key: string): CalendarYmdType | null {
+  const match = DATE_KEY_PATTERN.exec(key);
+  if (!match) {
+    return null;
+  }
+  const ymd: CalendarYmdType = {
+    year: Number(match[1]),
+    month: Number(match[2]),
+    day: Number(match[3]),
+  };
+  return isValidSolarDate(ymd) ? ymd : null;
+}
+
+/**
+ * 만 나이. base는 기준일(보통 KST 오늘).
+ * 2월 29일생은 평년에 3월 1일에 한 살이 늘어난 것으로 본다
+ */
+export function calculateManAge(
+  birth: CalendarYmdType,
+  base: CalendarYmdType
+): number {
+  const isLeapDayBirth = birth.month === 2 && birth.day === 29;
+  const birthdayThisYear: CalendarYmdType =
+    isLeapDayBirth && !isLeapYear(base.year)
+      ? { year: base.year, month: 3, day: 1 }
+      : { year: base.year, month: birth.month, day: birth.day };
+  const age = base.year - birth.year;
+  return compareYmd(base, birthdayThisYear) < 0 ? age - 1 : age;
+}

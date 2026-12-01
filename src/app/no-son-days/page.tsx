@@ -22,7 +22,7 @@ export const metadata: Metadata = buildMetadata({
   description: NO_SON_DAYS_SEO.hub.description,
   pathname: NO_SON_DAYS_HUB_PATH,
   keywords: [...NO_SON_DAYS_SEO.hub.keywords],
-  ogImage: { alt: NO_SON_DAYS_SEO.hub.ogAlt },
+  ogImage: { alt: NO_SON_DAYS_SEO.hub.ogAlt, tag: NO_SON_DAYS_SEO.ogTag },
 });
 
 export default function NoSonDaysPage() {

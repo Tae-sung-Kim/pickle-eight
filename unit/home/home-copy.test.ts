@@ -48,7 +48,12 @@ const EXPECTED_ITEM_HREFS: Record<string, readonly string[]> = {
     '/lucky-draw/lots',
   ],
   dream: ['/dream'],
-  'no-son-days': ['/no-son-days'],
+  'no-son-days': [
+    '/no-son-days',
+    '/no-son-days/moving',
+    '/age-calculator',
+    '/lunar-converter',
+  ],
   lotto: [
     '/lotto/generator',
     '/lotto/history',

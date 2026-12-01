@@ -1,6 +1,6 @@
 # 손 없는 날 달력 기획서
 
-상태: 초안 (planner 작성, 사용자 승인 대기)
+상태: 1차 배포 완료(2026-11-30)
 기준 리서치: `docs/research/auspicious-days.md`
 기준 규칙: `docs/conventions/seo.md`, `COMPLIANCE.md`
 

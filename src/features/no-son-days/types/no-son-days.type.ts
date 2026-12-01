@@ -41,3 +41,10 @@ export type NoSonTodayStatusType =
   | Readonly<{ kind: 'out-of-range'; todayKey: string }>;
 
 export type NoSonMonthCursorType = Readonly<{ year: number; month: number }>;
+
+export type NoSonUpcomingDaysType = Readonly<{
+  /** 날짜 오름차순 */
+  days: readonly NoSonDayInfoType[];
+  /** 표시 범위 끝까지 찾아도 요청한 개수를 못 채웠으면 true */
+  isRangeEnd: boolean;
+}>;
