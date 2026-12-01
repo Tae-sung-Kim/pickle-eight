@@ -1,6 +1,7 @@
 import {
   fromJulianDayNumber,
   getWeekdayIndex,
+  parseDateKey,
   toDateKey,
   toJulianDayNumber,
 } from '@/lib/date';
@@ -183,6 +184,18 @@ export function parseNoSonDaysYear(value: string): number | null {
   const year = Number(value);
   return year >= NO_SON_DAYS_MIN_YEAR && year <= NO_SON_DAYS_MAX_YEAR
     ? year
+    : null;
+}
+
+/** ?date= 값. 형식·실존 날짜이고 2026~2049일 때만 돌려준다 */
+export function parseNoSonDateParam(
+  value: string | null
+): CalendarYmdType | null {
+  const ymd = value === null ? null : parseDateKey(value);
+  return ymd &&
+    ymd.year >= NO_SON_DAYS_MIN_YEAR &&
+    ymd.year <= NO_SON_DAYS_MAX_YEAR
+    ? ymd
     : null;
 }
 

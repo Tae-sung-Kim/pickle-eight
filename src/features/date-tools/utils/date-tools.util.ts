@@ -1,9 +1,21 @@
+import { DATE_TOOLS_DATE_RANGE } from '@/features/date-tools/constants/date-tools.constant';
 import type {
   DateToolsAgeResultType,
+  DateToolsDiffResultType,
   DateToolsLunarToSolarResultType,
+  DateToolsShiftDirectionType,
+  DateToolsShiftResultType,
   DateToolsSolarToLunarResultType,
 } from '@/features/date-tools/types/date-tools.type';
-import { calculateManAge, compareYmd, parseDateKey } from '@/lib/date';
+import {
+  calculateManAge,
+  compareYmd,
+  fromJulianDayNumber,
+  getWeekdayIndex,
+  parseDateKey,
+  toDateKey,
+  toJulianDayNumber,
+} from '@/lib/date';
 import { convertLunarToSolar, convertSolarToLunar } from '@/lib/lunar-calendar';
 
 const DIGITS = /^\d+$/;
@@ -65,4 +77,58 @@ export function getDateToolsLunarToSolarResult(
   }
   const [y, m, d] = parts.map(Number);
   return convertLunarToSolar({ year: y, month: m, day: d, isLeapMonth });
+}
+
+/** 키는 0으로 채워진 'YYYY-MM-DD'라 문자열 비교로 범위를 본다 */
+const inDateRange = (key: string): boolean =>
+  key >= DATE_TOOLS_DATE_RANGE.min && key <= DATE_TOOLS_DATE_RANGE.max;
+
+/** 두 날짜 사이 일수(끝 − 시작, 음수 가능). 던지지 않는다 */
+export function getDateToolsDiffResult(
+  startKey: string,
+  endKey: string
+): DateToolsDiffResultType {
+  if (!startKey || !endKey) {
+    return { ok: false, error: 'empty' };
+  }
+  const start = parseDateKey(startKey);
+  const end = parseDateKey(endKey);
+  if (!start || !end) {
+    return { ok: false, error: 'invalid-date' };
+  }
+  if (!inDateRange(startKey) || !inDateRange(endKey)) {
+    return { ok: false, error: 'out-of-range' };
+  }
+  return { ok: true, days: toJulianDayNumber(end) - toJulianDayNumber(start) };
+}
+
+/** 기준일에서 N일 후·전 날짜와 요일(0 = 일). 던지지 않는다 */
+export function getDateToolsShiftResult(
+  baseKey: string,
+  daysText: string,
+  direction: DateToolsShiftDirectionType
+): DateToolsShiftResultType {
+  const text = daysText.trim();
+  if (!baseKey || !text) {
+    return { ok: false, error: 'empty' };
+  }
+  const base = parseDateKey(baseKey);
+  if (!base) {
+    return { ok: false, error: 'invalid-date' };
+  }
+  if (!inDateRange(baseKey)) {
+    return { ok: false, error: 'out-of-range' };
+  }
+  const days = Number(text);
+  if (!DIGITS.test(text) || days > DATE_TOOLS_DATE_RANGE.maxDays) {
+    return { ok: false, error: 'invalid-days' };
+  }
+  const result = fromJulianDayNumber(
+    toJulianDayNumber(base) + (direction === 'after' ? days : -days)
+  );
+  const dateKey = toDateKey(result);
+  if (!inDateRange(dateKey)) {
+    return { ok: false, error: 'result-out-of-range' };
+  }
+  return { ok: true, dateKey, weekdayIndex: getWeekdayIndex(result) };
 }

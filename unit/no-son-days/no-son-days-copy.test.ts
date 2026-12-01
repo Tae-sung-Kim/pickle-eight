@@ -42,7 +42,7 @@ const texts = collectTexts([
 describe('손 없는 날 문구 검사', () => {
   test('C-1: 검사 대상이 비어 있지 않다', () => {
     expect(menu).toHaveLength(1);
-    expect(menu[0].items).toHaveLength(4);
+    expect(menu[0].items).toHaveLength(7);
     expect(texts.length).toBeGreaterThan(20);
   });
 

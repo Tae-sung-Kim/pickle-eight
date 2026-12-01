@@ -9,15 +9,22 @@ type NoSonDaysCalendarGridPropsType = Readonly<{
   month: NoSonMonthType;
   /** 'YYYY-MM-DD'. 없으면 오늘 표시 없음 */
   todayKey?: string;
+  /** 'YYYY-MM-DD'. 날짜 이동으로 받은 날 표시 */
+  markedKey?: string;
 }>;
 
 const COLUMNS = 7;
 const ROWS = 6;
 
-function srLabel(day: NoSonDayInfoType, isToday: boolean): string {
+function srLabel(
+  day: NoSonDayInfoType,
+  isToday: boolean,
+  isMarked: boolean
+): string {
   const { solar, lunar, weekday, isNoSonDay } = day;
   const parts = [
     isToday ? '오늘' : null,
+    isMarked ? NO_SON_DAYS_VIEW.calendar.markedSr : null,
     NO_SON_DAYS_VIEW.dateLine.solar(
       solar.month,
       solar.day,
@@ -32,7 +39,12 @@ function srLabel(day: NoSonDayInfoType, isToday: boolean): string {
 function DayCell({
   day,
   isToday,
-}: Readonly<{ day: NoSonDayInfoType; isToday: boolean }>) {
+  isMarked,
+}: Readonly<{
+  day: NoSonDayInfoType;
+  isToday: boolean;
+  isMarked: boolean;
+}>) {
   const { lunar, isNoSonDay } = day;
   const lunarText = `${lunar.isLeapMonth ? NO_SON_DAYS_VIEW.badge.leap : ''}${lunar.month}.${lunar.day}`;
   return (
@@ -41,10 +53,11 @@ function DayCell({
       className={cn(
         'h-14 rounded-md border border-border p-0.5 text-center align-middle sm:h-[72px]',
         isNoSonDay ? 'bg-menu-no-son-days/10' : 'bg-card',
-        isToday && 'ring-2 ring-inset ring-foreground'
+        isToday && 'ring-2 ring-inset ring-foreground',
+        isMarked && 'ring-4 ring-inset ring-primary'
       )}
     >
-      <span className="sr-only">{srLabel(day, isToday)}</span>
+      <span className="sr-only">{srLabel(day, isToday, isMarked)}</span>
       <span aria-hidden="true" className="flex flex-col items-center gap-0.5">
         <span
           className={cn(
@@ -81,6 +94,7 @@ function DayCell({
 export function NoSonDaysCalendarGridComponent({
   month,
   todayKey,
+  markedKey,
 }: NoSonDaysCalendarGridPropsType) {
   const captionText = `${month.year}년 ${month.month}월`;
   const cells: { key: string; day: NoSonDayInfoType | null }[] = [];
@@ -124,6 +138,7 @@ export function NoSonDaysCalendarGridComponent({
                     key={key}
                     day={day}
                     isToday={day.dateKey === todayKey}
+                    isMarked={day.dateKey === markedKey}
                   />
                 ) : (
                   <td key={key} className="h-14 bg-background sm:h-[72px]" />

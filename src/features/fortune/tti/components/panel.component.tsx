@@ -6,11 +6,15 @@ import {
   useRef,
   useState,
 } from 'react';
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
+import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
 import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
 import { useKoreaDateKey } from '@/features/fortune/hooks/use-korea-date-key.hook';
 import { FortuneTtiFinderComponent } from '@/features/fortune/tti/components/finder.component';
 import { FortuneTtiListComponent } from '@/features/fortune/tti/components/list.component';
 import type { FortuneTtiKeyType } from '@/features/fortune/types/fortune.type';
+import { useTakeScreenHandoff } from '@/hooks/use-take-screen-handoff.hook';
+import { setScreenHandoff } from '@/lib/screen-handoff';
 import { cn } from '@/lib/utils';
 
 // 화면 문구. ui-ux-design.md "문구"(패널 제목, 결과 공지(sr)).
@@ -41,6 +45,8 @@ type ExpandedType = Readonly<{
 
 const INITIAL_EXPANDED: ExpandedType = { key: null, count: 0 };
 
+const TTI_KEYS = FORTUNE_ZODIAC.map((zodiac) => zodiac.key);
+
 const TTI_NAME_BY_KEY = Object.fromEntries(
   FORTUNE_ZODIAC.map((zodiac) => [zodiac.key, zodiac.name])
 ) as Readonly<Record<FortuneTtiKeyType, string>>;
@@ -70,6 +76,22 @@ export function FortuneTtiPanelComponent({
       titleRef.current?.focus();
     }
   }, [shouldFocusTitle]);
+
+  // 계산기·운빨 카드·꿈에서 넘어온 띠. StrictMode 이중 effect에서도 한 번만 읽는다
+  useTakeScreenHandoff(FORTUNE_ROUTES.tti, TTI_KEYS, (handoff) => {
+    setExpanded((previous) => ({
+      key: handoff.key,
+      count: previous.count + 1,
+    }));
+  });
+
+  // 펼친 띠를 띠 궁합 화면에 넘길 값으로 둔다(생년월일은 없다)
+  useEffect(() => {
+    setScreenHandoff(
+      FORTUNE_COMPATIBILITY_ROUTES.tti,
+      expanded.key ? { key: expanded.key } : null
+    );
+  }, [expanded.key]);
 
   // 칩을 다시 누르면 접힌다. 접을 때는 포커스를 옮기지 않는다(count 유지)
   function handleChipClick(key: FortuneTtiKeyType): void {

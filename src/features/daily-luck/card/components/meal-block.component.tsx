@@ -31,6 +31,7 @@ export function DailyLuckMealBlockComponent({
         <DailyLuckLinkComponent
           href={DAILY_LUCK_MEAL_PATH}
           label={texts.link}
+          handoff={mealKey ? { key: mealKey } : null}
         />
       </div>
     );
@@ -73,6 +74,7 @@ export function DailyLuckMealBlockComponent({
           <DailyLuckLinkComponent
             href={DAILY_LUCK_MEAL_PATH}
             label={texts.link}
+            handoff={mealKey ? { key: mealKey } : null}
           />
         </>
       )}

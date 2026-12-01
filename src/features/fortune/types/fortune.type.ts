@@ -169,3 +169,21 @@ export type FortuneConsentStoredType = Readonly<{
 }>;
 
 export type FortuneFaqItemType = Readonly<{ question: string; answer: string }>;
+
+/** 띠·별자리 계산기 결과. single은 하나로 정해짐(시각 반영 포함), need-time은 경계일이라 시각이 필요함 */
+export type FortuneCalculatorResultType<K extends string> =
+  | Readonly<{
+      ok: true;
+      kind: 'single';
+      key: K;
+      /** 띠 계산기만. 설날 기준 띠 */
+      seollalKey?: K;
+    }>
+  | Readonly<{
+      ok: true;
+      kind: 'need-time';
+      before: K;
+      after: K;
+      boundary: FortuneClockTimeType;
+    }>
+  | Readonly<{ ok: false; error: FortuneBirthErrorType }>;

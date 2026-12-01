@@ -26,6 +26,11 @@ type LunarFormStateType = Readonly<{
 type LunarFormActionType =
   | { type: 'init'; input: LunarFormInputType }
   | { type: 'direction'; direction: DateToolsDirectionType }
+  | {
+      type: 'load';
+      direction: DateToolsDirectionType;
+      input: LunarFormInputType;
+    }
   | { type: 'input'; patch: Partial<LunarFormInputType> }
   | { type: 'submit' };
 
@@ -44,6 +49,12 @@ function reducer(
   switch (action.type) {
     case 'init':
       return { ...state, input: action.input };
+    case 'load':
+      return {
+        direction: action.direction,
+        input: action.input,
+        submitted: { direction: action.direction, input: action.input },
+      };
     case 'direction':
       return { ...state, direction: action.direction, submitted: null };
     case 'input':
@@ -66,16 +77,40 @@ export function useLunarForm() {
 
   useEffect(() => {
     const lunar = convertSolarToLunar(getKoreaYmd());
-    dispatch({
-      type: 'init',
-      input: {
-        solarKey: getKoreaDateKey(),
-        year: lunar ? String(lunar.year) : '',
-        month: lunar ? String(lunar.month) : '',
-        day: lunar ? String(lunar.day) : '',
-        isLeapMonth: lunar?.isLeapMonth ?? false,
-      },
-    });
+    const defaults: LunarFormInputType = {
+      solarKey: getKoreaDateKey(),
+      year: lunar ? String(lunar.year) : '',
+      month: lunar ? String(lunar.month) : '',
+      day: lunar ? String(lunar.day) : '',
+      isLeapMonth: lunar?.isLeapMonth ?? false,
+    };
+    // 공유 링크 ?solar=YYYY-MM-DD 또는 ?lunar=YYYY-M-D(&leap=1)는 일반 날짜라 열자마자 조회한다
+    const query = new URLSearchParams(window.location.search);
+    const solar = query.get('solar');
+    const lunarMatch = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(
+      query.get('lunar') ?? ''
+    );
+    if (solar) {
+      dispatch({
+        type: 'load',
+        direction: 'solar-to-lunar',
+        input: { ...defaults, solarKey: solar },
+      });
+    } else if (lunarMatch) {
+      dispatch({
+        type: 'load',
+        direction: 'lunar-to-solar',
+        input: {
+          ...defaults,
+          year: lunarMatch[1],
+          month: lunarMatch[2],
+          day: lunarMatch[3],
+          isLeapMonth: query.get('leap') === '1',
+        },
+      });
+    } else {
+      dispatch({ type: 'init', input: defaults });
+    }
   }, []);
 
   return { state, dispatch };

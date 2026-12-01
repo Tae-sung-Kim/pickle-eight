@@ -118,7 +118,7 @@ test.describe('뭐 먹지 날씨 반영', () => {
     await expectSourceAndAccuracy(page);
     // AC-5: 동네 미리보기와 지도 링크 검색어
     await expect(
-      resultRegion(page).getByText(new RegExp(`^${AREA} .+$`))
+      main(page).getByText(new RegExp(`^${AREA} .+$`))
     ).toBeVisible();
     await expect(mapLinks(page)).toHaveCount(3);
     for (const i of [0, 1, 2]) {
@@ -344,7 +344,7 @@ test.describe('뭐 먹지 날씨 반영', () => {
     expect(weatherRequests(requests)).toHaveLength(1);
   });
 
-  test('AC-4, 6: 안내 2는 접혀 있다 펼쳐지고, Tab은 지역 → 스위치 → 안내 2 → 돌리기 순이며, 새로고침하면 지역은 비고 스위치는 켜진다', async ({
+  test('AC-4, 6: 안내 2는 접혀 있다 펼쳐지고, Tab은 지역 → 동네 입력 → 스위치 → 안내 2 → 돌리기 순이며, 새로고침하면 지역은 비고 스위치는 켜진다', async ({
     page,
   }) => {
     await watchGeolocation(page);
@@ -360,7 +360,12 @@ test.describe('뭐 먹지 날씨 반영', () => {
     const summary = main(page).locator('summary').filter({
       hasText: MEAL_WEATHER_SWITCH_HELP_HEADING,
     });
-    const order = [weatherSwitch(page), summary, spinButton(page)];
+    const order = [
+      page.getByLabel(MEAL_AREA_INPUT_LABEL, { exact: true }),
+      weatherSwitch(page),
+      summary,
+      spinButton(page),
+    ];
     await regionSelect(page).focus();
     for (const target of order) {
       await page.keyboard.press('Tab');

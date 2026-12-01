@@ -6,7 +6,7 @@ const PATHS = [
   '/api/lotto/export',
   '/api/meal/weather',
 ] as const;
-const EXCLUDED = ['/api/lotto/sync', '/api/csp-report', '/api/og-image'];
+const EXCLUDED = ['/api/lotto/sync', '/api/csp-report'];
 
 interface Json {
   [key: string]: Json;

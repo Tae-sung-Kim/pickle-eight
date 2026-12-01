@@ -53,7 +53,9 @@ export type FortuneCompatibilityFlowActionType<K extends string> =
   /** 결과 단계에서 그 사람의 키를 다른 후보로 바꾼다 */
   | Readonly<{ type: 'SWAP_CANDIDATE'; target: 'first' | 'second' }>
   /** 처음 상태로. age-blocked에서는 무시한다 */
-  | Readonly<{ type: 'RESET' }>;
+  | Readonly<{ type: 'RESET' }>
+  /** 도착 화면에서 받은 key로 첫 사람을 채운다. 빈 첫 입력 단계에서만 받는다 */
+  | Readonly<{ type: 'START_FIRST'; key: K; isEarlyYear: boolean }>;
 
 export const FORTUNE_COMPATIBILITY_FLOW_INITIAL_STATE = {
   step: 'first',
@@ -83,6 +85,22 @@ export function createFortuneCompatibilityFlowReducer<K extends string>(
       return state.step === 'age-blocked'
         ? state
         : FORTUNE_COMPATIBILITY_FLOW_INITIAL_STATE;
+    }
+
+    if (action.type === 'START_FIRST') {
+      return state.step === 'first' &&
+        state.person.step === 'input' &&
+        state.person.error === null
+        ? {
+            step: 'second',
+            first: {
+              key: action.key,
+              isEarlyYear: action.isEarlyYear,
+              otherKey: null,
+            },
+            person: FORTUNE_BIRTH_FLOW_INITIAL_STATE,
+          }
+        : state;
     }
 
     if (action.type === 'SWAP_CANDIDATE') {
@@ -182,6 +200,11 @@ export function useCompatibilityFlow<K extends string>(
     []
   );
   const reset = useCallback(() => dispatch({ type: 'RESET' }), []);
+  const startFirst = useCallback(
+    (key: K, isEarlyYear: boolean) =>
+      dispatch({ type: 'START_FIRST', key, isEarlyYear }),
+    []
+  );
 
   return {
     state,
@@ -191,5 +214,6 @@ export function useCompatibilityFlow<K extends string>(
     choose,
     swapCandidate,
     reset,
+    startFirst,
   };
 }

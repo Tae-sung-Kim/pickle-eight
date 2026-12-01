@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { DATE_TOOLS_AGE } from '@/features/date-tools/constants/date-tools-copy.constant';
 import { getDateToolsAgeResult } from '@/features/date-tools/utils/date-tools.util';
-import { getKoreaDateKey } from '@/lib/date';
+import { useKoreaDateKey } from '@/features/fortune/hooks/use-korea-date-key.hook';
 import { DateToolsAgeResultComponent } from './result.component';
 
 const V = DATE_TOOLS_AGE.view;
@@ -23,15 +23,13 @@ export function DateToolsAgeComponent() {
   const baseId = useId();
   const [birthKey, setBirthKey] = useState('');
   const [baseKey, setBaseKey] = useState('');
-  const [todayKey, setTodayKey] = useState('');
+  const todayKey = useKoreaDateKey() ?? '';
   const [submitted, setSubmitted] = useState<SubmittedType | null>(null);
 
-  // 서버 HTML과 달라지지 않도록 오늘 날짜는 마운트 후에 채운다
+  // 서버 HTML과 달라지지 않도록 기준일 기본값은 마운트 후 오늘로 채운다
   useEffect(() => {
-    const today = getKoreaDateKey();
-    setTodayKey(today);
-    setBaseKey((prev) => prev || today);
-  }, []);
+    if (todayKey) setBaseKey((prev) => prev || todayKey);
+  }, [todayKey]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

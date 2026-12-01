@@ -53,6 +53,9 @@ const EXPECTED_ITEM_HREFS: Record<string, readonly string[]> = {
     '/no-son-days/moving',
     '/age-calculator',
     '/lunar-converter',
+    '/tti-calculator',
+    '/star-sign-calculator',
+    '/date-calculator',
   ],
   lotto: [
     '/lotto/generator',

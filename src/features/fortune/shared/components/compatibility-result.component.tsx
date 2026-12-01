@@ -2,8 +2,8 @@
 
 import { MotionConfig, motion } from 'framer-motion';
 import { Check } from 'lucide-react';
-import Link from 'next/link';
 import { type JSX, type ReactNode, useId, useRef, useState } from 'react';
+import { ScreenHandoffLinkComponent } from '@/components/common/screen-handoff-link.component';
 import { Button } from '@/components/ui/button';
 import { FORTUNE_COMPATIBILITY_GRADES } from '@/features/fortune/constants/fortune-compatibility-grade.constant';
 import { useRevealHeadingOnMount } from '@/features/fortune/hooks/use-reveal-heading.hook';
@@ -11,6 +11,7 @@ import type {
   FortuneCompatibilityCopyBundleType,
   FortuneCompatibilityGradeKeyType,
 } from '@/features/fortune/types/fortune-compatibility.type';
+import type { ScreenHandoffType } from '@/lib/screen-handoff';
 import { cn } from '@/lib/utils';
 
 // 화면 구조 문구. ui-ux-design.md "문구" 초안. 운세 상수 파일에는 아직 없어 이 파일에 둔다
@@ -52,6 +53,8 @@ export type FortuneCompatibilityResultEarlyYearType = Readonly<{
   text: string;
   linkLabel: string;
   href: string;
+  /** 띠 운세에 넘길 key(1~2월 출생 사람) */
+  handoff?: ScreenHandoffType | null;
 }>;
 
 export type FortuneCompatibilityResultComponentPropsType = Readonly<{
@@ -229,15 +232,16 @@ export function FortuneCompatibilityResultComponent({
                 <p className="text-sm leading-6 break-keep text-muted-foreground">
                   {earlyYear.text}
                 </p>
-                <Link
+                <ScreenHandoffLinkComponent
                   href={earlyYear.href}
+                  handoff={earlyYear.handoff ?? null}
                   className={cn(
                     'inline-flex min-h-11 scroll-mb-48 items-center rounded-sm text-sm font-medium break-keep text-primary underline underline-offset-4 hover:decoration-2 focus-visible:outline-none',
                     FOCUS_RING_CLASS
                   )}
                 >
                   {earlyYear.linkLabel}
-                </Link>
+                </ScreenHandoffLinkComponent>
               </div>
             ) : null}
           </div>

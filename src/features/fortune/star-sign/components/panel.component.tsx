@@ -8,11 +8,13 @@ import {
   useRef,
   useState,
 } from 'react';
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
 import {
   FORTUNE_CALC_BASIS_STAR_SIGN,
   FORTUNE_DIFFERENT_BASIS_STAR_SIGN_NOTICE,
   FORTUNE_KST_LABEL,
 } from '@/features/fortune/constants/fortune-notice.constant';
+import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
 import {
   FORTUNE_STAR_SIGN_GUIDE_RANGES,
   FORTUNE_STAR_SIGNS,
@@ -25,6 +27,8 @@ import {
 } from '@/features/fortune/star-sign/components/list.component';
 import type { FortuneStarSignKeyType } from '@/features/fortune/types/fortune.type';
 import { parseDateKey } from '@/features/fortune/utils/fortune-date.util';
+import { useTakeScreenHandoff } from '@/hooks/use-take-screen-handoff.hook';
+import { setScreenHandoff } from '@/lib/screen-handoff';
 import { cn } from '@/lib/utils';
 
 // 패널 문구. ui-ux-design.md "문구 > 승인됨(2026-11-05)"의 패널 제목·칩 아래·빈 상태·결과 공지.
@@ -57,6 +61,8 @@ const CHIP_CLASS =
   'flex min-h-14 scroll-mb-48 flex-col items-center justify-center gap-0.5 rounded-md border border-border bg-background px-2 text-sm font-medium break-keep text-foreground transition-none hover:border-menu-fortune/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none';
 const CHIP_SELECTED_CLASS =
   'border-menu-fortune bg-menu-fortune/10 font-semibold hover:border-menu-fortune';
+
+const STAR_SIGN_KEYS = FORTUNE_STAR_SIGNS.map((sign) => sign.key);
 
 const STAR_SIGN_NAMES: Readonly<Record<FortuneStarSignKeyType, string>> =
   Object.fromEntries(
@@ -102,6 +108,21 @@ export function FortuneStarSignPanelComponent({
       titleRef.current?.focus();
     }
   }, [shouldFocusTitle]);
+
+  // 계산기·운빨 카드에서 넘어온 별자리. StrictMode 이중 effect에서도 한 번만 읽는다
+  useTakeScreenHandoff(FORTUNE_ROUTES.starSign, STAR_SIGN_KEYS, (handoff) => {
+    nonceRef.current += 1;
+    setSelection({ key: handoff.key, nonce: nonceRef.current });
+  });
+
+  // 펼친 별자리를 별자리 궁합 화면에 넘길 값으로 둔다(생년월일은 없다)
+  const selectedKey = selection?.key ?? null;
+  useEffect(() => {
+    setScreenHandoff(
+      FORTUNE_COMPATIBILITY_ROUTES.starSign,
+      selectedKey ? { key: selectedKey } : null
+    );
+  }, [selectedKey]);
 
   // 칩: 같은 칩을 다시 누르면 접힌다. 찾기·후보는 접지 않고 항상 그 항목을 펼친다
   const handleChipClick = useCallback((key: FortuneStarSignKeyType): void => {

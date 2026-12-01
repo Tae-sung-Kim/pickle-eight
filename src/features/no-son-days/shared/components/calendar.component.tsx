@@ -22,6 +22,8 @@ type NoSonDaysCalendarPropsType = Readonly<{
   headingLevel?: 'h2' | 'h3';
   /** 처음 달 보정(허브만). 값이 바뀌고 사용자가 아직 이동 안 했을 때만 커서를 옮긴다 */
   syncToday?: boolean;
+  /** 'YYYY-MM-DD'. 있으면 그 날을 표시하고 범례에 한 줄 추가 */
+  markedKey?: string;
 }>;
 
 export function NoSonDaysCalendarComponent({
@@ -29,6 +31,7 @@ export function NoSonDaysCalendarComponent({
   todayKey,
   headingLevel = 'h2',
   syncToday = false,
+  markedKey,
 }: NoSonDaysCalendarPropsType) {
   const {
     cursor,
@@ -93,6 +96,7 @@ export function NoSonDaysCalendarComponent({
       <NoSonDaysCalendarGridComponent
         month={month}
         todayKey={todayKey ?? mountedTodayKey}
+        markedKey={markedKey}
       />
 
       <ul className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
@@ -112,6 +116,15 @@ export function NoSonDaysCalendarComponent({
           />
           {NO_SON_DAYS_VIEW.calendar.legend.today}
         </li>
+        {markedKey && (
+          <li className="flex items-center gap-1">
+            <span
+              aria-hidden="true"
+              className="size-4 rounded-sm ring-4 ring-inset ring-primary"
+            />
+            {NO_SON_DAYS_VIEW.calendar.legend.marked}
+          </li>
+        )}
         <li>{NO_SON_DAYS_VIEW.calendar.legend.note}</li>
       </ul>
 

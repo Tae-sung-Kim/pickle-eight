@@ -55,7 +55,7 @@ pnpm dev
 | `NEXT_PUBLIC_ADFIT_UNIT_ID_BOTTOM` | 카카오 AdFit 하단 배너(320x100) 유닛 ID (없으면 하단 광고 미노출) |
 | `NEXT_PUBLIC_ADFIT_DISABLED`       | `true`면 광고 영역 전체 숨김 (로컬 개발용)                 |
 | `NEXT_PUBLIC_LOTTO_MIN_LOADING_MS` | 로딩 최소 표시 시간(ms)                                    |
-| `LOTTO_DELAY_MS`                   | 서버 응답 인위적 지연(ms)                                  |
+| `LOTTO_DELAY_MS`                   | 서버 응답 인위적 지연(ms). 기본 0                           |
 | `SITEMAP_SKIP_FETCH`               | `1`이면 sitemap 생성 시 회차 목록 조회 생략                |
 | `SUPABASE_URL`                     | Supabase 프로젝트 URL (서버 전용)                          |
 | `SUPABASE_SERVICE_ROLE_KEY`        | Supabase service role 키 (서버 전용, 클라이언트 노출 금지) |
@@ -86,7 +86,7 @@ pnpm dev
 
 - `GET|POST /api/lotto/sync` : 최신 회차 1건 동기화
 - `?forward` : 저장된 마지막 회차 다음부터 발행된 회차를 순서대로 동기화
-- `?from=&to=` : 지정 범위 회차 동기화
+- `?from=&to=` : 지정 범위 회차 동기화 (한 번에 200회차까지, 넘으면 400)
 - 인증: `Authorization: Bearer ${CRON_SECRET}` 또는 `x-cron-secret: ${CRON_SECRET}` 헤더 필요 (개발 환경 제외)
 - 스케줄: [vercel.json](vercel.json)의 cron 설정 (토요일 추첨 이후 UTC 12:00, 16:00)
 

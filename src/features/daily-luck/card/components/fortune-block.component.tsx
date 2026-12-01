@@ -153,6 +153,7 @@ export function DailyLuckFortuneBlockComponent({
                 href={fortune.detailPath}
                 label={texts.detailLink}
                 variant="ghost"
+                handoff={selection ? { key: selection.key } : null}
               />
             </div>
           ) : null}

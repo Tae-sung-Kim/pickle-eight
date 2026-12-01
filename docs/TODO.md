@@ -1,11 +1,11 @@
 # 남은 작업 한눈에 (2026-12-01 기준)
 
-2026-11-30 배포는 끝났고 수동 확인과 문구 읽기도 끝났다. 2026-12-01에는 방문자를 늘리려고 꿈 소재 180개, 만 나이 계산기, 음력↔양력 변환기, 이사 날짜 페이지를 만들고 공용 컴포넌트와 문서를 정리했다. **이 변경은 아직 커밋·배포 전이다.** 급하게 더 만들 코드 작업은 없고, 남은 것은 아래 순서다.
+2026-11-30 배포는 끝났고 수동 확인과 문구 읽기도 끝났다. 2026-12-01에는 방문자를 늘리려고 꿈 소재 255개, 만 나이 계산기, 음력↔양력 변환기, 이사 날짜 페이지, 띠·별자리·날짜 계산기를 만들고 공용 컴포넌트와 문서를 정리했다. 이어서 화면 간 값 전달(띠·별자리·끼니·날짜)과 로또 API 정리(ponytail 감사 지적 반영)도 끝냈다. **이 변경은 아직 커밋·배포 전이다.** 급하게 더 만들 코드 작업은 없고, 남은 것은 아래 순서다.
 
 ## 1. 지금 (사용자)
 
-1. 12-01 변경(꿈 소재 50개, 새 화면 3개, 공용 컴포넌트 합치기, 문서 정리)을 커밋·배포한다. 에이전트가 `git stash` 같은 되돌리기 명령을 쓰면 커밋 안 된 새 파일이 사라질 수 있으니 먼저 커밋해 두는 편이 안전하다.
-2. 배포 직후: 구글·네이버 sitemap 재수집(`/daily-luck`, `/meal`, `/lucky-draw/*`, `/`, `/lotto`, `/fortune/compatibility*`, `/no-son-days*`, 새 주소 `/age-calculator`·`/lunar-converter`·`/no-son-days/moving`, 새 꿈 소재 50개), 파비콘 색인 재요청, `/manifest.webmanifest` 응답 확인.
+1. 12-01 변경(꿈 소재 135개, 새 화면 6개, 화면 간 값 전달, 로또 API 정리, 공용 컴포넌트 합치기, 문서 정리)을 커밋·배포한다. 에이전트가 `git stash` 같은 되돌리기 명령을 쓰면 커밋 안 된 새 파일이 사라질 수 있으니 먼저 커밋해 두는 편이 안전하다.
+2. 배포 직후: 구글·네이버 sitemap 재수집(`/daily-luck`, `/meal`, `/lucky-draw/*`, `/`, `/lotto`, `/fortune/compatibility*`, `/no-son-days*`, 새 주소 `/age-calculator`·`/lunar-converter`·`/no-son-days/moving`·`/tti-calculator`·`/star-sign-calculator`·`/date-calculator`, 새 꿈 소재 135개), 파비콘 색인 재요청, `/manifest.webmanifest` 응답 확인.
 3. AdFit 심사 기준(점술·운세, 뽑기·룰렛 연상, 저녁 야식 카테고리의 술안주 메뉴) 확인. 막히면 수익에 직접 영향이 있다.
 4. Vercel 요금제에서 커스텀 이벤트(`track('share', …)`)가 보이는지 확인한다(Pro에서만 보일 수 있음).
 
@@ -46,34 +46,36 @@
 
 # 나중에 확인할 일
 
-1. 2050년이 가까워지면 음력 표(`src/constants/lunar-table.constant.ts`, 1919~2049)를 한국천문연구원 자료로 늘린다. 만 나이·변환기·손 없는 날이 이 표에 묶여 있다.
-2. README 정리: 기능을 추가할 때마다 계속 갱신한다.
-3. SEO 확인: 구글, 네이버 URL 관리. 점심 공개 후 sitemap 등록을 다시 본다.
-4. 전체적인 문구 정리.
-5. 타로, 운세: 개발 완료 후 전체적으로 검증이 필요하다.
-6. 루트 404 화면(`src/app/not-found.tsx`)에 꿈 해몽 허브 링크 추가 검토. 사이트 전체 화면이라 사용자 승인이 필요하다.
-7. 루트 `src/app/loading.tsx` 스트리밍 영향 점검 (전 페이지 영향, 별도 작업으로 로또 포함 검토 필요)
+1. 띠·별자리 계산기(`/tti-calculator`, `/star-sign-calculator`)는 절기 표 범위(1920~2028년)에 묶여 있다. 2029년이 가까워지면 절기 표를 늘린다. 이 두 화면에는 동의·연령 흐름을 두지 않았다(순수 계산이라 판단, 보수안은 운세와 같은 흐름). 광고도 제외하지 않았다. AdFit 점술 심사 결과에 따라 다시 정한다.
+2. 2050년이 가까워지면 음력 표(`src/constants/lunar-table.constant.ts`, 1919~2049)를 한국천문연구원 자료로 늘린다. 만 나이·변환기·손 없는 날이 이 표에 묶여 있다.
+3. README 정리: 기능을 추가할 때마다 계속 갱신한다.
+4. SEO 확인: 구글, 네이버 URL 관리. 점심 공개 후 sitemap 등록을 다시 본다.
+5. 전체적인 문구 정리.
+6. 타로, 운세: 개발 완료 후 전체적으로 검증이 필요하다.
+7. 루트 404 화면(`src/app/not-found.tsx`)에 꿈 해몽 허브 링크 추가 검토. 사이트 전체 화면이라 사용자 승인이 필요하다.
+8. 루트 `src/app/loading.tsx` 스트리밍 영향 점검 (전 페이지 영향, 별도 작업으로 로또 포함 검토 필요)
    - JS를 끄면 본문이 `hidden` 영역에 남아 보이지 않는다. 서버 HTML에는 본문이 있다(2026-11-05 알려진 한계 수용, `docs/tarot/status.md`).
    - 없는 주소(404)에서 로드 직후 h1이 잠깐 2개로 잡혔다가 1개로 돌아온다(모바일에서 간헐적, 운영 빌드 확인).
-8. 기존 e2e 중복 정리: QA 범위 규칙은 2026-11-24에 `CLAUDE.md`, `.claude/agents/qa.md`, `.claude/agents/planner.md`에 반영했다. 운빨 뽑기 e2e는 새 규칙으로 정리했다(33개에서 21개).
+9. 기존 e2e 중복 정리: QA 범위 규칙은 2026-11-24에 `CLAUDE.md`, `.claude/agents/qa.md`, `.claude/agents/planner.md`에 반영했다. 운빨 뽑기 e2e는 새 규칙으로 정리했다(33개에서 21개).
    - 큰 spec(`fortune`, `tarot`, `meal`, `lotto`)은 2026-11-30에 흐름 단위로 합쳤다(`docs/archive/e2e-merge/plan.md`). 합친 흐름은 `expect.soft`를 쓴다. 합치다 `lotto` 생성 흐름에 `test.setTimeout(90_000)`을 넣었고, `tarot` 질문·위기 흐름이 한 번 간헐 실패했다(`requests` 4건, 재현 안 됨). 다시 나오면 원인을 확인한다.
    - 같은 화면을 여러 테스트가 반복해서 여는 곳, 공통 검사(h1, 메타, 320px)가 페이지마다 반복되는 곳을 흐름 단위로 합친다.
    - 점심 e2e가 전체 병렬 실행에서만 가끔 실패했다(qa 실행에서 한 번, 단독 실행과 이후 전체 실행은 통과). 다시 나오면 원인을 확인한다.
    - `e2e/meal-location.spec.ts`의 "AC-1, 2, 3, 7, 8" 흐름이 리뷰 수정 직후 여러 spec을 같이 돌릴 때 2번 실패했다(오류 내용은 못 잡음). 단독 실행과 반복 54회(워커 6개)는 모두 통과했다. 다시 나오면 원인(입력 blur 반영, 서버 부하)을 확인한다.
    - `docs/_templates/plan.md`의 AC 표에는 검증 층 태그(`[E2E]`, `[단위]`, `[정적]`) 열이 아직 없다. 넣을지 정한다(규칙 문서라 승인 필요).
-9. API 요청 제한 보강: 트래픽이 늘거나 CSV 내보내기 남용이 보이면 검토한다.
-   - 지금은 서버 메모리(Map)로 세서 Vercel 인스턴스끼리 공유되지 않는다 (`src/app/api/lotto/draws/route.ts`, `export/route.ts`).
+10. API 요청 제한 보강: 트래픽이 늘거나 CSV 내보내기 남용이 보이면 검토한다.
+   - 지금은 서버 메모리(Map)로 세서 Vercel 인스턴스끼리 공유되지 않는다. 3곳에 있던 복사본은 2026-12-01에 `src/lib/rate-limit.ts`(`createRateLimiter`)로 합쳤다(`draws`, `export`, `meal/weather` 라우트).
    - 순서: Vercel Firewall rate limit 규칙(코드 변경 없음, 요금제 확인) → 안 되면 Upstash Redis + `@upstash/ratelimit`.
-10. 전체적인 불필요한 파일 및 코드 확인
+11. 전체적인 불필요한 파일 및 코드 확인
    - 2026-11-30: 뭐 먹지·운빨 뽑기의 `status`, `noscript-notice`, `disclaimer-notice`를 `src/components/common/`으로, 두 copy-rule의 공통 금지어를 `src/constants/copy-rule-common.constant.ts`로 합쳤다. 남은 것: 손 없는 날 `disclaimer-notice`(aside+아이콘이라 모양이 다름). fortune·tarot·dream의 `NoscriptNotice` 3종도 공용으로 합쳤다.
    - 난수는 합치지 않는다. 운빨 뽑기는 `Math.random` 대체가 없어야 해서(`COMPLIANCE.md`) `src/lib/random.ts`와 따로 둔 것이다. 합치려면 `lib/`에 대체 없는 함수를 새로 만들어야 한다.
    - `docs/archive/lucky-draw/qa-report.md` 등에 남은 옛 실패 기록과 임시 문구를 정리한다.
    - 운세 `fortune-lunar.util.ts`와 공용 `src/lib/lunar-calendar.ts`의 중복은 2026-12-01에 음→양 변환(`convertLunarToSolar`)과 만 나이 계산을 공용으로 올려 정리했다. fortune 쪽은 `isFromLunar: true`만 붙여 다시 내보낸다.
-11. 돌림판 결과 가리기의 한계: 칸 글자는 숨기지만 칸 경계선과 바늘 위치로 칸을 셀 수 있다. FAQ에 한계를 적었다. 더 막으려면 설계부터 다시 봐야 한다.
+12. 화면 간 값 전달 후속(`docs/screen-handoff/`): ②(띠·별자리 운세에서 칩을 고르면 궁합용 값이 바로 메모리에 들어감)는 같은 탭에서 헤더 메뉴로 궁합에 가도 마지막 선택이 채워질 수 있다. 거슬리면 서버 페이지의 궁합 링크(`app/fortune/tti/page.tsx`, `star-sign/page.tsx`)를 `ScreenHandoffLinkComponent`로 바꿔 클릭할 때만 값을 넘기게 한다. 또 `axios`·`zustand`·`downloadjs`는 각각 한두 곳에서만 써서(`src/lib/http.ts`, 로딩 스토어, `use-share.hook.ts`) `fetch`로 바꾸면 의존성 3개를 줄일 수 있다(라이선스 문서도 갱신).
+13. 돌림판 결과 가리기의 한계: 칸 글자는 숨기지만 칸 경계선과 바늘 위치로 칸을 셀 수 있다. FAQ에 한계를 적었다. 더 막으려면 설계부터 다시 봐야 한다.
 
 # 배포 후 확인할 일
 
-1. 꿈 소재 50개(`docs/dream/copy-log.md`)는 사용자가 읽었지만 웹에서 같은 문구가 있는지 보는 샘플 점검은 아직 안 했다(`docs/dream-expand/plan.md`의 작성 순서). 광고를 붙이는 페이지라 대표 문장 몇 개를 검색해 본다.
+1. 꿈 소재 2차 75개(DR-Y·DR-Z, `docs/dream/copy-log.md`에 "검수 대기")는 사용자 검수 전이다. 우회 소재 5개(조상, 제사 지내는 꿈, 작별 인사하는 꿈, 배웅하는 꿈, 먼 길 떠나는 꿈)를 먼저 본다. 1·2차 모두 웹에서 같은 문구가 있는지 보는 샘플 점검은 아직 안 했다(`docs/dream-expand/plan.md`의 작성 순서). 광고를 붙이는 페이지라 대표 문장 몇 개를 검색해 본다.
 기능별로 아직 남은 것만 적는다. 실기기·브라우저 수동 확인과 문구 최종 읽기는 모두 끝났다(사용자 확인 2026-11-30). 옛 목록은 `git show <정리 커밋 바로 앞 커밋>:docs/TODO.md`로 본다.
 
 2. 지도 링크(카카오맵, 네이버지도, 구글 지도) 이용 정책. 구글 Maps 약관 3.2.2와 네이버 웹 검색 링크는 공식 근거를 못 찾았다.
@@ -89,7 +91,8 @@
 12. 궁합: 띠 원진 6쌍(용-닭, 뱀-원숭이는 출처마다 다름)은 현재 여러 사이트가 쓰는 쪽이다.
 13. 손 없는 날: 외부 출처 `lifedestiny.co.kr` 날짜가 음력 끝자리 규칙과 맞지 않는다(원인 미확정, 참고하지 않음, `docs/archive/no-son-days/verification.md`).
 14. `waitForHydration`이 reload 뒤에 빠진 e2e: `compatibility.spec.ts`(305, 415행), `lucky-draw.spec.ts`(741행), `tarot.spec.ts`(176행). 간헐 실패가 나오면 같은 한 줄을 붙인다.
-15. 문서에 남은 옛 내용: `docs/archive/meal-location/ui-ux-design.md`의 옛 입력란 위치(맨 위 변경 기록이 우선), `docs/archive/share-tarot/ui-ux-design.md`의 옛 3장 요약 기준(구현은 line-clamp-2).
+15. `LOTTO_DELAY_MS`(로또 조회 인위적 지연) 기본값을 2000에서 0으로 바꿨다. 운영 환경변수에 값이 남아 있으면 그 값이 계속 쓰이니 Vercel에서 확인한다. `/api/lotto/sync`의 `from`~`to` 범위 호출은 한 번에 200회차까지만 된다(크론 `?forward`는 영향 없음). 안 쓰던 `/api/og-image`와 `.archify/`는 지웠다.
+16. 문서에 남은 옛 내용: `docs/archive/meal-location/ui-ux-design.md`의 옛 입력란 위치(맨 위 변경 기록이 우선), `docs/archive/share-tarot/ui-ux-design.md`의 옛 3장 요약 기준(구현은 line-clamp-2).
 
 # 문서 정리 규칙
 
@@ -98,4 +101,4 @@
 - `docs/fortune/`처럼 거대한 `design.md`, `ui-ux-design.md`, `plan.md`는 요약본(결정과 AC만)과 상세본으로 나눌지 검토한다.
 - 정리 이력: 2026-11-24~26에 끝난 기능의 `dev-tasks.md`, `qa-report.md`, `design.md`, `ui-ux-design.md`와 일부 폴더 전체를 `docs/archive/`로 옮겼다. 2026-11-30에 하네스 정리로 지워진 `meal-weather`, `text-slim`, `result-next-links`, `site-polish`, `swagger-docs`, `roulette-common`의 문서는 `git show 176b4a5:docs/<기능>/<파일>`로 본다. 2026-12-01에 plan.md만 남은 폴더 11개와 끝난 기능의 `copy-log.md`·`verification.md`(compatibility, daily-luck-card, meal-location, meal-weather, menu-meals, no-son-days)를 옮기고 `REFACTORING.md`를 지웠다. `docs/archive/` 안 옛 문서의 `docs/<기능>/` 링크는 당시 기록이라 그대로 둔다. `fortune`, `tarot`, `dream`의 `copy-log.md`는 아직 쓰는 폴더라 두었다.
 - 2026-12-01 컴포넌트 합치기: 안 쓰던 `coming-soon.component`와 `use-capture.hook`을 지웠다. fortune·tarot `result-notice`는 `src/components/common/crisis-result-notice.component.tsx`로, dream·fortune·tarot `disclaimer-notice`와 lucky-draw `result-notice`는 공용 `DisclaimerNoticeComponent`(`align` prop)로, 두 궁합 `root`는 `features/fortune/shared/components/compatibility-root.component.tsx`로 합쳤다. 합치지 않기로 한 것: share-card 9종(레이아웃이 다름), dream·tarot `crisis-notice`(동작 다름), dream·no-son-days `breadcrumb`(데이터 방식 다름), fortune `tti`·`star-sign` 및 두 궁합의 `panel`·`guide`(문구와 입력이 다름), `lucky-draw`·`meal` `spin-panel`(마크업 다름, 한쪽을 다시 고칠 때 같이 본다). 12줄 이하 파일 24개는 `constants`·`types` 분리 규칙에 따른 것이라 그대로 둔다.
-- 2026-12-01 방문자 늘리기 작업(문구·화면·법령 근거는 사용자가 확인함): 꿈 소재 120개에서 180개로(`docs/dream-expand/plan.md`, 이력은 `docs/dream/copy-log.md`, 전부 검수 완료), 만 나이 계산기 `/age-calculator`와 음력↔양력 변환기 `/lunar-converter`(`docs/date-tools/`, 헤더 그룹 이름을 "날짜·달력"으로 바꿈), 손 없는 날 2차 중 이사 날짜 `/no-son-days/moving`(`docs/no-son-days-2/`). 건제12신·황도·결혼·개업 길일은 하지 않았다(출처 기준 결정이 먼저).
+- 2026-12-01 방문자 늘리기 작업(문구·화면·법령 근거는 사용자가 확인함): 꿈 소재 120개에서 180개로(`docs/dream-expand/plan.md`, 이력은 `docs/dream/copy-log.md`). 이어서 2차로 255개까지 늘렸다(`docs/dream-expand-2/plan.md`, 신체 10개와 죽음 우회 5개 포함, 모두 민감도 none), 만 나이 계산기 `/age-calculator`와 음력↔양력 변환기 `/lunar-converter`(`docs/date-tools/`, 헤더 그룹 이름을 "날짜·달력"으로 바꿈), 손 없는 날 2차 중 이사 날짜 `/no-son-days/moving`(`docs/no-son-days-2/`). 건제12신·황도·결혼·개업 길일은 하지 않았다(출처 기준 결정이 먼저, 사용자가 별로라고 판단함). 띠 계산기 `/tti-calculator`, 별자리 계산기 `/star-sign-calculator`, 날짜 계산기 `/date-calculator`(`docs/date-tools-2/`)도 만들었다. 기념일·D-day 계산기는 사용자가 앱을 쓰므로 만들지 않기로 했다. 쿼리 자동 조회: 날짜 계산기(`?start=&end=`, `?base=&days=&dir=`)와 음력 변환기(`?solar=`, `?lunar=YYYY-M-D&leap=1`)는 일반 날짜라 링크로 받아 열자마자 조회한다. 생년월일을 쓰는 화면(만 나이, 띠, 별자리, 운세)은 주소에 개인정보가 남아서 쿼리로 받지 않는다. "오늘"은 쿼리 없이 기기 시각(KST)으로 자동 채워진다. 화면 간 값 전달(`docs/screen-handoff/`): 띠·별자리 계산기 결과, 찾기·목록, 운빨 카드, 꿈(12지), 궁합 1~2월생 안내에서 운세·궁합으로 갈 때 띠·별자리 key를 메모리 슬롯(`src/lib/screen-handoff.ts`)으로 넘겨 바로 채운다. 생년월일·시각은 넘기지 않고 저장소·주소도 쓰지 않으며, 읽으면 지워져 새로고침하면 사라진다. 운빨 카드 뭐 먹지 블록은 끼니를, 날짜 계산기(N일 후·전)는 `?date=`로 손 없는 날 달력의 그 날을 표시한다(2026~2049 안일 때만). 궁합에서 key로 시작한 첫 사람은 연령 확인을 건너뛴다(운세 칩 선택과 같은 기준). 입력 없는 "오늘의 운세" 미리보기는 색인·유입 숫자를 1~2주 본 뒤 정한다.

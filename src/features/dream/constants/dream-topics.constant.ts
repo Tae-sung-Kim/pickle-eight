@@ -19,4 +19,4 @@ export const DREAM_TOPICS: readonly DreamTopicType[] = [
 ];
 
 /** 목표 소재 수. 데이터 검사(AC-42)가 DREAM_TOPICS.length와 비교한다 */
-export const DREAM_TOPIC_COUNT = 180;
+export const DREAM_TOPIC_COUNT = 255;

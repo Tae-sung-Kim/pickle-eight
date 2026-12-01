@@ -8,6 +8,7 @@ import { StatusComponent } from '@/components/common/status.component';
 import { ShareCardFrameComponent } from '@/components/share/share-card-frame.component';
 import { ShareCardHostComponent } from '@/components/share/share-card-host.component';
 import { SharePanelComponent } from '@/components/share/share-panel.component';
+import { MEAL_LIST } from '@/features/meal/constants/meal.constant';
 import {
   getMealChangeAnnouncement,
   getMealResultAnnouncement,
@@ -26,7 +27,10 @@ import { useMealRoulette } from '@/features/meal/roulette/hooks/use-meal-roulett
 import { useMealWeather } from '@/features/meal/roulette/hooks/use-meal-weather.hook';
 import { buildMealShareCard } from '@/features/meal/utils/meal-share.util';
 import { useShare } from '@/hooks/use-share.hook';
+import { useTakeScreenHandoff } from '@/hooks/use-take-screen-handoff.hook';
 import { toShareCardKey } from '@/lib/share';
+
+const MEAL_KEYS = MEAL_LIST.map((m) => m.key);
 
 /**
  * MealRouletteComponent
@@ -67,6 +71,11 @@ export function MealRouletteComponent(): JSX.Element {
   const resolvingRef = useRef(false);
   const mountedRef = useRef(true);
   const [isResolving, setIsResolving] = useState(false);
+
+  // 운빨 카드에서 넘어온 끼니. StrictMode 이중 effect에서도 한 번만 읽는다
+  useTakeScreenHandoff('/meal', MEAL_KEYS, (handoff) => {
+    setMeal(handoff.key);
+  });
 
   useEffect(() => {
     mountedRef.current = true;

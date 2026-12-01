@@ -1,0 +1,77 @@
+import type {
+  DhLottoApiResponseType,
+  LottoDrawType,
+} from '@/features/lotto/types/lotto.type';
+
+/** 한 번의 sync 호출이 처리할 최대 회차 수 */
+export const SYNC_MAX_RANGE = 200 as const;
+
+/** 크론 인증. 비밀값이 없거나 틀리면 던진다(개발 환경 제외) */
+export function requireCronSecret(req: Request): void {
+  if (process.env.NODE_ENV === 'development') {
+    return;
+  }
+
+  const configured = process.env.CRON_SECRET;
+  if (!configured) {
+    throw new Error('Unauthorized');
+  }
+  const headerSecret = req.headers.get('x-cron-secret');
+  const auth =
+    req.headers.get('authorization') || req.headers.get('Authorization');
+  const bearer = auth?.startsWith('Bearer ')
+    ? auth.slice('Bearer '.length)
+    : null;
+  if (headerSecret !== configured && bearer !== configured) {
+    throw new Error('Unauthorized');
+  }
+}
+
+/** 동행복권 응답 한 건을 저장 형식으로 바꾼다 */
+export function mapToLottoDraw(
+  raw: DhLottoApiResponseType['data']['list'][0]
+): LottoDrawType {
+  const numbers = [
+    raw.tm1WnNo,
+    raw.tm2WnNo,
+    raw.tm3WnNo,
+    raw.tm4WnNo,
+    raw.tm5WnNo,
+    raw.tm6WnNo,
+  ];
+  const sorted = numbers.slice().sort((a, b) => a - b) as [
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+  ];
+  const drawDate = `${raw.ltRflYmd.slice(0, 4)}-${raw.ltRflYmd.slice(
+    4,
+    6
+  )}-${raw.ltRflYmd.slice(6, 8)}`;
+
+  return {
+    drawNumber: raw.ltEpsd,
+    drawDate,
+    numbers: sorted,
+    bonusNumber: raw.bnsWnNo,
+    firstWinCount: raw.rnk1WnNope,
+    firstPrizeAmount: raw.rnk1WnAmt,
+    secondWinCount: raw.rnk2WnNope,
+    secondPrizeAmount: raw.rnk2WnAmt,
+    secondTotalAmount: raw.rnk2SumWnAmt,
+    thirdWinCount: raw.rnk3WnNope,
+    thirdPrizeAmount: raw.rnk3WnAmt,
+    thirdTotalAmount: raw.rnk3SumWnAmt,
+    fourthWinCount: raw.rnk4WnNope,
+    fourthPrizeAmount: raw.rnk4WnAmt,
+    fourthTotalAmount: raw.rnk4SumWnAmt,
+    fifthWinCount: raw.rnk5WnNope,
+    fifthPrizeAmount: raw.rnk5WnAmt,
+    fifthTotalAmount: raw.rnk5SumWnAmt,
+    totalWinners: raw.sumWnNope,
+    totalSalesAmount: raw.rlvtEpsdSumNtslAmt,
+  };
+}

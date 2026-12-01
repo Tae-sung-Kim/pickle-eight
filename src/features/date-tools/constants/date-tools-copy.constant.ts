@@ -1,6 +1,8 @@
 import type {
   DateToolsAgeErrorType,
+  DateToolsDiffErrorType,
   DateToolsLunarToSolarErrorType,
+  DateToolsShiftErrorType,
   DateToolsSolarToLunarErrorType,
 } from '@/features/date-tools/types/date-tools.type';
 
@@ -145,6 +147,102 @@ export const DATE_TOOLS_LUNAR = {
         question: '다른 달력 앱과 날짜가 다를 수 있나요?',
         answer:
           '한국천문연구원 음양력 정보를 바탕으로 하지만 참고용 결과입니다. 중요한 일정은 다른 자료와 함께 확인해 주세요.',
+      },
+    ],
+  },
+} as const;
+
+/** 날짜 계산기 문구 전부. 화면 코드는 이 상수만 쓴다 */
+export const DATE_TOOLS_DATE = {
+  seo: {
+    title: '날짜 계산기 - 두 날짜 사이 일수와 며칠 후 날짜',
+    description:
+      '두 날짜 사이가 며칠인지, 기준일에서 며칠 후·며칠 전이 무슨 날짜와 요일인지 계산합니다. 시작일 포함 일수도 함께 보여 드립니다.',
+    keywords: ['날짜 계산기', '날짜 차이 계산', '며칠 후 날짜', '날짜 빼기'],
+    ogAlt: '날짜 계산기',
+    breadcrumbName: '날짜 계산기',
+  },
+  view: {
+    title: '날짜 계산기',
+    description: '두 날짜 사이 일수와 기준일에서 며칠 후·전 날짜를 계산합니다.',
+    diffHeading: '날짜 차이',
+    startLabel: '시작일',
+    endLabel: '끝 날',
+    diffSubmit: '차이 계산하기',
+    diffIdle: '두 날짜를 넣고 차이 계산하기를 눌러 주세요.',
+    excludeText: (days: number): string => `시작일 제외 ${days}일`,
+    includeText: (days: number): string => `시작일 포함 ${days + 1}일`,
+    reverseText: (days: number): string =>
+      `끝 날이 시작일보다 ${days}일 앞입니다.`,
+    shiftHeading: 'N일 후·전 날짜',
+    baseLabel: '기준일',
+    daysLabel: '일수',
+    daysUnit: '일',
+    directionLabel: '방향',
+    after: '후',
+    before: '전',
+    shiftSubmit: '날짜 계산하기',
+    shiftIdle: '기준일과 일수를 넣고 날짜 계산하기를 눌러 주세요.',
+    shiftText: (
+      base: string,
+      days: number,
+      direction: string,
+      date: string
+    ): string => `${base} 기준 ${days}일 ${direction} 날짜는 ${date}입니다.`,
+    dateText: (
+      year: number,
+      month: number,
+      day: number,
+      weekday: string
+    ): string => `${year}년 ${month}월 ${day}일 (${weekday})`,
+    weekdays: ['일', '월', '화', '수', '목', '금', '토'],
+    nextLinkIntro: '날짜를 정하는 중이라면 손 없는 날 달력도 확인해 보세요.',
+    nextLinkLabel: '손 없는 날 달력 보기',
+    nextLinkHref: '/no-son-days',
+  },
+  errors: {
+    diff: {
+      empty: '시작일과 끝 날을 모두 넣어 주세요.',
+      'invalid-date': '없는 날짜입니다. 날짜를 다시 확인해 주세요.',
+      'out-of-range':
+        '1900년 1월 1일부터 2100년 12월 31일까지의 날짜만 계산할 수 있습니다.',
+    } satisfies Record<DateToolsDiffErrorType, string>,
+    shift: {
+      empty: '기준일과 일수를 모두 넣어 주세요.',
+      'invalid-date': '없는 날짜입니다. 날짜를 다시 확인해 주세요.',
+      'out-of-range':
+        '1900년 1월 1일부터 2100년 12월 31일까지의 날짜만 계산할 수 있습니다.',
+      'invalid-days': '일수는 0부터 36500까지의 정수로 넣어 주세요.',
+      'result-out-of-range':
+        '계산한 날짜가 1900년 1월 1일부터 2100년 12월 31일 사이를 벗어납니다.',
+    } satisfies Record<DateToolsShiftErrorType, string>,
+  },
+  disclaimer:
+    '이 계산은 참고용이며 법적 기한 계산에는 해당 기관의 기준을 따르세요.',
+  guide: {
+    heading: '날짜는 이렇게 계산합니다',
+    body: '두 날짜 사이 일수는 끝 날에서 시작일을 뺀 값이며, 시작일은 세지 않습니다. 시작일까지 센다면 그 값에 1을 더합니다. 날짜는 그레고리력의 윤년 규칙(4년마다, 100년 단위는 제외, 400년 단위는 다시 포함)으로 계산해서 1900년과 2100년의 2월 29일은 없는 날로 처리합니다. N일 후·전 날짜는 기준일에 일수를 더하거나 빼서 구하고 요일도 함께 보여 드립니다. 계산 범위는 1900년 1월 1일부터 2100년 12월 31일까지이며, 일수는 0부터 36500까지 넣을 수 있습니다.',
+  },
+  faq: {
+    items: [
+      {
+        question: '두 날짜 사이는 며칠인가요?',
+        answer:
+          '시작일과 끝 날을 넣으면 시작일을 빼고 센 일수와 시작일을 포함해 센 일수를 함께 보여 드립니다.',
+      },
+      {
+        question: '100일 뒤는 무슨 날인가요?',
+        answer:
+          '기준일과 일수를 넣고 후를 고르면 그날의 날짜와 요일을 알려 드립니다. 100일을 넣고 계산해 보세요.',
+      },
+      {
+        question: '끝 날이 시작일보다 앞서면 어떻게 되나요?',
+        answer: '"끝 날이 시작일보다 N일 앞입니다"처럼 알려 드립니다.',
+      },
+      {
+        question: '1900년 이전이나 2100년 이후 날짜도 되나요?',
+        answer:
+          '1900년 1월 1일부터 2100년 12월 31일까지만 계산합니다. 범위 밖 날짜를 넣으면 안내 문구가 나옵니다.',
       },
     ],
   },

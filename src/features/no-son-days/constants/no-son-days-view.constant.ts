@@ -49,11 +49,13 @@ export const NO_SON_DAYS_VIEW = {
       `음력 ${isLeap ? '윤' : ''}${month}월 ${day}일`,
   },
   calendar: {
+    markedSr: '선택한 날',
     prev: '이전 달',
     next: '다음 달',
     legend: {
       noSon: '손 없는 날',
       today: '오늘',
+      marked: '선택한 날',
       note: '작은 숫자는 음력, 윤은 윤달',
     },
     monthSummary: (month: number, days: readonly number[]) =>

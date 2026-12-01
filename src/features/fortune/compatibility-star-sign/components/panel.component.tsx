@@ -7,6 +7,7 @@ import {
   FORTUNE_COMPATIBILITY_TIME_UNKNOWN_LINE_TEMPLATE,
 } from '@/features/fortune/constants/fortune-compatibility-menu.constant';
 import { FORTUNE_COMPATIBILITY_AGE_BLOCKED_TEXTS } from '@/features/fortune/constants/fortune-compatibility-notice.constant';
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
 import { FORTUNE_COMPATIBILITY_STAR_SIGN_SAME_COPY } from '@/features/fortune/constants/fortune-compatibility-same-copy.constant';
 import {
   FORTUNE_COMPATIBILITY_ELEMENT_NAMES,
@@ -38,6 +39,7 @@ import {
   determineFortuneStarSign,
   resolveFortuneStarSignWithTime,
 } from '@/features/fortune/utils/fortune-star-sign.util';
+import { useTakeScreenHandoff } from '@/hooks/use-take-screen-handoff.hook';
 
 const TIME_PAD_LENGTH = 2;
 
@@ -49,6 +51,8 @@ const FLOW_CONFIG = {
   determine: determineFortuneStarSign,
   resolveWithTime: resolveFortuneStarSignWithTime,
 } as const;
+
+const STAR_SIGN_KEYS = FORTUNE_STAR_SIGNS.map((sign) => sign.key);
 
 const STAR_SIGN_NAMES: Readonly<Record<FortuneStarSignKeyType, string>> =
   Object.fromEntries(
@@ -112,6 +116,7 @@ export function FortuneCompatibilityStarSignPanelComponent({
     choose,
     swapCandidate,
     reset,
+    startFirst,
   } = useCompatibilityFlow<FortuneStarSignKeyType>(FLOW_CONFIG);
 
   const [lastInput, setLastInput] = useState<FortuneBirthInputType | null>(
@@ -120,6 +125,15 @@ export function FortuneCompatibilityStarSignPanelComponent({
   // "다시 입력"으로 첫 단계로 돌아온 경우에만 첫 단계 제목으로 포커스를 옮긴다
   const [hasReset, setHasReset] = useState(false);
   const ageTitleRef = useRef<HTMLHeadingElement>(null);
+
+  // 운세·계산기에서 넘어온 별자리로 첫 사람을 채운다. StrictMode 이중 effect에서도 한 번만 읽는다
+  useTakeScreenHandoff(
+    FORTUNE_COMPATIBILITY_ROUTES.starSign,
+    STAR_SIGN_KEYS,
+    (handoff) => {
+      startFirst(handoff.key, false);
+    }
+  );
 
   const isAgeBlocked = state.step === 'age-blocked';
   useEffect(() => {

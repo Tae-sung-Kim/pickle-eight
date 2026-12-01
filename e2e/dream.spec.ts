@@ -2,11 +2,13 @@ import { expect, type Page, test } from '@playwright/test';
 import { CRISIS_PHONES } from '@/constants/crisis-phone.constant';
 import {
   DREAM_CRISIS_PANEL_TITLE,
+  DREAM_CRISIS_PHONES_TITLE,
   DREAM_DISCLAIMER_TEXT,
   DREAM_EMPTY_BUTTON_LABEL,
   DREAM_EMPTY_TITLE,
   DREAM_SEARCH_LABEL,
   DREAM_SECTION_TITLES,
+  DREAM_SOOTHING_TITLE,
 } from '@/features/dream/constants/dream-notice.constant';
 import { DREAM_TOPICS } from '@/features/dream/constants/dream-topics.constant';
 import { declineCookies, watchPageErrors } from './helpers/common.util';
@@ -205,14 +207,34 @@ test('새 소재 3개가 열리고 sitemap에 있으며 허브에서 "고추잠�
   page,
   request,
 }) => {
-  for (const slug of ['lake', 'job-interview', 'television']) {
+  const slugs = [
+    'lake',
+    'job-interview',
+    'television',
+    'owl',
+    'commuting-to-work',
+    'head',
+    'ancestral-rites',
+  ];
+  for (const slug of slugs) {
     const res = await page.goto(`${HUB}/${slug}`);
     expect.soft(res?.status()).toBeLessThan(400);
     await expect.soft(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-    await expect.soft(page.getByText(DREAM_DISCLAIMER_TEXT)).toBeVisible();
+    await expect
+      .soft(page.getByText(DREAM_DISCLAIMER_TEXT).first())
+      .toBeVisible();
+    // 민감도 none 소재: 위기 완화 블록 없음, 하단 공통 상담 안내는 있음
+    if (slug === 'head' || slug === 'ancestral-rites') {
+      await expect
+        .soft(page.getByText(DREAM_SOOTHING_TITLE, { exact: true }))
+        .toHaveCount(0);
+      await expect
+        .soft(page.getByText(DREAM_CRISIS_PHONES_TITLE, { exact: true }))
+        .toBeVisible();
+    }
   }
   const xml = await (await request.get('/sitemap.xml')).text();
-  for (const slug of ['lake', 'job-interview', 'television']) {
+  for (const slug of slugs) {
     expect.soft(xml).toContain(`/dream/${slug}<`);
   }
   await openHub(page);

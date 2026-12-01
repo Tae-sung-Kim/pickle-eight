@@ -21,7 +21,7 @@ export async function POST(req: Request): Promise<Response> {
     }
 
     // For now, just log. In production, forward to a logging service or store minimally.
-    console.warn('[CSP-REPORT]', JSON.stringify(payload));
+    console.warn('[CSP-REPORT]', JSON.stringify(payload).slice(0, 2000));
   } catch (err) {
     console.error('[CSP-REPORT] parse-error', err);
   }

@@ -6,6 +6,7 @@ import {
   FORTUNE_COMPATIBILITY_TIME_UNKNOWN_LINE_TEMPLATE,
 } from '@/features/fortune/constants/fortune-compatibility-menu.constant';
 import { FORTUNE_COMPATIBILITY_AGE_BLOCKED_TEXTS } from '@/features/fortune/constants/fortune-compatibility-notice.constant';
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
 import { FORTUNE_COMPATIBILITY_TTI_SAME_COPY } from '@/features/fortune/constants/fortune-compatibility-same-copy.constant';
 import { FORTUNE_COMPATIBILITY_TTI_RELATION_NAMES } from '@/features/fortune/constants/fortune-compatibility-tti.constant';
 import {
@@ -39,6 +40,7 @@ import {
   determineFortuneTti,
   resolveFortuneTtiWithTime,
 } from '@/features/fortune/utils/fortune-tti.util';
+import { useTakeScreenHandoff } from '@/hooks/use-take-screen-handoff.hook';
 
 /** 24절기 인덱스 2 = 입춘 */
 const LICHUN_TERM_INDEX = 2;
@@ -51,6 +53,8 @@ const TTI_FLOW_CONFIG = {
   determine: determineFortuneTti,
   resolveWithTime: resolveFortuneTtiWithTime,
 } as const;
+
+const TTI_KEYS = FORTUNE_ZODIAC.map((zodiac) => zodiac.key);
 
 const TTI_NAME_BY_KEY = Object.fromEntries(
   FORTUNE_ZODIAC.map((zodiac) => [zodiac.key, zodiac.name])
@@ -101,6 +105,7 @@ export function FortuneCompatibilityTtiPanelComponent({
     choose,
     swapCandidate,
     reset,
+    startFirst,
   } = useCompatibilityFlow<FortuneTtiKeyType>(TTI_FLOW_CONFIG);
   const [lunarInput, setLunarInput] = useState<FortuneBirthInputType | null>(
     null
@@ -108,6 +113,15 @@ export function FortuneCompatibilityTtiPanelComponent({
   // "다시 입력"으로 첫 단계에 돌아온 뒤에는 첫 단계 h2로 포커스를 옮긴다
   const [hasReset, setHasReset] = useState(false);
   const ageTitleRef = useRef<HTMLHeadingElement>(null);
+
+  // 운세·계산기에서 넘어온 띠로 첫 사람을 채운다. StrictMode 이중 effect에서도 한 번만 읽는다
+  useTakeScreenHandoff(
+    FORTUNE_COMPATIBILITY_ROUTES.tti,
+    TTI_KEYS,
+    (handoff) => {
+      startFirst(handoff.key, handoff.isEarlyYear);
+    }
+  );
 
   const step = state.step;
   const pendingStep =
@@ -195,6 +209,9 @@ export function FortuneCompatibilityTtiPanelComponent({
                   text: FORTUNE_CALC_BASIS_TTI,
                   linkLabel: FORTUNE_COMPATIBILITY_LABELS.ttiFortune,
                   href: FORTUNE_ROUTES.tti,
+                  handoff: {
+                    key: first.isEarlyYear ? first.key : second.key,
+                  },
                 }
               : null
           }

@@ -90,10 +90,10 @@ export const LOTTO_RATE_LIMIT_MAX = 60 as const; // max requests per IP per wind
 export const DH_LOTTO_ENDPOINT =
   'https://www.dhlottery.co.kr/lt645/selectPstLt645Info.do' as const;
 // Optional server-side artificial delay (ms) to throttle bursty user fetches
-// Configure via LOTTO_DELAY_MS (number). Defaults to 2000ms.
+// Configure via LOTTO_DELAY_MS (number). Defaults to 0(지연 없음).
 export const LOTTO_ARTIFICIAL_DELAY_MS: number = (() => {
   const raw = (process.env.LOTTO_DELAY_MS || '').trim();
   const n = Number(raw);
   if (Number.isFinite(n) && n >= 0) return n;
-  return 2000;
+  return 0;
 })();

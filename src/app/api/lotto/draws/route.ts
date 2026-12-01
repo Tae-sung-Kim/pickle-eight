@@ -7,28 +7,12 @@ import {
 } from '@/features/lotto/constants/lotto.constant';
 import { lottoRepository } from '@/features/lotto/services/lotto.repository';
 import type { LottoDrawType } from '@/features/lotto/types/lotto.type';
+import { createRateLimiter } from '@/lib/rate-limit';
 
-// ===== Simple in-memory rate limiter =====
-const rateMap = new Map<string, { count: number; resetAt: number }>();
-
-function getClientIp(req: Request): string {
-  const xf = req.headers.get('x-forwarded-for') || '';
-  const ip = xf.split(',')[0]?.trim();
-  return ip || req.headers.get('x-real-ip') || 'unknown';
-}
-
-function checkRate(req: Request): boolean {
-  const ip = getClientIp(req);
-  const now = Date.now();
-  const rec = rateMap.get(ip);
-  if (!rec || now > rec.resetAt) {
-    rateMap.set(ip, { count: 1, resetAt: now + LOTTO_RATE_LIMIT_WINDOW_MS });
-    return true;
-  }
-  if (rec.count >= LOTTO_RATE_LIMIT_MAX) return false;
-  rec.count += 1;
-  return true;
-}
+const checkRate = createRateLimiter(
+  LOTTO_RATE_LIMIT_WINDOW_MS,
+  LOTTO_RATE_LIMIT_MAX
+);
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -191,9 +175,9 @@ export async function GET(request: Request) {
     if (query.kind === 'single') return handleSingle(query.drwNo);
     return handleRange(query.from, query.to);
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Unknown error';
+    console.error('[lotto/draws]', err);
     return NextResponse.json(
-      { error: message },
+      { error: 'server_error' },
       { status: 500, headers: { 'Cache-Control': 'no-store' } }
     );
   }

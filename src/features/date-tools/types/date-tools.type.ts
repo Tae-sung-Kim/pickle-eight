@@ -31,3 +31,22 @@ export type DateToolsLunarToSolarResultType =
   | Readonly<{ ok: false; error: DateToolsLunarToSolarErrorType }>;
 
 export type DateToolsDirectionType = 'solar-to-lunar' | 'lunar-to-solar';
+
+export type DateToolsDiffErrorType = 'empty' | 'invalid-date' | 'out-of-range';
+
+export type DateToolsDiffResultType =
+  | Readonly<{ ok: true; days: number }>
+  | Readonly<{ ok: false; error: DateToolsDiffErrorType }>;
+
+export type DateToolsShiftErrorType =
+  | 'empty'
+  | 'invalid-date'
+  | 'out-of-range'
+  | 'invalid-days'
+  | 'result-out-of-range';
+
+export type DateToolsShiftResultType =
+  | Readonly<{ ok: true; dateKey: string; weekdayIndex: number }>
+  | Readonly<{ ok: false; error: DateToolsShiftErrorType }>;
+
+export type DateToolsShiftDirectionType = 'after' | 'before';
