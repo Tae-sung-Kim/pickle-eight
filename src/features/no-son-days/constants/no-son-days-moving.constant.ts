@@ -1,4 +1,4 @@
-/** 이사 날짜 페이지 문구 전부 (docs/no-son-days-2/design.md 7장). 화면 코드는 이 상수만 쓴다 */
+/** 이사 날짜 페이지 문구 전부 (docs/archive/no-son-days-2/design.md 7장). 화면 코드는 이 상수만 쓴다 */
 export const NO_SON_DAYS_MOVING = {
   /** 목록에 보여 줄 손 없는 날 개수 */
   listCount: 6,

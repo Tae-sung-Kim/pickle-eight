@@ -2,7 +2,7 @@
 
 작성일: 2026-11-24
 작성: researcher
-용도: planner가 공유 기능 기획서(`docs/share/plan.md`)를 쓸 때 입력으로 쓴다.
+용도: planner가 공유 기능 기획서(`docs/archive/share/plan.md`)를 쓸 때 입력으로 쓴다.
 범위: 브라우저 공유 API 지원, 인앱 브라우저 동작, 결과 화면 이미지화 방법 비교, PC 대체 수단, 공유 링크 미리보기, 개인정보·라이선스. 기술 구현 방식의 최종 결정은 architect 몫이다.
 
 표시 규칙
