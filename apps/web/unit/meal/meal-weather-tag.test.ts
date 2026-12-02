@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
 import {
   MEAL_MENU_COUNTS,
   MEAL_MENUS,
-} from '@/features/meal/constants/meal-menu.constant';
-import { MEAL_WEATHER_TAGS } from '@/features/meal/constants/meal-weather-tag.constant';
-import type { MealKeyType } from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/constants/meal-menu.constant';
+import { MEAL_WEATHER_TAGS } from '@pickle-eight/core/meal/constants/meal-weather-tag.constant';
+import type { MealKeyType } from '@pickle-eight/core/meal/types/meal.type';
+import { describe, expect, it } from 'vitest';
 
 const MEALS: MealKeyType[] = ['breakfast', 'lunch', 'dinner'];
 const TAGS = ['snow', 'rain', 'hot', 'cold'] as const;

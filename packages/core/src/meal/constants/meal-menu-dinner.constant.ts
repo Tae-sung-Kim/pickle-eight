@@ -1,7 +1,7 @@
 import type {
   MealDinnerCategoryKeyType,
   MealMenuType,
-} from '@/features/meal/types/meal.type';
+} from '#core/meal/types/meal.type';
 
 /**
  * 저녁 메뉴 200개. 배열 순서가 돌림판 칸 순서다. 렌더링 중에 섞지 않는다.

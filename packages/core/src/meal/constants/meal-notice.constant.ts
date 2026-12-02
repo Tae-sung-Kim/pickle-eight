@@ -1,5 +1,5 @@
-import { MEAL_AREA_MAX_LENGTH } from '@/features/meal/constants/meal-area.constant';
-import type { MealWeatherTagType } from '@/features/meal/types/meal.type';
+import { MEAL_AREA_MAX_LENGTH } from '#core/meal/constants/meal-area.constant';
+import type { MealWeatherTagType } from '#core/meal/types/meal.type';
 
 /**
  * 화면 문구(확정). ui-ux-design.md 7장 문구 표를 그대로 옮겼다.

@@ -1,10 +1,9 @@
-import type { JSX } from 'react';
-
 import {
   MEAL_INTRO_TEXT,
   MEAL_STEPS,
   MEAL_STEPS_TITLE,
-} from '@/features/meal/constants/meal-notice.constant';
+} from '@pickle-eight/core/meal/constants/meal-notice.constant';
+import type { JSX } from 'react';
 
 /**
  * MealRouletteIntroComponent

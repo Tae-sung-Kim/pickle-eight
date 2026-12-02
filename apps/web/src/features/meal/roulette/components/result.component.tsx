@@ -1,17 +1,16 @@
-import type { JSX } from 'react';
-import { useId } from 'react';
-
 import {
   MEAL_ALTERNATIVES_LABEL,
   MEAL_PLACEHOLDER_IDLE_TEXT,
   MEAL_PLACEHOLDER_SPINNING_TEXT,
   MEAL_RESULT_NOTICE_TEXT,
-} from '@/features/meal/constants/meal-notice.constant';
-import { MealRouletteWeatherNoteComponent } from '@/features/meal/roulette/components/weather-note.component';
+} from '@pickle-eight/core/meal/constants/meal-notice.constant';
 import type {
   MealMenuType,
   MealWeatherSnapshotType,
-} from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/types/meal.type';
+import type { JSX } from 'react';
+import { useId } from 'react';
+import { MealRouletteWeatherNoteComponent } from '@/features/meal/roulette/components/weather-note.component';
 
 export type MealRouletteResultComponentPropsType = Readonly<{
   /** 결과 메뉴. null이면 PC 자리 표시만 그린다 */

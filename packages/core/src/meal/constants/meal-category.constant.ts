@@ -5,7 +5,7 @@ import type {
   MealDinnerCategoryKeyType,
   MealKeyType,
   MealStandardCategoryKeyType,
-} from '@/features/meal/types/meal.type';
+} from '#core/meal/types/meal.type';
 
 /** 점심 카테고리 6개. 저녁 앞 6개도 같은 순서다. 배열 순서가 칩 순서다 */
 export const MEAL_STANDARD_CATEGORIES = [

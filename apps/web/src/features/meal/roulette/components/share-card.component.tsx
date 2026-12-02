@@ -1,6 +1,5 @@
+import { MEAL_ALTERNATIVES_LABEL } from '@pickle-eight/core/meal/constants/meal-notice.constant';
 import type { JSX } from 'react';
-
-import { MEAL_ALTERNATIVES_LABEL } from '@/features/meal/constants/meal-notice.constant';
 import type { MealShareInputType } from '@/features/meal/utils/meal-share.util';
 
 type MenuTextStyleType = Readonly<{ size: number; lines: 1 | 2 | 3 }>;

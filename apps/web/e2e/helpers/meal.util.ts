@@ -1,13 +1,13 @@
-import { expect, type Page } from '@playwright/test';
-import { MEAL_LIST } from '@/features/meal/constants/meal.constant';
+import { MEAL_LIST } from '@pickle-eight/core/meal/constants/meal.constant';
 import {
   MEAL_CATEGORIES,
   MEAL_DEFAULT_CATEGORIES,
-} from '@/features/meal/constants/meal-category.constant';
-import { MEAL_LUCK_LINES } from '@/features/meal/constants/meal-luck.constant';
-import { MEAL_MENUS } from '@/features/meal/constants/meal-menu.constant';
-import * as notice from '@/features/meal/constants/meal-notice.constant';
-import type { MealKeyType } from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/constants/meal-category.constant';
+import { MEAL_LUCK_LINES } from '@pickle-eight/core/meal/constants/meal-luck.constant';
+import { MEAL_MENUS } from '@pickle-eight/core/meal/constants/meal-menu.constant';
+import * as notice from '@pickle-eight/core/meal/constants/meal-notice.constant';
+import type { MealKeyType } from '@pickle-eight/core/meal/types/meal.type';
+import { expect, type Page } from '@playwright/test';
 import { declineCookies } from './common.util';
 
 // /meal 화면 테스트용 헬퍼 (e2e/meal.spec.ts 전용)

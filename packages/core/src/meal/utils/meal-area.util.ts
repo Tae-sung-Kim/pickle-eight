@@ -3,8 +3,8 @@ import {
   MEAL_AREA_MAX_DIGIT_RUN,
   MEAL_AREA_MAX_DIGIT_TOTAL,
   MEAL_AREA_MAX_LENGTH,
-} from '@/features/meal/constants/meal-area.constant';
-import type { MealAreaInputResultType } from '@/features/meal/types/meal.type';
+} from '#core/meal/constants/meal-area.constant';
+import type { MealAreaInputResultType } from '#core/meal/types/meal.type';
 
 /** 전화번호나 상세 번지처럼 보이는 숫자 입력인지 검사 */
 function hasTooManyDigits(value: string): boolean {

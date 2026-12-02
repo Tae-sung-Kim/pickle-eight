@@ -5,7 +5,7 @@ import {
   MEAL_NO_REWARD_NOTICE_TEXT,
   MEAL_RANDOM_NOTICE_TEXT,
   MEAL_RESULT_NOTICE_TEXT,
-} from '@/features/meal/constants/meal-notice.constant';
+} from '#core/meal/constants/meal-notice.constant';
 
 /**
  * 표현 규칙 검사 전용 목록 (QA의 e2e 검사에서 쓴다).

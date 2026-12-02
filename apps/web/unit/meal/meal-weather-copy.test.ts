@@ -1,12 +1,12 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, test } from 'vitest';
 import {
   MEAL_FORBIDDEN_PATTERNS,
   MEAL_FORBIDDEN_TERMS,
-} from '@/features/meal/constants/meal-copy-rule.constant';
+} from '@pickle-eight/core/meal/constants/meal-copy-rule.constant';
+import * as notice from '@pickle-eight/core/meal/constants/meal-notice.constant';
+import { describe, expect, test } from 'vitest';
 import { MEAL_FAQ } from '@/features/meal/constants/meal-faq.constant';
-import * as notice from '@/features/meal/constants/meal-notice.constant';
 
 const TAGS = ['snow', 'rain', 'hot', 'cold'] as const;
 const RANDOM_TAIL = '결과는 여전히 무작위예요.';
@@ -67,13 +67,21 @@ describe('meal-weather 문구', () => {
   });
 
   test('meal 상수 전체에 "같은 확률"·"추천하거나 평가하지"가 없다', () => {
-    const dir = join(process.cwd(), 'src/features/meal/constants');
-    const hits = readdirSync(dir)
-      .filter((f) => f.endsWith('.ts'))
-      .filter((f) => {
-        const s = readFileSync(join(dir, f), 'utf8');
-        return s.includes('같은 확률') || s.includes('추천하거나 평가하지');
-      });
+    // 상수는 core(순수)와 web(seo·share·faq)에 나뉘어 있어 둘 다 본다
+    const dirs = [
+      join(process.cwd(), '../../packages/core/src/meal/constants'),
+      join(process.cwd(), 'src/features/meal/constants'),
+    ];
+    const files = dirs.flatMap((dir) =>
+      readdirSync(dir)
+        .filter((f) => f.endsWith('.ts'))
+        .map((f) => join(dir, f))
+    );
+    expect(files.length).toBeGreaterThan(15);
+    const hits = files.filter((f) => {
+      const s = readFileSync(f, 'utf8');
+      return s.includes('같은 확률') || s.includes('추천하거나 평가하지');
+    });
     expect(hits).toEqual([]);
   });
 });

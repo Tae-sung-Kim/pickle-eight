@@ -1,16 +1,3 @@
-import type { JSX, ReactNode } from 'react';
-import { useId } from 'react';
-
-import { CollapsibleComponent } from '@/components/common/collapsible.component';
-import { Label } from '@/components/ui/label';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { Switch } from '@/components/ui/switch';
 import {
   MEAL_REGION_NOTICE_TEXT,
   MEAL_REGION_TITLE,
@@ -22,10 +9,22 @@ import {
   MEAL_WEATHER_SWITCH_LABEL,
   MEAL_WEATHER_SWITCH_OFF_TEXT,
   MEAL_WEATHER_SWITCH_ON_TEXT,
-} from '@/features/meal/constants/meal-notice.constant';
-import { MEAL_WEATHER_REGIONS } from '@/features/meal/constants/meal-weather-region.constant';
-import type { MealWeatherRegionKeyType } from '@/features/meal/types/meal.type';
-import { isMealWeatherRegionKey } from '@/features/meal/utils/meal-weather.util';
+} from '@pickle-eight/core/meal/constants/meal-notice.constant';
+import { MEAL_WEATHER_REGIONS } from '@pickle-eight/core/meal/constants/meal-weather-region.constant';
+import type { MealWeatherRegionKeyType } from '@pickle-eight/core/meal/types/meal.type';
+import { isMealWeatherRegionKey } from '@pickle-eight/core/meal/utils/meal-weather.util';
+import type { JSX, ReactNode } from 'react';
+import { useId } from 'react';
+import { CollapsibleComponent } from '@/components/common/collapsible.component';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
 
 // Radix Select는 빈 문자열 항목 값을 허용하지 않아 '선택 안 함'에 대체 값을 쓴다
 const NONE_VALUE = '__none__';

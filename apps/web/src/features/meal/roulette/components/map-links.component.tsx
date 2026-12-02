@@ -1,21 +1,20 @@
-import { ExternalLink } from 'lucide-react';
-import type { JSX } from 'react';
-
-import { Button } from '@/components/ui/button';
 import {
   MEAL_AREA_PREVIEW_LABEL,
   MEAL_AREA_RESULT_NOTICE_TEXT,
   MEAL_EXTERNAL_LINK_NOTICE_TEXT,
   MEAL_MAP_LINKS_TITLE,
-} from '@/features/meal/constants/meal-notice.constant';
+} from '@pickle-eight/core/meal/constants/meal-notice.constant';
 import type {
   MealAreaInputResultType,
   MealMenuType,
-} from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/types/meal.type';
 import {
   buildMealMapLinks,
   getMealMapSearchText,
-} from '@/features/meal/utils/meal-map-link.util';
+} from '@pickle-eight/core/meal/utils/meal-map-link.util';
+import { ExternalLink } from 'lucide-react';
+import type { JSX } from 'react';
+import { Button } from '@/components/ui/button';
 
 export type MealRouletteMapLinksComponentPropsType = Readonly<{
   menu: MealMenuType;

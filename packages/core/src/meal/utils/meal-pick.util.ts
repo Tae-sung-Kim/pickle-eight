@@ -2,14 +2,14 @@ import { secureRandomInt } from '@pickle-eight/core/shared/lib/random';
 import {
   MEAL_CATEGORIES,
   MEAL_DEFAULT_CATEGORIES,
-} from '@/features/meal/constants/meal-category.constant';
-import { MEAL_LUCK_LINES } from '@/features/meal/constants/meal-luck.constant';
+} from '#core/meal/constants/meal-category.constant';
+import { MEAL_LUCK_LINES } from '#core/meal/constants/meal-luck.constant';
 import type {
   MealCategoryKeyType,
   MealFilterType,
   MealKeyType,
   MealMenuType,
-} from '@/features/meal/types/meal.type';
+} from '#core/meal/types/meal.type';
 
 type RandomIntFnType = (maxExclusive: number) => number;
 

@@ -1,16 +1,16 @@
-import { describe, expect, test } from 'vitest';
 import {
   MEAL_MAP_HOSTS,
   MEAL_MAP_PROVIDERS,
-} from '@/features/meal/constants/meal-map.constant';
+} from '@pickle-eight/core/meal/constants/meal-map.constant';
 import type {
   MealAreaInputResultType,
   MealMenuType,
-} from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/types/meal.type';
 import {
   buildMealMapLinks,
   getMealMapSearchText,
-} from '@/features/meal/utils/meal-map-link.util';
+} from '@pickle-eight/core/meal/utils/meal-map-link.util';
+import { describe, expect, test } from 'vitest';
 
 const MENU: MealMenuType = {
   id: 'jjamppong',

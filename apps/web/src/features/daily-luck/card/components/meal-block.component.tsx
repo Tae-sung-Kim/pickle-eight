@@ -1,5 +1,5 @@
+import type { MealKeyType } from '@pickle-eight/core/meal/types/meal.type';
 import { type JSX, useId } from 'react';
-import type { MealKeyType } from '@/features/meal/types/meal.type';
 import {
   DAILY_LUCK_MEAL_PATH,
   DAILY_LUCK_TEXTS,

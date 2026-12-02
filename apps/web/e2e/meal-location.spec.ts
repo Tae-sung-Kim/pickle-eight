@@ -1,5 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
-import { MEAL_MENUS } from '@/features/meal/constants/meal-menu.constant';
+import { MEAL_MENUS } from '@pickle-eight/core/meal/constants/meal-menu.constant';
 import {
   MEAL_AREA_CLEAR_BUTTON_LABEL,
   MEAL_AREA_ERROR_TEXT,
@@ -7,7 +6,8 @@ import {
   MEAL_AREA_NOTICE_LINES,
   MEAL_AREA_PREVIEW_LABEL,
   MEAL_AREA_RESULT_NOTICE_TEXT,
-} from '@/features/meal/constants/meal-notice.constant';
+} from '@pickle-eight/core/meal/constants/meal-notice.constant';
+import { expect, type Page, test } from '@playwright/test';
 import {
   recordRequests,
   storageSnapshot,

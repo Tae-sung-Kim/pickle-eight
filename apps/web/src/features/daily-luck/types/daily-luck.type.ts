@@ -1,8 +1,8 @@
+import type { MealKeyType } from '@pickle-eight/core/meal/types/meal.type';
 import type {
   FortuneStarSignKeyType,
   FortuneTtiKeyType,
 } from '@/features/fortune/types/fortune.type';
-import type { MealKeyType } from '@/features/meal/types/meal.type';
 
 /** 운세 선택값. 띠 12개 또는 별자리 12개 중 하나 */
 export type DailyLuckSelectionType =

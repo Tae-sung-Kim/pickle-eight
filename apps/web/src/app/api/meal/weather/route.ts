@@ -1,6 +1,6 @@
+import { isMealWeatherRegionKey } from '@pickle-eight/core/meal/utils/meal-weather.util';
 import { NextResponse } from 'next/server';
 import { mealWeatherRepository } from '@/features/meal/services/meal-weather.repository';
-import { isMealWeatherRegionKey } from '@/features/meal/utils/meal-weather.util';
 import { createRateLimiter } from '@/lib/rate-limit';
 
 const RATE_LIMIT_WINDOW_MS = 60_000 as const; // 1 minute

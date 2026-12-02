@@ -1,12 +1,12 @@
-import { describe, expect, test } from 'vitest';
-import { MEAL_COPY_ALLOWED_SENTENCES } from '@/features/meal/constants/meal-copy-rule.constant';
+import { MEAL_COPY_ALLOWED_SENTENCES } from '@pickle-eight/core/meal/constants/meal-copy-rule.constant';
 import {
   MEAL_DISCLAIMER_TEXT,
   MEAL_EXTERNAL_LINK_NOTICE_TEXT,
   MEAL_NO_REWARD_NOTICE_TEXT,
   MEAL_RANDOM_NOTICE_TEXT,
   MEAL_RESULT_NOTICE_TEXT,
-} from '@/features/meal/constants/meal-notice.constant';
+} from '@pickle-eight/core/meal/constants/meal-notice.constant';
+import { describe, expect, test } from 'vitest';
 
 // 원문은 상수를 import하지 않고 리터럴로 비교한다
 const DISCLAIMER =

@@ -1,8 +1,8 @@
+import { MEAL_CATEGORIES } from '@pickle-eight/core/meal/constants/meal-category.constant';
+import { MEAL_MENUS } from '@pickle-eight/core/meal/constants/meal-menu.constant';
+import * as notice from '@pickle-eight/core/meal/constants/meal-notice.constant';
 import { expect, test } from '@playwright/test';
-import { MEAL_CATEGORIES } from '@/features/meal/constants/meal-category.constant';
 import { MEAL_FAQ } from '@/features/meal/constants/meal-faq.constant';
-import { MEAL_MENUS } from '@/features/meal/constants/meal-menu.constant';
-import * as notice from '@/features/meal/constants/meal-notice.constant';
 import { storageSnapshot, watchPageErrors } from './helpers/common.util';
 import {
   announce,

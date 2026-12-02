@@ -1,3 +1,7 @@
+import {
+  MEAL_FORBIDDEN_PATTERNS,
+  MEAL_FORBIDDEN_TERMS,
+} from '@pickle-eight/core/meal/constants/meal-copy-rule.constant';
 import { describe, expect, test } from 'vitest';
 import {
   DAILY_LUCK_GUIDE,
@@ -12,10 +16,6 @@ import {
   FORTUNE_FORBIDDEN_PATTERNS,
   FORTUNE_FORBIDDEN_TERMS,
 } from '@/features/fortune/constants/fortune-copy-rule.constant';
-import {
-  MEAL_FORBIDDEN_PATTERNS,
-  MEAL_FORBIDDEN_TERMS,
-} from '@/features/meal/constants/meal-copy-rule.constant';
 import { NO_SON_DAYS_FORBIDDEN_TERMS } from '@/features/no-son-days/constants/no-son-days-copy-rule.constant';
 import {
   TAROT_FORBIDDEN_PATTERNS,

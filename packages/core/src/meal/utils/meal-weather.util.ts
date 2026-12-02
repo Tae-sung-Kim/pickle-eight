@@ -6,9 +6,9 @@ import {
   MEAL_WEATHER_RAIN_CODES,
   MEAL_WEATHER_SNOW_CODES,
   MEAL_WEATHER_TAG_WEIGHT,
-} from '@/features/meal/constants/meal-weather.constant';
-import { MEAL_WEATHER_REGIONS } from '@/features/meal/constants/meal-weather-region.constant';
-import { MEAL_WEATHER_TAGS } from '@/features/meal/constants/meal-weather-tag.constant';
+} from '#core/meal/constants/meal-weather.constant';
+import { MEAL_WEATHER_REGIONS } from '#core/meal/constants/meal-weather-region.constant';
+import { MEAL_WEATHER_TAGS } from '#core/meal/constants/meal-weather-tag.constant';
 import type {
   MealKeyType,
   MealMenuType,
@@ -16,7 +16,7 @@ import type {
   MealWeatherObservationType,
   MealWeatherRegionKeyType,
   MealWeatherSnapshotType,
-} from '@/features/meal/types/meal.type';
+} from '#core/meal/types/meal.type';
 
 /** 정확히 같은 key만 통과. 배열 비교라 '__proto__' 같은 프로토타입 키는 거부된다 */
 export const isMealWeatherRegionKey = (

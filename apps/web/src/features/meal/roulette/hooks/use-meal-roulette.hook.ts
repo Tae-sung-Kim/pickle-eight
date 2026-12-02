@@ -1,19 +1,18 @@
 'use client';
 
-import { useCallback, useReducer } from 'react';
 import {
   MEAL_DEFAULT_KEY,
   MEAL_LIST,
-} from '@/features/meal/constants/meal.constant';
+} from '@pickle-eight/core/meal/constants/meal.constant';
 import {
   MEAL_CATEGORIES,
   MEAL_DEFAULT_CATEGORIES,
-} from '@/features/meal/constants/meal-category.constant';
-import { MEAL_MENUS } from '@/features/meal/constants/meal-menu.constant';
+} from '@pickle-eight/core/meal/constants/meal-category.constant';
+import { MEAL_MENUS } from '@pickle-eight/core/meal/constants/meal-menu.constant';
 import {
   MEAL_RESPIN_BUTTON_LABEL,
   MEAL_SPIN_BUTTON_LABEL,
-} from '@/features/meal/constants/meal-notice.constant';
+} from '@pickle-eight/core/meal/constants/meal-notice.constant';
 import type {
   MealBrothFilterType,
   MealCategoryKeyType,
@@ -22,7 +21,7 @@ import type {
   MealKeyType,
   MealMenuType,
   MealWeatherSnapshotType,
-} from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/types/meal.type';
 import {
   carryOverMealCategories,
   filterMealMenus,
@@ -30,8 +29,9 @@ import {
   pickMealLuckLine,
   pickMealMenu,
   toggleMealCategory,
-} from '@/features/meal/utils/meal-pick.util';
-import { getMealWeatherWeightOf } from '@/features/meal/utils/meal-weather.util';
+} from '@pickle-eight/core/meal/utils/meal-pick.util';
+import { getMealWeatherWeightOf } from '@pickle-eight/core/meal/utils/meal-weather.util';
+import { useCallback, useReducer } from 'react';
 
 // design.md 8.3 확정 타입
 type MealSpinStateType =

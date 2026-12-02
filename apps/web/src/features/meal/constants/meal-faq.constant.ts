@@ -1,4 +1,4 @@
-import type { MealFaqItemType } from '@/features/meal/types/meal.type';
+import type { MealFaqItemType } from '@pickle-eight/core/meal/types/meal.type';
 
 /**
  * FAQ 6개. 화면과 JSON-LD가 같은 배열을 쓴다.

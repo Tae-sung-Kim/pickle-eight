@@ -1,11 +1,11 @@
-import { MEAL_BREAKFAST_MENUS } from '@/features/meal/constants/meal-menu-breakfast.constant';
-import { MEAL_DINNER_MENUS } from '@/features/meal/constants/meal-menu-dinner.constant';
-import { MEAL_LUNCH_MENUS } from '@/features/meal/constants/meal-menu-lunch.constant';
+import { MEAL_BREAKFAST_MENUS } from '#core/meal/constants/meal-menu-breakfast.constant';
+import { MEAL_DINNER_MENUS } from '#core/meal/constants/meal-menu-dinner.constant';
+import { MEAL_LUNCH_MENUS } from '#core/meal/constants/meal-menu-lunch.constant';
 import type {
   MealCategoryKeyByMealType,
   MealKeyType,
   MealMenuType,
-} from '@/features/meal/types/meal.type';
+} from '#core/meal/types/meal.type';
 
 /** 끼니별 메뉴. 화면 코드는 이 값만 쓰고 끼니별 파일을 직접 import하지 않는다 */
 export const MEAL_MENUS: {

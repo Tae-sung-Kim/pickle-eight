@@ -1,4 +1,4 @@
-import type { MealMapProviderKeyType } from '@/features/meal/types/meal.type';
+import type { MealMapProviderKeyType } from '#core/meal/types/meal.type';
 
 /**
  * 지도 검색 링크 고정값 (design 6.1, 6.2).

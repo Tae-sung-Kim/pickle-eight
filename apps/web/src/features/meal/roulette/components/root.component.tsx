@@ -1,18 +1,17 @@
 'use client';
 
+import { MEAL_LIST } from '@pickle-eight/core/meal/constants/meal.constant';
+import {
+  getMealChangeAnnouncement,
+  getMealResultAnnouncement,
+} from '@pickle-eight/core/meal/constants/meal-notice.constant';
 import type { JSX } from 'react';
 import { useEffect, useId, useRef, useState } from 'react';
-
 import { ResultNextLinksComponent } from '@/components/common/result-next-links.component';
 import { StatusComponent } from '@/components/common/status.component';
 import { ShareCardFrameComponent } from '@/components/share/share-card-frame.component';
 import { ShareCardHostComponent } from '@/components/share/share-card-host.component';
 import { SharePanelComponent } from '@/components/share/share-panel.component';
-import { MEAL_LIST } from '@/features/meal/constants/meal.constant';
-import {
-  getMealChangeAnnouncement,
-  getMealResultAnnouncement,
-} from '@/features/meal/constants/meal-notice.constant';
 import { MEAL_SHARE_TARGET } from '@/features/meal/constants/meal-share.constant';
 import { MealRouletteAreaInputComponent } from '@/features/meal/roulette/components/area-input.component';
 import { MealRouletteFilterPanelComponent } from '@/features/meal/roulette/components/filter-panel.component';

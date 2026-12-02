@@ -1,6 +1,6 @@
+import { MEAL_FORBIDDEN_TERMS } from '@pickle-eight/core/meal/constants/meal-copy-rule.constant';
+import { getMealTemperatureText } from '@pickle-eight/core/meal/constants/meal-notice.constant';
 import { describe, expect, it } from 'vitest';
-import { MEAL_FORBIDDEN_TERMS } from '@/features/meal/constants/meal-copy-rule.constant';
-import { getMealTemperatureText } from '@/features/meal/constants/meal-notice.constant';
 
 const t = (
   minCelsius: number | null,

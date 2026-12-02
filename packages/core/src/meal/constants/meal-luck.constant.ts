@@ -1,7 +1,7 @@
 import type {
   MealCategoryKeyByMealType,
   MealKeyType,
-} from '@/features/meal/types/meal.type';
+} from '#core/meal/types/meal.type';
 
 /**
  * 끼니별 운세 문구. 뽑힌 메뉴의 카테고리 배열에서 한 줄을 고른다.

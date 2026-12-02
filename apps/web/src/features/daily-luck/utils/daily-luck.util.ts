@@ -1,3 +1,12 @@
+import { MEAL_MENUS } from '@pickle-eight/core/meal/constants/meal-menu.constant';
+import type {
+  MealKeyType,
+  MealMenuType,
+} from '@pickle-eight/core/meal/types/meal.type';
+import {
+  filterMealMenus,
+  pickMealMenu,
+} from '@pickle-eight/core/meal/utils/meal-pick.util';
 import {
   fromJulianDayNumber,
   getKoreaTime,
@@ -17,15 +26,6 @@ import {
   createFortuneRng,
   hashFortuneSeed,
 } from '@/features/fortune/utils/fortune-seed.util';
-import { MEAL_MENUS } from '@/features/meal/constants/meal-menu.constant';
-import type {
-  MealKeyType,
-  MealMenuType,
-} from '@/features/meal/types/meal.type';
-import {
-  filterMealMenus,
-  pickMealMenu,
-} from '@/features/meal/utils/meal-pick.util';
 import type { NoSonDayInfoType } from '@/features/no-son-days/types/no-son-days.type';
 import {
   getNoSonDayInfo,

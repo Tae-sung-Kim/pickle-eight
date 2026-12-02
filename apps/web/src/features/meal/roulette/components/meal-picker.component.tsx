@@ -1,9 +1,8 @@
+import { MEAL_LIST } from '@pickle-eight/core/meal/constants/meal.constant';
+import { MEAL_PICKER_GROUP_LABEL } from '@pickle-eight/core/meal/constants/meal-notice.constant';
+import type { MealKeyType } from '@pickle-eight/core/meal/types/meal.type';
 import type { JSX } from 'react';
 import { useId } from 'react';
-
-import { MEAL_LIST } from '@/features/meal/constants/meal.constant';
-import { MEAL_PICKER_GROUP_LABEL } from '@/features/meal/constants/meal-notice.constant';
-import type { MealKeyType } from '@/features/meal/types/meal.type';
 import { cn } from '@/lib/utils';
 
 export type MealRouletteMealPickerComponentPropsType = Readonly<{

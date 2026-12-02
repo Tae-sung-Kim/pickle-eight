@@ -1,5 +1,5 @@
+import { parseMealAreaInput } from '@pickle-eight/core/meal/utils/meal-area.util';
 import { describe, expect, test } from 'vitest';
-import { parseMealAreaInput } from '@/features/meal/utils/meal-area.util';
 
 const EMPTY = { status: 'empty' } as const;
 const invalid = (reason: 'invalid_char' | 'too_long' | 'too_many_digits') =>

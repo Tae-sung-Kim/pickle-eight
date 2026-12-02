@@ -1,6 +1,6 @@
+import type { MealKeyType } from '@pickle-eight/core/meal/types/meal.type';
 import { getKoreaDateKey } from '@pickle-eight/core/shared/lib/date';
 import { useEffect, useState } from 'react';
-import type { MealKeyType } from '@/features/meal/types/meal.type';
 import { getDailyLuckMealSlot } from '../utils/daily-luck.util';
 
 /** 다시 확인하는 간격(1분). 자정이나 끼니 경계가 지나면 화면이 따라 바뀐다 */

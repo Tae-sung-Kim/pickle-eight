@@ -1,17 +1,17 @@
-import { describe, expect, test } from 'vitest';
-import { MEAL_LUCK_LINES } from '@/features/meal/constants/meal-luck.constant';
-import { MEAL_MENUS } from '@/features/meal/constants/meal-menu.constant';
+import { MEAL_LUCK_LINES } from '@pickle-eight/core/meal/constants/meal-luck.constant';
+import { MEAL_MENUS } from '@pickle-eight/core/meal/constants/meal-menu.constant';
 import type {
   MealCategoryKeyType,
   MealMenuType,
-} from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/types/meal.type';
 import {
   carryOverMealCategories,
   filterMealMenus,
   pickMealLuckLine,
   pickMealMenu,
   toggleMealCategory,
-} from '@/features/meal/utils/meal-pick.util';
+} from '@pickle-eight/core/meal/utils/meal-pick.util';
+import { describe, expect, test } from 'vitest';
 
 const STANDARD: MealCategoryKeyType[] = [
   'korean',

@@ -1,4 +1,4 @@
-import type { MealKeyType, MealType } from '@/features/meal/types/meal.type';
+import type { MealKeyType, MealType } from '#core/meal/types/meal.type';
 
 /** 끼니 3개. 배열 순서가 선택지 순서다 */
 export const MEAL_LIST = [

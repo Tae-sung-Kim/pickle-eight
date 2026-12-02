@@ -1,18 +1,17 @@
-import { CircleAlert, X } from 'lucide-react';
-import type { ChangeEvent, CompositionEvent, JSX } from 'react';
-import { useId, useRef } from 'react';
-
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { MEAL_AREA_INPUT_HARD_LIMIT } from '@/features/meal/constants/meal-area.constant';
+import { MEAL_AREA_INPUT_HARD_LIMIT } from '@pickle-eight/core/meal/constants/meal-area.constant';
 import {
   MEAL_AREA_CLEAR_BUTTON_LABEL,
   MEAL_AREA_ERROR_TEXT,
   MEAL_AREA_INPUT_LABEL,
   MEAL_AREA_INPUT_PLACEHOLDER,
-} from '@/features/meal/constants/meal-notice.constant';
-import type { MealAreaInputErrorType } from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/constants/meal-notice.constant';
+import type { MealAreaInputErrorType } from '@pickle-eight/core/meal/types/meal.type';
+import { CircleAlert, X } from 'lucide-react';
+import type { ChangeEvent, CompositionEvent, JSX } from 'react';
+import { useId, useRef } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 export type MealRouletteAreaInputComponentPropsType = Readonly<{
   /** 입력란 표시값 (조합 중 글자 포함) */

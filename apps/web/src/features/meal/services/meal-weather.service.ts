@@ -2,7 +2,7 @@ import type {
   MealWeatherConditionType,
   MealWeatherRegionKeyType,
   MealWeatherResponseType,
-} from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/types/meal.type';
 import { http } from '@/lib/http';
 
 const CONDITIONS: readonly MealWeatherConditionType[] = [

@@ -1,4 +1,4 @@
-import type { MEAL_WEATHER_REGIONS } from '@/features/meal/constants/meal-weather-region.constant';
+import type { MEAL_WEATHER_REGIONS } from '#core/meal/constants/meal-weather-region.constant';
 
 export type MealKeyType = 'lunch' | 'dinner' | 'breakfast';
 

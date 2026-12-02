@@ -1,7 +1,3 @@
-import { Check } from 'lucide-react';
-import type { JSX } from 'react';
-
-import { Button } from '@/components/ui/button';
 import {
   MEAL_BROTH_GROUP_LABEL,
   MEAL_BROTH_OPTION_LABELS,
@@ -9,12 +5,15 @@ import {
   MEAL_CATEGORY_GROUP_LABEL,
   MEAL_CLEAR_BROTH_BUTTON_LABEL,
   MEAL_EMPTY_NO_CANDIDATE_TEXT,
-} from '@/features/meal/constants/meal-notice.constant';
+} from '@pickle-eight/core/meal/constants/meal-notice.constant';
 import type {
   MealBrothFilterType,
   MealCategoryKeyType,
   MealCategoryType,
-} from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/types/meal.type';
+import { Check } from 'lucide-react';
+import type { JSX } from 'react';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const BROTH_OPTIONS: readonly MealBrothFilterType[] = ['all', 'soup', 'dry'];

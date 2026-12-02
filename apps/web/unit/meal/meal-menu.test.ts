@@ -1,15 +1,15 @@
-import { describe, expect, test } from 'vitest';
 import {
   MEAL_CATEGORIES,
   MEAL_DEFAULT_CATEGORIES,
-} from '@/features/meal/constants/meal-category.constant';
-import { MEAL_ALCOHOL_ASSOCIATED_MENU_NAMES } from '@/features/meal/constants/meal-copy-rule.constant';
+} from '@pickle-eight/core/meal/constants/meal-category.constant';
+import { MEAL_ALCOHOL_ASSOCIATED_MENU_NAMES } from '@pickle-eight/core/meal/constants/meal-copy-rule.constant';
 import {
   MEAL_MENU_COUNTS,
   MEAL_MENUS,
-} from '@/features/meal/constants/meal-menu.constant';
-import type { MealKeyType } from '@/features/meal/types/meal.type';
-import { filterMealMenus } from '@/features/meal/utils/meal-pick.util';
+} from '@pickle-eight/core/meal/constants/meal-menu.constant';
+import type { MealKeyType } from '@pickle-eight/core/meal/types/meal.type';
+import { filterMealMenus } from '@pickle-eight/core/meal/utils/meal-pick.util';
+import { describe, expect, test } from 'vitest';
 
 const MEALS: readonly MealKeyType[] = ['lunch', 'dinner', 'breakfast'];
 

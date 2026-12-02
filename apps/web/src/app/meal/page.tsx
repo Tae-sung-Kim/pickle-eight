@@ -1,5 +1,9 @@
+import {
+  MEAL_DISCLAIMER_TEXT,
+  MEAL_NOSCRIPT_TEXT,
+  MEAL_PAGE_DESCRIPTION,
+} from '@pickle-eight/core/meal/constants/meal-notice.constant';
 import type { Metadata } from 'next';
-
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
 import { DisclaimerNoticeComponent } from '@/components/common/disclaimer-notice.component';
 import { FaqComponent } from '@/components/common/faq.component';
@@ -8,11 +12,6 @@ import { TitleWrapperComponent } from '@/components/common/title-wrapper.compone
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { MEAL_FAQ } from '@/features/meal/constants/meal-faq.constant';
-import {
-  MEAL_DISCLAIMER_TEXT,
-  MEAL_NOSCRIPT_TEXT,
-  MEAL_PAGE_DESCRIPTION,
-} from '@/features/meal/constants/meal-notice.constant';
 import {
   MEAL_BREADCRUMB,
   MEAL_HUB_SEO,

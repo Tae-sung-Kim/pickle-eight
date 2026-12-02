@@ -8,7 +8,8 @@ export type SourceFileType = { path: string; content: string };
 export const ROOT = path.resolve(
   fileURLToPath(new URL('../../', import.meta.url))
 );
-const SCAN_DIRS = ['src', 'public'] as const;
+// core는 web 밖(packages/core)이지만 금칙어·문구 검사 대상이라 함께 본다
+const SCAN_DIRS = ['src', 'public', '../../packages/core/src'] as const;
 const SKIP_DIR_NAMES = new Set(['node_modules', '.next']);
 const TAROT_DEV_GUIDE = 'src/features/tarot/tarot-dev-guide.md';
 

@@ -1,6 +1,6 @@
+import { MEAL_WEATHER_REGIONS } from '@pickle-eight/core/meal/constants/meal-weather-region.constant';
+import { isMealWeatherRegionKey } from '@pickle-eight/core/meal/utils/meal-weather.util';
 import { describe, expect, test } from 'vitest';
-import { MEAL_WEATHER_REGIONS } from '@/features/meal/constants/meal-weather-region.constant';
-import { isMealWeatherRegionKey } from '@/features/meal/utils/meal-weather.util';
 
 // docs/archive/meal-weather/grid-check.md 9장 임시 산출값
 const EXPECTED: Record<string, [number, number]> = {

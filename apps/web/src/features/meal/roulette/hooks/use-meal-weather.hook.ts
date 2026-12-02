@@ -1,17 +1,17 @@
 'use client';
 
-import { useQueryClient } from '@tanstack/react-query';
-import { useCallback, useRef, useState } from 'react';
-import { MEAL_WEATHER_SPIN_WAIT_MS } from '@/features/meal/constants/meal-weather.constant';
-import {
-  mealWeatherQueryOptions,
-  useMealWeatherQuery,
-} from '@/features/meal/queries/use-meal-weather.query';
+import { MEAL_WEATHER_SPIN_WAIT_MS } from '@pickle-eight/core/meal/constants/meal-weather.constant';
 import type {
   MealWeatherRegionKeyType,
   MealWeatherResponseType,
   MealWeatherSnapshotType,
-} from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/types/meal.type';
+import { useQueryClient } from '@tanstack/react-query';
+import { useCallback, useRef, useState } from 'react';
+import {
+  mealWeatherQueryOptions,
+  useMealWeatherQuery,
+} from '@/features/meal/queries/use-meal-weather.query';
 
 /** 날씨 지역·스위치 상태(메모리만)와 뽑는 순간에 쓸 스냅샷 */
 export function useMealWeather() {

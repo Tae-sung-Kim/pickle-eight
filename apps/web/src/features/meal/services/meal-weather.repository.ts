@@ -1,19 +1,19 @@
 import {
   MEAL_WEATHER_CACHE_TTL_MS,
   MEAL_WEATHER_FETCH_TIMEOUT_MS,
-} from '@/features/meal/constants/meal-weather.constant';
-import { MEAL_WEATHER_REGIONS } from '@/features/meal/constants/meal-weather-region.constant';
+} from '@pickle-eight/core/meal/constants/meal-weather.constant';
+import { MEAL_WEATHER_REGIONS } from '@pickle-eight/core/meal/constants/meal-weather-region.constant';
 import type {
   MealWeatherRegionKeyType,
   MealWeatherResponseType,
-} from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/types/meal.type';
 import {
   classifyMealWeather,
   getMealWeatherForecastBase,
   getMealWeatherNowcastBase,
   toMealWeatherObservationFromForecast,
   toMealWeatherObservationFromNowcast,
-} from '@/features/meal/utils/meal-weather.util';
+} from '@pickle-eight/core/meal/utils/meal-weather.util';
 
 const BASE_URL = 'https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0';
 

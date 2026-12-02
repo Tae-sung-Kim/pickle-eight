@@ -1,6 +1,3 @@
-import { CloudRain, Snowflake, Sun, Thermometer } from 'lucide-react';
-import type { JSX } from 'react';
-
 import {
   getMealTemperatureText,
   getMealWeatherLine,
@@ -8,11 +5,13 @@ import {
   MEAL_WEATHER_SOURCE_TEXT,
   MEAL_WEATHER_SOURCE_URL,
   MEAL_WEATHER_UNAVAILABLE_TEXT,
-} from '@/features/meal/constants/meal-notice.constant';
+} from '@pickle-eight/core/meal/constants/meal-notice.constant';
 import type {
   MealWeatherSnapshotType,
   MealWeatherTagType,
-} from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/types/meal.type';
+import { CloudRain, Snowflake, Sun, Thermometer } from 'lucide-react';
+import type { JSX } from 'react';
 
 const ICONS = {
   snow: Snowflake,

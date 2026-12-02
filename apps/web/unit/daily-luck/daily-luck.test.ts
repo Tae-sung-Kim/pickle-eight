@@ -1,3 +1,4 @@
+import { MEAL_MENUS } from '@pickle-eight/core/meal/constants/meal-menu.constant';
 import { getKoreaDateKey } from '@pickle-eight/core/shared/lib/date';
 import * as random from '@pickle-eight/core/shared/lib/random';
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -18,7 +19,6 @@ import {
   buildFortuneStarSignSeed,
   buildFortuneTtiSeed,
 } from '@/features/fortune/utils/fortune-seed.util';
-import { MEAL_MENUS } from '@/features/meal/constants/meal-menu.constant';
 
 afterEach(() => vi.restoreAllMocks());
 

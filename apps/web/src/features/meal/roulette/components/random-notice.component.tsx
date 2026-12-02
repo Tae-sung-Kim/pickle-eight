@@ -1,9 +1,8 @@
-import type { JSX } from 'react';
-
 import {
   MEAL_NO_REWARD_NOTICE_TEXT,
   MEAL_RANDOM_NOTICE_TEXT,
-} from '@/features/meal/constants/meal-notice.constant';
+} from '@pickle-eight/core/meal/constants/meal-notice.constant';
+import type { JSX } from 'react';
 
 /**
  * MealRouletteRandomNoticeComponent

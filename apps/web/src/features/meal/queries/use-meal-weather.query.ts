@@ -1,9 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
-import { getMealWeather } from '@/features/meal/services/meal-weather.service';
 import type {
   MealWeatherRegionKeyType,
   MealWeatherResponseType,
-} from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/types/meal.type';
+import { useQuery } from '@tanstack/react-query';
+import { getMealWeather } from '@/features/meal/services/meal-weather.service';
 
 const HOUR_MS = 60 * 60 * 1000;
 

@@ -1,8 +1,7 @@
+import type { MealAreaInputResultType } from '@pickle-eight/core/meal/types/meal.type';
+import { parseMealAreaInput } from '@pickle-eight/core/meal/utils/meal-area.util';
 import type { ChangeEvent, CompositionEvent } from 'react';
 import { useState } from 'react';
-
-import type { MealAreaInputResultType } from '@/features/meal/types/meal.type';
-import { parseMealAreaInput } from '@/features/meal/utils/meal-area.util';
 
 /**
  * 동네 이름 입력 상태.

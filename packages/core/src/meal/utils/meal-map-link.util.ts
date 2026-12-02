@@ -1,9 +1,9 @@
-import { MEAL_MAP_PROVIDERS } from '@/features/meal/constants/meal-map.constant';
+import { MEAL_MAP_PROVIDERS } from '#core/meal/constants/meal-map.constant';
 import type {
   MealAreaInputResultType,
   MealMapLinkType,
   MealMenuType,
-} from '@/features/meal/types/meal.type';
+} from '#core/meal/types/meal.type';
 
 /** 메뉴 쪽 검색어. mapQuery가 없으면 name */
 export function getMealMapQuery(menu: MealMenuType): string {

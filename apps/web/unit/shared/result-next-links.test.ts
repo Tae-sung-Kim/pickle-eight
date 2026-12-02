@@ -1,3 +1,4 @@
+import { MEAL_FORBIDDEN_TERMS } from '@pickle-eight/core/meal/constants/meal-copy-rule.constant';
 import { describe, expect, test } from 'vitest';
 import { MENU_LIST } from '@/constants/menu.constant';
 import {
@@ -7,7 +8,6 @@ import {
   RESULT_NEXT_LINKS_TITLE,
 } from '@/constants/result-next-links.constant';
 import { FORTUNE_FORBIDDEN_TERMS } from '@/features/fortune/constants/fortune-copy-rule.constant';
-import { MEAL_FORBIDDEN_TERMS } from '@/features/meal/constants/meal-copy-rule.constant';
 import { TAROT_FORBIDDEN_TERMS } from '@/features/tarot/constants/tarot-copy-rule.constant';
 
 const menuHrefs = new Set(

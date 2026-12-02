@@ -1,21 +1,21 @@
-import { describe, expect, test } from 'vitest';
-import { MENU_LIST } from '@/constants/menu.constant';
-import { MEAL_LIST } from '@/features/meal/constants/meal.constant';
-import { MEAL_CATEGORIES } from '@/features/meal/constants/meal-category.constant';
+import { MEAL_LIST } from '@pickle-eight/core/meal/constants/meal.constant';
+import { MEAL_CATEGORIES } from '@pickle-eight/core/meal/constants/meal-category.constant';
 import {
   MEAL_ALLOWED_CATEGORY_LABELS,
   MEAL_ALLOWED_MENU_NAME_TERMS,
   MEAL_COPY_ALLOWED_SENTENCES,
   MEAL_FORBIDDEN_PATTERNS,
   MEAL_FORBIDDEN_TERMS,
-} from '@/features/meal/constants/meal-copy-rule.constant';
+} from '@pickle-eight/core/meal/constants/meal-copy-rule.constant';
+import { MEAL_LUCK_LINES } from '@pickle-eight/core/meal/constants/meal-luck.constant';
+import { MEAL_MENUS } from '@pickle-eight/core/meal/constants/meal-menu.constant';
+import * as notice from '@pickle-eight/core/meal/constants/meal-notice.constant';
+import type { MealKeyType } from '@pickle-eight/core/meal/types/meal.type';
+import { describe, expect, test } from 'vitest';
+import { MENU_LIST } from '@/constants/menu.constant';
 import { MEAL_FAQ } from '@/features/meal/constants/meal-faq.constant';
-import { MEAL_LUCK_LINES } from '@/features/meal/constants/meal-luck.constant';
-import { MEAL_MENUS } from '@/features/meal/constants/meal-menu.constant';
-import * as notice from '@/features/meal/constants/meal-notice.constant';
 import { MEAL_HUB_SEO } from '@/features/meal/constants/meal-seo.constant';
 import * as shareConst from '@/features/meal/constants/meal-share.constant';
-import type { MealKeyType } from '@/features/meal/types/meal.type';
 
 const MEALS: readonly MealKeyType[] = ['lunch', 'dinner', 'breakfast'];
 

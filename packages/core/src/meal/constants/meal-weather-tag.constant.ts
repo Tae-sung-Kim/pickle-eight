@@ -1,7 +1,7 @@
 import type {
   MealKeyType,
   MealWeatherTagType,
-} from '@/features/meal/types/meal.type';
+} from '#core/meal/types/meal.type';
 
 /**
  * 끼니·날씨별 태그 메뉴 id. 출처: docs/meal-weather/weather-tags.md (승인본). 보통은 키가 없다.

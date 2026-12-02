@@ -1,11 +1,11 @@
-import { describe, expect, test, vi } from 'vitest';
 import type {
   MealMenuType,
   MealWeatherSnapshotType,
-} from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/types/meal.type';
+import { describe, expect, test, vi } from 'vitest';
 
 // 빈 태그 상수 대신 테스트용 id를 주입한다
-vi.mock('@/features/meal/constants/meal-weather-tag.constant', () => {
+vi.mock('@pickle-eight/core/meal/constants/meal-weather-tag.constant', () => {
   const empty = { snow: [], rain: [], hot: [], cold: [] };
   return {
     MEAL_WEATHER_TAGS: {
@@ -33,7 +33,7 @@ import {
   getMealWeatherWeightOf,
   toMealWeatherObservationFromForecast,
   toMealWeatherObservationFromNowcast,
-} from '@/features/meal/utils/meal-weather.util';
+} from '@pickle-eight/core/meal/utils/meal-weather.util';
 
 const obs = (
   o: Partial<Parameters<typeof classifyMealWeather>[0]> = {}

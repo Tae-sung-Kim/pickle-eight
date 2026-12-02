@@ -1,4 +1,3 @@
-import { expect, type Page, test } from '@playwright/test';
 import {
   getMealWeatherLine,
   MEAL_AREA_INPUT_LABEL,
@@ -9,10 +8,11 @@ import {
   MEAL_WEATHER_SOURCE_URL,
   MEAL_WEATHER_SWITCH_HELP_HEADING,
   MEAL_WEATHER_UNAVAILABLE_TEXT,
-} from '@/features/meal/constants/meal-notice.constant';
-import { MEAL_WEATHER_SPIN_WAIT_MS } from '@/features/meal/constants/meal-weather.constant';
-import { MEAL_WEATHER_REGIONS } from '@/features/meal/constants/meal-weather-region.constant';
-import type { MealWeatherConditionType } from '@/features/meal/types/meal.type';
+} from '@pickle-eight/core/meal/constants/meal-notice.constant';
+import { MEAL_WEATHER_SPIN_WAIT_MS } from '@pickle-eight/core/meal/constants/meal-weather.constant';
+import { MEAL_WEATHER_REGIONS } from '@pickle-eight/core/meal/constants/meal-weather-region.constant';
+import type { MealWeatherConditionType } from '@pickle-eight/core/meal/types/meal.type';
+import { expect, type Page, test } from '@playwright/test';
 import { recordRequests, storageSnapshot } from './helpers/common.util';
 import {
   announce,
