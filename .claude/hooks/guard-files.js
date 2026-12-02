@@ -11,33 +11,35 @@ const SCOPES = {
   architect: DOCS,
   'ui-ux-designer': DOCS,
   'dev-lead': DOCS,
-  qa: ['e2e/', 'unit/', 'docs/'],
+  qa: ['apps/web/e2e/', 'apps/web/unit/', 'docs/'],
   'db-dev': ['supabase/', 'docs/'],
   'backend-dev': [
-    'src/app/api/',
-    'src/lib/',
-    'src/types/',
-    /^src\/features\/[^/]+\/services\/[^/]+\.repository\.ts$/,
-    /^src\/features\/[^/]+\/(types|constants|utils)\//,
+    'apps/web/src/app/api/',
+    'apps/web/src/lib/',
+    'packages/core/src/',
+    'apps/web/src/types/',
+    /^apps\/web\/src\/features\/[^/]+\/services\/[^/]+\.repository\.ts$/,
+    /^apps\/web\/src\/features\/[^/]+\/(types|constants|utils)\//,
     'scripts/fortune-calendar/',
     'docs/',
   ],
   'frontend-dev': [
-    'src/app/',
-    'src/components/',
-    'src/features/',
-    'src/hooks/',
-    'src/stores/',
-    'src/styles/',
-    'src/providers/',
-    'src/constants/',
-    'src/types/',
-    'public/',
+    'apps/web/src/app/',
+    'apps/web/src/components/',
+    'apps/web/src/features/',
+    'apps/web/src/hooks/',
+    'apps/web/src/stores/',
+    'apps/web/src/styles/',
+    'apps/web/src/providers/',
+    'apps/web/src/constants/',
+    'apps/web/src/types/',
+    'apps/web/public/',
+    'packages/core/src/',
     'docs/',
   ],
 };
 // 서버 로직은 backend-dev 몫
-const FRONTEND_DENY = ['src/app/api/', /\.repository\.ts$/];
+const FRONTEND_DENY = ['apps/web/src/app/api/', /\.repository\.ts$/];
 // 문자열은 앞부분 일치, 정규식은 패턴 일치
 const match = (p) =>
   typeof p === 'string' ? file.startsWith(p) : p.test(file);

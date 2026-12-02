@@ -6,9 +6,13 @@ const { PROJECT_DIR, readInput, block, relPath } = require('./lib');
 
 const input = readInput();
 const file = relPath(input.tool_input?.file_path);
-if (!file.startsWith('src/') || !file.endsWith('.tsx')) process.exit(0);
+if (!file.startsWith('apps/web/src/') || !file.endsWith('.tsx'))
+  process.exit(0);
 // shadcn 원본과 OG 이미지 생성(서버에서 그리는 이미지)은 제외
-if (file.startsWith('src/components/ui/') || file.startsWith('src/app/api/'))
+if (
+  file.startsWith('apps/web/src/components/ui/') ||
+  file.startsWith('apps/web/src/app/api/')
+)
   process.exit(0);
 
 const abs = path.join(PROJECT_DIR, file);

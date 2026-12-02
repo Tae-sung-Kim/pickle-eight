@@ -7,6 +7,7 @@
 
 - 확정(추천안): core는 소스 직접 사용(`transpilePackages`), `MENU_LIST` 통째로 core, 단위 테스트는 `apps/web/unit` 유지, 패키지 이름 `@pickle-eight/web`·`toss`·`core`와 core 내부 `#core/*`, 2단계 전에 미커밋 변경을 먼저 커밋, 규칙 문서의 `src/` 경로는 7단계에서 고침.
 - 시작 전 확인(추천안이 없어 미정): Vercel 현재 값(root directory, build·install command, "Root Directory 밖 파일 포함", Node·pnpm), root directory 전환 시점(2단계 main 머지에 맞출지, 임시 프로젝트로 프리뷰 먼저 볼지), Ignored Build Step 사용 여부.
+- Vercel 결정(2026-12-02 사용자: "추천대로"): 작업은 별도 브랜치에서 한다. 임시 Vercel 프로젝트(root directory `apps/web`, "Root Directory 밖 파일 포함" 켬)로 프리뷰를 먼저 확인한 뒤, 통과하면 운영 프로젝트의 root directory를 `apps/web`으로 바꾸고 main에 머지한다. Ignored Build Step은 쓰지 않는다. build·install command는 덮어쓰지 않는다(기본값). Node 24·pnpm은 `package.json` 기준.
 - dev-lead는 생략 가능(단계마다 별도 승인). 코드는 아직 한 줄도 옮기지 않았다.
 
 ## 폴더 구조

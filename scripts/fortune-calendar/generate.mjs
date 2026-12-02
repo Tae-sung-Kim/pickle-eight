@@ -37,11 +37,11 @@ const SOLAR_SERVICE = 'SpcdeInfoService';
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const calendarDir = path.resolve(
   scriptDir,
-  '../../src/features/fortune/constants/calendar'
+  '../../apps/web/src/features/fortune/constants/calendar'
 );
 export const LUNAR_TABLE_PATH = path.resolve(
   scriptDir,
-  '../../src/constants/lunar-table.constant.ts'
+  '../../apps/web/src/constants/lunar-table.constant.ts'
 );
 export const SOLAR_TERM_TABLE_PATH = path.join(
   calendarDir,

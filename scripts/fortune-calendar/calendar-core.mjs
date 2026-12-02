@@ -320,7 +320,7 @@ export function formatLunarTable(rows, generatedAt) {
     .join('\n');
   return `${header}
 
-import type { LunarYearType } from '@/types/calendar.type';
+import type { LunarYearType } from '#core/shared/types/calendar.type';
 
 export const LUNAR_TABLE: readonly LunarYearType[] = [
 ${body}

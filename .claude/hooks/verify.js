@@ -6,7 +6,7 @@ const { execSync } = require('node:child_process');
 const { PROJECT_DIR, readInput, block } = require('./lib');
 
 const CACHE = path.join(PROJECT_DIR, '.claude', '.verify-cache');
-const CODE = /^(src|e2e)\/.+\.(ts|tsx|js|jsx|css)$/;
+const CODE = /^apps\/web\/(src|e2e)\/.+\.(ts|tsx|js|jsx|css)$/;
 
 const input = readInput();
 // 이미 한 번 막았으면 다시 막지 않는다 (무한 반복 방지)
@@ -33,14 +33,20 @@ if (fs.existsSync(CACHE) && fs.readFileSync(CACHE, 'utf8') === hash)
   process.exit(0);
 
 const fails = [];
-try {
-  run(
-    `pnpm exec biome check --no-errors-on-unmatched ${changed.map((f) => `"${f}"`).join(' ')}`
-  );
-} catch (e) {
-  fails.push(
-    `## biome check 실패\n${`${e.stdout ?? ''}${e.stderr ?? ''}`.slice(-3000)}`
-  );
+// 파일이 많으면 Windows 명령줄 길이 제한(ENAMETOOLONG)에 걸리므로 나눠서 돌린다
+for (let i = 0; i < changed.length; i += 100) {
+  try {
+    run(
+      `pnpm exec biome check --no-errors-on-unmatched ${changed
+        .slice(i, i + 100)
+        .map((f) => `"${f}"`)
+        .join(' ')}`
+    );
+  } catch (e) {
+    fails.push(
+      `## biome check 실패\n${`${e.stdout ?? ''}${e.stderr ?? ''}${e.message ?? ''}`.slice(-3000)}`
+    );
+  }
 }
 
 if (fails.length) {
