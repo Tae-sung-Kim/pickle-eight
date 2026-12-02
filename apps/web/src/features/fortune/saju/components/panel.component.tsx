@@ -1,6 +1,48 @@
 'use client';
 
 import {
+  FORTUNE_DST_NOTICE,
+  FORTUNE_METHOD_B_NOTICE,
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import {
+  FORTUNE_SAJU_BRANCHES,
+  FORTUNE_SAJU_LATE_ZI_STEM_BASIS,
+  FORTUNE_SAJU_SEED_PREFIX,
+  FORTUNE_SAJU_STEMS,
+} from '@pickle-eight/core/fortune/constants/fortune-saju.constant';
+import {
+  buildSajuCandidateLabel,
+  FORTUNE_SAJU_BOUNDARY_NOTICE_TEMPLATE,
+  FORTUNE_SAJU_PANEL_TEXTS,
+  FORTUNE_SAJU_SOLAR_TERM_NAMES,
+  FORTUNE_SAJU_TIME_QUESTION_TEXT,
+  FORTUNE_SAJU_TIME_UNKNOWN_NOTICE,
+} from '@pickle-eight/core/fortune/constants/fortune-saju-notice.constant';
+import { FORTUNE_SAJU_CALC_BASIS_ANCHOR_ID } from '@pickle-eight/core/fortune/constants/fortune-saju-view.constant';
+import { FORTUNE_COMMON_POOL } from '@pickle-eight/core/fortune/constants/pools/common.constant';
+import {
+  FORTUNE_SAJU_BASE_SCORES,
+  FORTUNE_SAJU_POOLS,
+} from '@pickle-eight/core/fortune/constants/pools/saju-pools.constant';
+import type {
+  FortuneBirthInputType,
+  FortuneClockTimeType,
+  FortuneYmdType,
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import type { FortuneSajuChartType } from '@pickle-eight/core/fortune/types/fortune-saju.type';
+import { parseDateKey } from '@pickle-eight/core/fortune/utils/fortune-date.util';
+import {
+  getLunarLeapMonth,
+  getLunarMonthLength,
+} from '@pickle-eight/core/fortune/utils/fortune-lunar.util';
+import { buildFortuneReading } from '@pickle-eight/core/fortune/utils/fortune-reading.util';
+import {
+  buildFortuneSajuCharts,
+  getDayPillar,
+  getFortuneTenGod,
+  shouldShowFortuneDstNotice,
+} from '@pickle-eight/core/fortune/utils/fortune-saju.util';
+import {
   type JSX,
   type MouseEvent,
   useEffect,
@@ -10,30 +52,6 @@ import {
   useState,
 } from 'react';
 import { ResultNextLinksComponent } from '@/components/common/result-next-links.component';
-import {
-  FORTUNE_DST_NOTICE,
-  FORTUNE_METHOD_B_NOTICE,
-} from '@/features/fortune/constants/fortune-notice.constant';
-import {
-  FORTUNE_SAJU_BRANCHES,
-  FORTUNE_SAJU_LATE_ZI_STEM_BASIS,
-  FORTUNE_SAJU_SEED_PREFIX,
-  FORTUNE_SAJU_STEMS,
-} from '@/features/fortune/constants/fortune-saju.constant';
-import {
-  buildSajuCandidateLabel,
-  FORTUNE_SAJU_BOUNDARY_NOTICE_TEMPLATE,
-  FORTUNE_SAJU_PANEL_TEXTS,
-  FORTUNE_SAJU_SOLAR_TERM_NAMES,
-  FORTUNE_SAJU_TIME_QUESTION_TEXT,
-  FORTUNE_SAJU_TIME_UNKNOWN_NOTICE,
-} from '@/features/fortune/constants/fortune-saju-notice.constant';
-import { FORTUNE_SAJU_CALC_BASIS_ANCHOR_ID } from '@/features/fortune/constants/fortune-saju-view.constant';
-import { FORTUNE_COMMON_POOL } from '@/features/fortune/constants/pools/common.constant';
-import {
-  FORTUNE_SAJU_BASE_SCORES,
-  FORTUNE_SAJU_POOLS,
-} from '@/features/fortune/constants/pools/saju-pools.constant';
 import { useKoreaDateKey } from '@/features/fortune/hooks/use-korea-date-key.hook';
 import { FortuneSajuElementsComponent } from '@/features/fortune/saju/components/elements.component';
 import { FortuneSajuPillarsComponent } from '@/features/fortune/saju/components/pillars.component';
@@ -46,24 +64,6 @@ import { FortuneCandidateChoiceComponent } from '@/features/fortune/shared/compo
 import { FortuneLuckyComponent } from '@/features/fortune/shared/components/lucky.component';
 import { FortuneLunarConfirmComponent } from '@/features/fortune/shared/components/lunar-confirm.component';
 import { FortuneReadingComponent } from '@/features/fortune/shared/components/reading.component';
-import type {
-  FortuneBirthInputType,
-  FortuneClockTimeType,
-  FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
-import type { FortuneSajuChartType } from '@/features/fortune/types/fortune-saju.type';
-import { parseDateKey } from '@/features/fortune/utils/fortune-date.util';
-import {
-  getLunarLeapMonth,
-  getLunarMonthLength,
-} from '@/features/fortune/utils/fortune-lunar.util';
-import { buildFortuneReading } from '@/features/fortune/utils/fortune-reading.util';
-import {
-  buildFortuneSajuCharts,
-  getDayPillar,
-  getFortuneTenGod,
-  shouldShowFortuneDstNotice,
-} from '@/features/fortune/utils/fortune-saju.util';
 import { cn } from '@/lib/utils';
 
 const PANEL_CLASS =

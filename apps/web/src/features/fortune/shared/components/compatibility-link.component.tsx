@@ -1,9 +1,7 @@
+import { FORTUNE_COMPATIBILITY_LABELS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-label.constant';
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
 import type { JSX } from 'react';
-
 import { ScreenHandoffLinkComponent } from '@/components/common/screen-handoff-link.component';
-
-import { FORTUNE_COMPATIBILITY_LABELS } from '@/features/fortune/constants/fortune-compatibility-label.constant';
-import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
 import type { ScreenHandoffType } from '@/lib/screen-handoff';
 
 // 승인 문구: docs/compatibility/fixed-copy-draft.md 연결 링크(Q-6)

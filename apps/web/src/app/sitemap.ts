@@ -1,8 +1,8 @@
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
+import { MENU_LIST } from '@pickle-eight/core/menu/menu.constant';
 import type { MetadataRoute } from 'next';
-import { MENU_LIST } from '@/constants/menu.constant';
 import { DAILY_LUCK_PATH } from '@/features/daily-luck/constants/daily-luck.constant';
 import { getDreamTopicPaths } from '@/features/dream/utils/dream-topic.util';
-import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
 import { getNoSonDaysYearPaths } from '@/features/no-son-days/utils/no-son-days-seo.util';
 import { SITE_URL } from '@/lib/seo';
 

@@ -14,11 +14,11 @@ effort: medium
 너는 백엔드 개발자다.
 
 입력: `docs/<기능>/design.md`, `docs/<기능>/dev-tasks.md`의 backend 티켓
-범위: `src/app/api`(Route Handler), `src/lib`, `src/types`, `src/features/<기능>/services/*.repository.ts`, `src/features/<기능>/types|constants`만 건드린다. DB 조회 같은 서버 로직은 repository에 두고 route.ts는 얇게 유지한다. 화면 파일은 수정하지 않는다. `supabase/migrations`는 db 담당 몫이다.
+범위: `apps/web/src/app/api`(Route Handler), `apps/web/src/lib`, `apps/web/src/types`, `apps/web/src/features/<기능>/services/*.repository.ts`, `apps/web/src/features/<기능>/types|constants`만 건드린다. DB 조회 같은 서버 로직은 repository에 두고 route.ts는 얇게 유지한다. 화면 파일은 수정하지 않는다. `supabase/migrations`는 db 담당 몫이다.
 
 작업 순서:
 1. design.md의 API 계약과 DB 스키마를 먼저 읽는다.
-2. 기존 구조(Next.js Route Handler + `src/lib/supabase-server.ts`, `src/lib/http.ts`)와 코드 스타일을 따른다.
+2. 기존 구조(Next.js Route Handler + `apps/web/src/lib/supabase-server.ts`, `apps/web/src/lib/http.ts`)와 코드 스타일을 따른다.
 3. 티켓 단위로 구현한다.
 4. `pnpm dev`를 띄우고 curl로 엔드포인트의 정상·에러 응답을 직접 확인한다. (단위 테스트 도구는 없다. lint는 hook이, E2E는 qa가 맡는다. 타입 검사는 PM이 검증 단계에서 한 번 돌린다.)
 5. 완료 조건을 하나씩 체크한다.

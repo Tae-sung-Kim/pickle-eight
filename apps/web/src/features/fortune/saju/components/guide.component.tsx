@@ -1,7 +1,6 @@
+import { FORTUNE_SAJU_GUIDE } from '@pickle-eight/core/fortune/constants/fortune-guide.constant';
 import type { JSX } from 'react';
-
 import { CollapsibleComponent } from '@/components/common/collapsible.component';
-import { FORTUNE_SAJU_GUIDE } from '@/features/fortune/constants/fortune-guide.constant';
 
 // 접는 구간(F-3). "이용 방법"은 접지 않는다
 const FOLDED_HEADINGS: readonly string[] = [

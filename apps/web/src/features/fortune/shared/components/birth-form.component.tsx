@@ -1,13 +1,6 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle } from 'lucide-react';
-import { type JSX, useEffect, useId, useMemo, useState } from 'react';
-import { Controller, useForm, useWatch } from 'react-hook-form';
-import { z } from 'zod';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
   FORTUNE_BIRTH_DAY_MAX,
   FORTUNE_BIRTH_DAY_MIN,
@@ -15,17 +8,24 @@ import {
   FORTUNE_BIRTH_MONTH_MIN,
   FORTUNE_BIRTH_YEAR_MIN,
   FORTUNE_SUPPORTED_MAX_YEAR,
-} from '@/features/fortune/constants/fortune-input.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-input.constant';
 import {
   FORTUNE_BIRTH_ERROR_MESSAGES,
   FORTUNE_LEAP_MONTH_HINT_TEMPLATE,
-} from '@/features/fortune/constants/fortune-notice.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
 import type {
   FortuneBirthErrorType,
   FortuneBirthInputType,
   FortuneCalendarKindType,
-} from '@/features/fortune/types/fortune.type';
-import { parseDateKey } from '@/features/fortune/utils/fortune-date.util';
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import { parseDateKey } from '@pickle-eight/core/fortune/utils/fortune-date.util';
+import { AlertCircle } from 'lucide-react';
+import { type JSX, useEffect, useId, useMemo, useState } from 'react';
+import { Controller, useForm, useWatch } from 'react-hook-form';
+import { z } from 'zod';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 
 // 입력칸 라벨. ui-ux-design.md "입력", "라벨·읽기" 문구. 운세 상수 파일에는 아직 없어 이 파일에 둔다

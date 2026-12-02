@@ -1,14 +1,14 @@
-import { useCallback, useMemo, useReducer } from 'react';
-import { FORTUNE_MIN_AGE } from '@/features/fortune/constants/fortune-input.constant';
+import { FORTUNE_MIN_AGE } from '@pickle-eight/core/fortune/constants/fortune-input.constant';
 import type {
   FortuneBirthErrorType,
   FortuneBirthInputType,
   FortuneClockTimeType,
   FortuneDetermineType,
   FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
-import { resolveFortuneBirth } from '@/features/fortune/utils/fortune-birth.util';
-import { calculateFortuneManAge } from '@/features/fortune/utils/fortune-date.util';
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import { resolveFortuneBirth } from '@pickle-eight/core/fortune/utils/fortune-birth.util';
+import { calculateFortuneManAge } from '@pickle-eight/core/fortune/utils/fortune-date.util';
+import { useCallback, useMemo, useReducer } from 'react';
 
 // 상태·액션 타입은 design.md 7.2 그대로. 입력값과 판정 결과는 이 훅의 state(메모리)에만 둔다.
 // URL·localStorage·sessionStorage·전역 store에 올리지 않는다(AC-28, AC-30).

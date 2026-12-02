@@ -1,4 +1,4 @@
-import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
 import type { FortunePageSeoType } from '@/features/fortune/constants/fortune-seo.constant';
 
 /**

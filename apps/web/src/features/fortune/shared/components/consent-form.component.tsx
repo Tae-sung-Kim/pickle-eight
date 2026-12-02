@@ -1,10 +1,10 @@
 'use client';
 
+import { FORTUNE_CONSENT_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import type { FortuneConsentTextsType } from '@pickle-eight/core/fortune/types/fortune.type';
 import { AlertCircle, Info } from 'lucide-react';
 import { type JSX, type Ref, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { FORTUNE_CONSENT_TEXTS } from '@/features/fortune/constants/fortune-notice.constant';
-import type { FortuneConsentTextsType } from '@/features/fortune/types/fortune.type';
 import { cn } from '@/lib/utils';
 
 export type FortuneConsentFormComponentPropsType = Readonly<{

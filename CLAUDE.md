@@ -35,7 +35,7 @@
    - ✋ 디자인 방향이 둘 이상이거나 모션이 애매하면 사용자가 고른다
 4. **개발 준비**: 티켓 5개 이상일 때만 dev-lead → `docs/<기능>/dev-tasks.md`
 5. **개발**: db-dev → backend-dev → frontend-dev(`design.md`와 `ui-ux-design.md` 기준) 순서. 파일이 안 겹치면 동시 실행
-6. **QA**: qa → `e2e/<기능>.spec.ts`. plan.md AC 중 `[E2E]`만 Playwright로, `[단위]`는 vitest, `[정적]`은 코드·문서 확인. 실패는 해당 dev에게 되돌린다. `qa-report.md`는 실패했을 때만
+6. **QA**: qa → `apps/web/e2e/<기능>.spec.ts`. plan.md AC 중 `[E2E]`만 Playwright로, `[단위]`는 vitest, `[정적]`은 코드·문서 확인. 실패는 해당 dev에게 되돌린다. `qa-report.md`는 실패했을 때만
 7. **검증**: `pnpm typecheck`와 `pnpm lint`를 한 번씩. 보안(시크릿, RLS, 입력 검증), 라이선스·법적 고지, 새 페이지의 메타데이터·JSON-LD·sitemap 확인
 8. **보고**: 변경 파일, 남은 이슈, 다음 액션만 짧게
 

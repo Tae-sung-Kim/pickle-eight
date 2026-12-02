@@ -1,11 +1,11 @@
-import Link from 'next/link';
-import type { JSX } from 'react';
 import {
   FORTUNE_LOTTO_LINK_HREF,
   FORTUNE_LOTTO_LINK_LABEL,
   FORTUNE_LOTTO_NOTICE,
-} from '@/features/fortune/constants/fortune-notice.constant';
-import type { FortuneLuckyType } from '@/features/fortune/types/fortune.type';
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import type { FortuneLuckyType } from '@pickle-eight/core/fortune/types/fortune.type';
+import Link from 'next/link';
+import type { JSX } from 'react';
 
 // 행운 요소 항목 이름. ui-ux-design.md "승인됨(2026-11-05)" 결과 항목 이름. 운세 상수 파일에는 아직 없어 이 파일에 둔다
 const LUCKY_TEXTS = {

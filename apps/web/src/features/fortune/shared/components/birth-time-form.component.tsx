@@ -1,5 +1,6 @@
 'use client';
 
+import type { FortuneClockTimeType } from '@pickle-eight/core/fortune/types/fortune.type';
 import { AlertCircle } from 'lucide-react';
 import {
   type FormEvent,
@@ -12,7 +13,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import type { FortuneClockTimeType } from '@/features/fortune/types/fortune.type';
 import { cn } from '@/lib/utils';
 
 // 시각 질문 문구. ui-ux-design.md "승인됨(2026-11-05)" 문구. 운세 상수 파일에는 아직 없어 이 파일에 둔다

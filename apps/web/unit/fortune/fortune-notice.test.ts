@@ -1,6 +1,6 @@
+import * as n from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import * as s from '@pickle-eight/core/fortune/constants/fortune-saju-notice.constant';
 import { describe, expect, test } from 'vitest';
-import * as n from '@/features/fortune/constants/fortune-notice.constant';
-import * as s from '@/features/fortune/constants/fortune-saju-notice.constant';
 
 describe('AC-73, AC-37: 운세 고지 상수 원문 (글자 그대로)', () => {
   test('FORTUNE_SAJU_GLOSS 원문이 승인 문구와 같다', () => {

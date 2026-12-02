@@ -1,6 +1,6 @@
+import type { MenuItemType } from '@pickle-eight/core/menu/menu.type';
 import Link from 'next/link';
 import { MENU_ICONS } from '@/constants/menu-icon.constant';
-import type { MenuItemType } from '@/types/menu.type';
 
 /** 도구 목록: 카드 대신 구분선이 있는 행. 행 전체가 링크다 */
 export function MenuListComponent({

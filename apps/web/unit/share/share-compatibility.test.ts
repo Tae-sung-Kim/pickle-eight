@@ -1,21 +1,21 @@
-import { describe, expect, it } from 'vitest';
 import {
   FORTUNE_COMPATIBILITY_STAR_SIGN_RELATION_COPY,
   FORTUNE_COMPATIBILITY_TTI_RELATION_COPY,
-} from '@/features/fortune/constants/fortune-compatibility-copy.constant';
-import { FORTUNE_COMPATIBILITY_FORBIDDEN_TERMS } from '@/features/fortune/constants/fortune-compatibility-copy-rule.constant';
-import { FORTUNE_COMPATIBILITY_GRADE_NAMES } from '@/features/fortune/constants/fortune-compatibility-grade.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-copy.constant';
+import { FORTUNE_COMPATIBILITY_FORBIDDEN_TERMS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-copy-rule.constant';
+import { FORTUNE_COMPATIBILITY_GRADE_NAMES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-grade.constant';
 import {
   FORTUNE_COMPATIBILITY_STAR_SIGN_SAME_COPY,
   FORTUNE_COMPATIBILITY_TTI_SAME_COPY,
-} from '@/features/fortune/constants/fortune-compatibility-same-copy.constant';
-import { FORTUNE_COMPATIBILITY_SHARE_NOTICE } from '@/features/fortune/constants/fortune-compatibility-share.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-same-copy.constant';
 import {
   FORTUNE_FORBIDDEN_PATTERNS,
   FORTUNE_FORBIDDEN_TERMS,
-} from '@/features/fortune/constants/fortune-copy-rule.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-copy-rule.constant';
+import type { FortuneCompatibilityShareInputType } from '@pickle-eight/core/fortune/types/fortune-compatibility.type';
+import { describe, expect, it } from 'vitest';
+import { FORTUNE_COMPATIBILITY_SHARE_NOTICE } from '@/features/fortune/constants/fortune-compatibility-share.constant';
 import { SUMMARY_LONG_LENGTH as CARD_SUMMARY_LONG_LENGTH } from '@/features/fortune/shared/components/compatibility-share-card.component';
-import type { FortuneCompatibilityShareInputType } from '@/features/fortune/types/fortune-compatibility.type';
 import { buildFortuneCompatibilityShareCard } from '@/features/fortune/utils/fortune-compatibility-share.util';
 
 const gradeKey = Object.keys(

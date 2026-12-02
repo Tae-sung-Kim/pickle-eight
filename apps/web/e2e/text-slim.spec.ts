@@ -1,4 +1,19 @@
 import {
+  FORTUNE_COMPATIBILITY_GRADE_RULE_HEADING,
+  FORTUNE_COMPATIBILITY_STAR_SIGN_GUIDE,
+  FORTUNE_COMPATIBILITY_TTI_GRADE_RULE_PARAGRAPHS,
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-guide.constant';
+import {
+  FORTUNE_COMPATIBILITY_DISCLAIMER_TEXT,
+  FORTUNE_COMPATIBILITY_PRIVACY_INPUT_NOTICE,
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-notice.constant';
+import {
+  FORTUNE_CONSENT_TEXTS,
+  FORTUNE_DETAIL_NOTICE_ITEMS,
+  FORTUNE_DISCLAIMER_TEXT,
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_SAJU_PANEL_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-saju-notice.constant';
+import {
   expect as baseExpect,
   type Locator,
   type Page,
@@ -9,22 +24,7 @@ import {
   CRISIS_RESULT_LINE,
 } from '@/constants/crisis-phone.constant';
 import { DREAM_DETAIL_NOTICE_ITEMS } from '@/features/dream/constants/dream-notice.constant';
-import {
-  FORTUNE_COMPATIBILITY_GRADE_RULE_HEADING,
-  FORTUNE_COMPATIBILITY_STAR_SIGN_GUIDE,
-  FORTUNE_COMPATIBILITY_TTI_GRADE_RULE_PARAGRAPHS,
-} from '@/features/fortune/constants/fortune-compatibility-guide.constant';
-import {
-  FORTUNE_COMPATIBILITY_DISCLAIMER_TEXT,
-  FORTUNE_COMPATIBILITY_PRIVACY_INPUT_NOTICE,
-} from '@/features/fortune/constants/fortune-compatibility-notice.constant';
 import { FORTUNE_HUB_FAQ } from '@/features/fortune/constants/fortune-faq.constant';
-import {
-  FORTUNE_CONSENT_TEXTS,
-  FORTUNE_DETAIL_NOTICE_ITEMS,
-  FORTUNE_DISCLAIMER_TEXT,
-} from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_SAJU_PANEL_TEXTS } from '@/features/fortune/constants/fortune-saju-notice.constant';
 import { LUCKY_DRAW_GUIDE_TITLE } from '@/features/lucky-draw/constants/lucky-draw-notice.constant';
 import { MEAL_FAQ } from '@/features/meal/constants/meal-faq.constant';
 import { NO_SON_DAYS_VIEW } from '@/features/no-son-days/constants/no-son-days-view.constant';

@@ -1,6 +1,5 @@
+import { FORTUNE_COMPATIBILITY_DISCLAIMER_TEXT } from '@pickle-eight/core/fortune/constants/fortune-compatibility-notice.constant';
 import type { JSX } from 'react';
-
-import { FORTUNE_COMPATIBILITY_DISCLAIMER_TEXT } from '@/features/fortune/constants/fortune-compatibility-notice.constant';
 
 /**
  * FortuneCompatibilityDisclaimerComponent

@@ -1,5 +1,23 @@
 'use client';
 
+import { FORTUNE_FINDER_BASIS_STAR_SIGN_NOTICE } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_STAR_SIGNS } from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import { FORTUNE_STAR_SIGN_TIME_QUESTION_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-time-question.constant';
+import type {
+  FortuneBirthInputType,
+  FortuneStarSignKeyType,
+  FortuneYmdType,
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import { parseDateKey } from '@pickle-eight/core/fortune/utils/fortune-date.util';
+import {
+  getLunarLeapMonth,
+  getLunarMonthLength,
+} from '@pickle-eight/core/fortune/utils/fortune-lunar.util';
+import { getSolarTermTime } from '@pickle-eight/core/fortune/utils/fortune-solar-term.util';
+import {
+  determineFortuneStarSign,
+  resolveFortuneStarSignWithTime,
+} from '@pickle-eight/core/fortune/utils/fortune-star-sign.util';
 import {
   type JSX,
   useCallback,
@@ -8,30 +26,12 @@ import {
   useRef,
   useState,
 } from 'react';
-import { FORTUNE_FINDER_BASIS_STAR_SIGN_NOTICE } from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_STAR_SIGNS } from '@/features/fortune/constants/fortune-star-sign.constant';
-import { FORTUNE_STAR_SIGN_TIME_QUESTION_TEXTS } from '@/features/fortune/constants/fortune-time-question.constant';
 import { useBirthFlow } from '@/features/fortune/hooks/use-birth-flow.hook';
 import { FortuneAgeBlockedComponent } from '@/features/fortune/shared/components/age-blocked.component';
 import { FortuneBirthFormComponent } from '@/features/fortune/shared/components/birth-form.component';
 import { FortuneBirthTimeFormComponent } from '@/features/fortune/shared/components/birth-time-form.component';
 import { FortuneCandidateChoiceComponent } from '@/features/fortune/shared/components/candidate-choice.component';
 import { FortuneLunarConfirmComponent } from '@/features/fortune/shared/components/lunar-confirm.component';
-import type {
-  FortuneBirthInputType,
-  FortuneStarSignKeyType,
-  FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
-import { parseDateKey } from '@/features/fortune/utils/fortune-date.util';
-import {
-  getLunarLeapMonth,
-  getLunarMonthLength,
-} from '@/features/fortune/utils/fortune-lunar.util';
-import { getSolarTermTime } from '@/features/fortune/utils/fortune-solar-term.util';
-import {
-  determineFortuneStarSign,
-  resolveFortuneStarSignWithTime,
-} from '@/features/fortune/utils/fortune-star-sign.util';
 
 // 찾기 면 문구. ui-ux-design.md "문구 > 승인됨(2026-11-05)". 운세 상수 파일에는 아직 없어 이 파일에 둔다
 const FINDER_TEXTS = {

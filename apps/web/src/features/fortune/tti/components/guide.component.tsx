@@ -1,16 +1,15 @@
-import type { JSX } from 'react';
-
-import { CollapsibleComponent } from '@/components/common/collapsible.component';
-import { FORTUNE_TTI_GUIDE } from '@/features/fortune/constants/fortune-guide.constant';
+import { FORTUNE_TTI_GUIDE } from '@pickle-eight/core/fortune/constants/fortune-guide.constant';
 import {
   FORTUNE_MAX_BIRTH,
   FORTUNE_MIN_BIRTH,
-} from '@/features/fortune/constants/fortune-input.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-input.constant';
 import {
   FORTUNE_ZODIAC,
   FORTUNE_ZODIAC_BASE_OFFSET,
   FORTUNE_ZODIAC_CYCLE,
-} from '@/features/fortune/constants/fortune-zodiac.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
+import type { JSX } from 'react';
+import { CollapsibleComponent } from '@/components/common/collapsible.component';
 
 const TABLE_TITLE = '12띠와 출생 연도 대응';
 const TABLE_HEADERS = {

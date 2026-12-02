@@ -3,9 +3,8 @@
  * Code style: English, explicit types, no any.
  */
 
+import { MENU_LIST } from '@pickle-eight/core/menu/menu.constant';
 import type { Metadata } from 'next';
-
-import { MENU_LIST } from '@/constants/menu.constant';
 
 /** Site base URL derived from env with trailing slash removed */
 export const SITE_URL: string = (

@@ -1,5 +1,5 @@
+import { MENU_LIST } from '@pickle-eight/core/menu/menu.constant';
 import { describe, expect, it } from 'vitest';
-import { MENU_LIST } from '@/constants/menu.constant';
 import { TAROT_CARDS } from '@/features/tarot/constants/tarot-cards.constant';
 import { TAROT_TRADEMARK_TERMS } from '@/features/tarot/constants/tarot-copy-rule.constant';
 import {

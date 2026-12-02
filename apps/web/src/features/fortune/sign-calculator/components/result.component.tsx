@@ -1,19 +1,19 @@
-import type { JSX } from 'react';
-import { ScreenHandoffLinkComponent } from '@/components/common/screen-handoff-link.component';
 import {
   FORTUNE_CALCULATOR,
   FORTUNE_CALCULATOR_COMMON,
-} from '@/features/fortune/constants/fortune-calculator.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-calculator.constant';
 import {
   FORTUNE_BIRTH_ERROR_MESSAGES,
   FORTUNE_SEOLLAL_TEMPLATE,
   FORTUNE_TIME_UNKNOWN_NOTICE,
-} from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
-import { FORTUNE_STAR_SIGNS } from '@/features/fortune/constants/fortune-star-sign.constant';
-import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
+import { FORTUNE_STAR_SIGNS } from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import { FORTUNE_ZODIAC } from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
+import type { FortuneCalculatorResultType } from '@pickle-eight/core/fortune/types/fortune.type';
+import type { JSX } from 'react';
+import { ScreenHandoffLinkComponent } from '@/components/common/screen-handoff-link.component';
 import { FortuneCompatibilityLinkComponent } from '@/features/fortune/shared/components/compatibility-link.component';
-import type { FortuneCalculatorResultType } from '@/features/fortune/types/fortune.type';
 
 export type FortuneSignCalculatorKindType = keyof typeof FORTUNE_CALCULATOR;
 

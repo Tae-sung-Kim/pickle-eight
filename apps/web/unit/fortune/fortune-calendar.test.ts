@@ -1,6 +1,4 @@
-import { LUNAR_TABLE as FORTUNE_LUNAR_TABLE } from '@pickle-eight/core/shared/constants/lunar-table.constant';
-import { describe, expect, test } from 'vitest';
-import { FORTUNE_SOLAR_TERM_TABLE } from '@/features/fortune/constants/calendar/solar-term-table.constant';
+import { FORTUNE_SOLAR_TERM_TABLE } from '@pickle-eight/core/fortune/constants/calendar/solar-term-table.constant';
 import {
   FORTUNE_BIRTH_YEAR_MAX,
   FORTUNE_BIRTH_YEAR_MIN,
@@ -9,7 +7,7 @@ import {
   FORTUNE_MIN_BIRTH,
   FORTUNE_SOLAR_TERM_RENEW_BY,
   FORTUNE_SUPPORTED_MAX_YEAR,
-} from '@/features/fortune/constants/fortune-input.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-input.constant';
 import type {
   FortuneBandType,
   FortuneBirthErrorType,
@@ -18,25 +16,27 @@ import type {
   FortuneStarSignKeyType,
   FortuneTtiKeyType,
   FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
+} from '@pickle-eight/core/fortune/types/fortune.type';
 import {
   compareYmd,
   fromJulianDayNumber,
   isValidSolarDate,
   parseDateKey,
   toJulianDayNumber,
-} from '@/features/fortune/utils/fortune-date.util';
+} from '@pickle-eight/core/fortune/utils/fortune-date.util';
 import {
   convertLunarToSolar,
   getLunarLeapMonth,
   getLunarMonthLength,
   getSeollalDate,
-} from '@/features/fortune/utils/fortune-lunar.util';
+} from '@pickle-eight/core/fortune/utils/fortune-lunar.util';
 import {
   compareDateToSolarTerm,
   getSolarTermTime,
   isClockOnOrAfterSolarTerm,
-} from '@/features/fortune/utils/fortune-solar-term.util';
+} from '@pickle-eight/core/fortune/utils/fortune-solar-term.util';
+import { LUNAR_TABLE as FORTUNE_LUNAR_TABLE } from '@pickle-eight/core/shared/constants/lunar-table.constant';
+import { describe, expect, test } from 'vitest';
 
 // ---------- 도우미 ----------
 

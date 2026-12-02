@@ -1,8 +1,8 @@
+import { FORTUNE_AGE_BLOCKED_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import type { FortuneAgeBlockedTextsType } from '@pickle-eight/core/fortune/types/fortune.type';
 import Link from 'next/link';
 import { type JSX, type Ref, useId } from 'react';
 import { Button } from '@/components/ui/button';
-import { FORTUNE_AGE_BLOCKED_TEXTS } from '@/features/fortune/constants/fortune-notice.constant';
-import type { FortuneAgeBlockedTextsType } from '@/features/fortune/types/fortune.type';
 
 export type FortuneAgeBlockedComponentPropsType = Readonly<{
   /** 화면이 나타날 때 부모가 제목으로 포커스를 옮기는 데 쓴다(tabIndex -1) */

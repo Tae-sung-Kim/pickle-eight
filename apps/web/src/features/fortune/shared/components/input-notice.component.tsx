@@ -1,10 +1,9 @@
-import { EyeOff, Info } from 'lucide-react';
-import type { JSX } from 'react';
-
 import {
   FORTUNE_AGE_INPUT_NOTICE,
   FORTUNE_PRIVACY_INPUT_NOTICE,
-} from '@/features/fortune/constants/fortune-notice.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { EyeOff, Info } from 'lucide-react';
+import type { JSX } from 'react';
 
 /**
  * FortuneInputNoticeComponent

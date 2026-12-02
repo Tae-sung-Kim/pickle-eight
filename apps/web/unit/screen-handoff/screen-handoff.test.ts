@@ -1,7 +1,7 @@
+import { FORTUNE_ZODIAC } from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
 import { describe, expect, test } from 'vitest';
 import { DREAM_TTI_KEY_BY_SLUG } from '@/features/dream/constants/dream-route.constant';
 import { DREAM_TOPICS } from '@/features/dream/constants/dream-topics.constant';
-import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
 import {
   createFortuneCompatibilityFlowReducer,
   FORTUNE_COMPATIBILITY_FLOW_INITIAL_STATE,

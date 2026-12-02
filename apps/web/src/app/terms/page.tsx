@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
-import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import {
   FORTUNE_MAX_BIRTH,
   FORTUNE_MIN_BIRTH,
-} from '@/features/fortune/constants/fortune-input.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-input.constant';
+import type { Metadata } from 'next';
+import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import {
   buildMetadata,
   canonicalUrl,

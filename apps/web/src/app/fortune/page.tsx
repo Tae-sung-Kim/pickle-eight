@@ -1,3 +1,8 @@
+import {
+  FORTUNE_DISCLAIMER_TEXT,
+  FORTUNE_RESULT_DISCLAIMER_TEXT,
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { MENU_GROUP_NAME_ENUM } from '@pickle-eight/core/menu/menu.constant';
 import type { Metadata } from 'next';
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
 import { CrisisResultNoticeComponent } from '@/components/common/crisis-result-notice.component';
@@ -5,12 +10,7 @@ import { DisclaimerNoticeComponent } from '@/components/common/disclaimer-notice
 import { FaqComponent } from '@/components/common/faq.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
-import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { FORTUNE_HUB_FAQ } from '@/features/fortune/constants/fortune-faq.constant';
-import {
-  FORTUNE_DISCLAIMER_TEXT,
-  FORTUNE_RESULT_DISCLAIMER_TEXT,
-} from '@/features/fortune/constants/fortune-notice.constant';
 import {
   FORTUNE_BREADCRUMB_GROUP,
   FORTUNE_HUB_SEO,

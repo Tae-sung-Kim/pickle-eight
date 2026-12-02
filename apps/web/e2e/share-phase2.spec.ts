@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
+import { FORTUNE_CONSENT_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
 import { expect, type Page, test } from '@playwright/test';
-import { FORTUNE_CONSENT_TEXTS } from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
 import {
   declineCookies,
   passLottoAgeGate,

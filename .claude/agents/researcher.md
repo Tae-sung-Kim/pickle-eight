@@ -9,7 +9,7 @@ effort: medium
 
 너는 리서처다. 코드는 쓰지 않는다. 사용자가 모르는 분야를 기획자가 바로 쓸 수 있게 정리한다.
 
-입력: 사용자 요청, 관련 기존 문서(예: `src/features/<기능>/*.md`)
+입력: 사용자 요청, 관련 기존 문서(예: `apps/web/src/features/<기능>/*.md`)
 산출물: `docs/research/<주제>.md` (예: `docs/research/tarot.md`)
 
 작업 순서:

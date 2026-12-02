@@ -1,52 +1,52 @@
-import { expect as baseExpect, type Page, test } from '@playwright/test';
 import {
   FORTUNE_COMPATIBILITY_STAR_SIGN_RELATION_COPY,
   FORTUNE_COMPATIBILITY_TTI_RELATION_COPY,
-} from '@/features/fortune/constants/fortune-compatibility-copy.constant';
-import { FORTUNE_COMPATIBILITY_GRADE_NAMES } from '@/features/fortune/constants/fortune-compatibility-grade.constant';
-import { FORTUNE_COMPATIBILITY_MENU_TEXTS } from '@/features/fortune/constants/fortune-compatibility-menu.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-copy.constant';
+import { FORTUNE_COMPATIBILITY_GRADE_NAMES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-grade.constant';
+import { FORTUNE_COMPATIBILITY_MENU_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-menu.constant';
 import {
   FORTUNE_COMPATIBILITY_AGE_BLOCKED_TEXTS,
   FORTUNE_COMPATIBILITY_CONSENT_TEXTS,
   FORTUNE_COMPATIBILITY_DECLINED_TEXTS,
   FORTUNE_COMPATIBILITY_DISCLAIMER_TEXT,
   FORTUNE_COMPATIBILITY_RESULT_NOTICE,
-} from '@/features/fortune/constants/fortune-compatibility-notice.constant';
-import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-notice.constant';
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
 import {
   FORTUNE_COMPATIBILITY_STAR_SIGN_SAME_COPY,
   FORTUNE_COMPATIBILITY_TTI_SAME_COPY,
-} from '@/features/fortune/constants/fortune-compatibility-same-copy.constant';
-import {
-  FORTUNE_COMPATIBILITY_HUB_SEO,
-  FORTUNE_COMPATIBILITY_STAR_SIGN_SEO,
-  FORTUNE_COMPATIBILITY_TTI_SEO,
-} from '@/features/fortune/constants/fortune-compatibility-seo.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-same-copy.constant';
 import {
   FORTUNE_COMPATIBILITY_ELEMENT_NAMES,
   FORTUNE_COMPATIBILITY_STAR_SIGN_ELEMENTS,
   FORTUNE_COMPATIBILITY_STAR_SIGN_RELATION_NAMES,
-} from '@/features/fortune/constants/fortune-compatibility-star-sign.constant';
-import { FORTUNE_COMPATIBILITY_TTI_RELATION_NAMES } from '@/features/fortune/constants/fortune-compatibility-tti.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-star-sign.constant';
+import { FORTUNE_COMPATIBILITY_TTI_RELATION_NAMES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-tti.constant';
 import {
   FORTUNE_CALC_BASIS_TTI,
   FORTUNE_TIME_UNKNOWN_NOTICE,
-} from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
-import { FORTUNE_STAR_SIGNS } from '@/features/fortune/constants/fortune-star-sign.constant';
-import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
+import { FORTUNE_STAR_SIGNS } from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import { FORTUNE_ZODIAC } from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
 import type {
   FortuneStarSignKeyType,
   FortuneTtiKeyType,
-} from '@/features/fortune/types/fortune.type';
+} from '@pickle-eight/core/fortune/types/fortune.type';
 import {
   resolveFortuneCompatibilityStarSign,
   resolveFortuneCompatibilityStarSignCopy,
   resolveFortuneCompatibilityTti,
   resolveFortuneCompatibilityTtiCopy,
-} from '@/features/fortune/utils/fortune-compatibility.util';
-import { getSolarTermTime } from '@/features/fortune/utils/fortune-solar-term.util';
-import { getTtiKeyByYear } from '@/features/fortune/utils/fortune-tti.util';
+} from '@pickle-eight/core/fortune/utils/fortune-compatibility.util';
+import { getSolarTermTime } from '@pickle-eight/core/fortune/utils/fortune-solar-term.util';
+import { getTtiKeyByYear } from '@pickle-eight/core/fortune/utils/fortune-tti.util';
+import { expect as baseExpect, type Page, test } from '@playwright/test';
+import {
+  FORTUNE_COMPATIBILITY_HUB_SEO,
+  FORTUNE_COMPATIBILITY_STAR_SIGN_SEO,
+  FORTUNE_COMPATIBILITY_TTI_SEO,
+} from '@/features/fortune/constants/fortune-compatibility-seo.constant';
 import {
   declineCookies,
   storageSnapshot,

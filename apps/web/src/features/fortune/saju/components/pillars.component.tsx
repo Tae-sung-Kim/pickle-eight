@@ -1,13 +1,13 @@
-import type { JSX } from 'react';
 import {
   FORTUNE_SAJU_BRANCHES,
   FORTUNE_SAJU_STEMS,
-} from '@/features/fortune/constants/fortune-saju.constant';
-import { FORTUNE_SAJU_PANEL_TEXTS } from '@/features/fortune/constants/fortune-saju-notice.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-saju.constant';
+import { FORTUNE_SAJU_PANEL_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-saju-notice.constant';
 import type {
   FortunePillarType,
   FortuneSajuChartType,
-} from '@/features/fortune/types/fortune-saju.type';
+} from '@pickle-eight/core/fortune/types/fortune-saju.type';
+import type { JSX } from 'react';
 import { cn } from '@/lib/utils';
 
 const CELL_CLASS =

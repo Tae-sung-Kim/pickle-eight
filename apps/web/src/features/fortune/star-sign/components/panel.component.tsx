@@ -1,5 +1,18 @@
 'use client';
 
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
+import {
+  FORTUNE_CALC_BASIS_STAR_SIGN,
+  FORTUNE_DIFFERENT_BASIS_STAR_SIGN_NOTICE,
+  FORTUNE_KST_LABEL,
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
+import {
+  FORTUNE_STAR_SIGN_GUIDE_RANGES,
+  FORTUNE_STAR_SIGNS,
+} from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import type { FortuneStarSignKeyType } from '@pickle-eight/core/fortune/types/fortune.type';
+import { parseDateKey } from '@pickle-eight/core/fortune/utils/fortune-date.util';
 import {
   type JSX,
   useCallback,
@@ -8,25 +21,12 @@ import {
   useRef,
   useState,
 } from 'react';
-import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
-import {
-  FORTUNE_CALC_BASIS_STAR_SIGN,
-  FORTUNE_DIFFERENT_BASIS_STAR_SIGN_NOTICE,
-  FORTUNE_KST_LABEL,
-} from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
-import {
-  FORTUNE_STAR_SIGN_GUIDE_RANGES,
-  FORTUNE_STAR_SIGNS,
-} from '@/features/fortune/constants/fortune-star-sign.constant';
 import { useKoreaDateKey } from '@/features/fortune/hooks/use-korea-date-key.hook';
 import { FortuneStarSignFinderComponent } from '@/features/fortune/star-sign/components/finder.component';
 import {
   FortuneStarSignListComponent,
   type FortuneStarSignSelectionType,
 } from '@/features/fortune/star-sign/components/list.component';
-import type { FortuneStarSignKeyType } from '@/features/fortune/types/fortune.type';
-import { parseDateKey } from '@/features/fortune/utils/fortune-date.util';
 import { useTakeScreenHandoff } from '@/hooks/use-take-screen-handoff.hook';
 import { setScreenHandoff } from '@/lib/screen-handoff';
 import { cn } from '@/lib/utils';

@@ -1,10 +1,9 @@
+import { MENU_GROUP_NAME_ENUM } from '@pickle-eight/core/menu/menu.constant';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
-import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { NO_SON_DAYS_SEO } from '@/features/no-son-days/constants/no-son-days-seo.constant';
 import { NO_SON_DAYS_VIEW } from '@/features/no-son-days/constants/no-son-days-view.constant';
 import { NoSonDaysBreadcrumbComponent } from '@/features/no-son-days/shared/components/breadcrumb.component';

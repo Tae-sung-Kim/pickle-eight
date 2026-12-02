@@ -17,7 +17,7 @@ export const TAROT_DISCLAIMER_TEXT =
 export const TAROT_RESULT_DISCLAIMER_TEXT =
   '타로는 오락과 자기 성찰을 위한 콘텐츠이며, 결과는 미래를 예측하거나 보장하지 않습니다. 건강·법률·투자 등 중요한 결정은 전문가와 상담하시기 바랍니다.';
 
-// 위기 안내 (상시). 상담전화 목록·결과 하단 안내 첫 줄은 공용 상수(src/constants/crisis-phone.constant.ts)를 쓴다.
+// 위기 안내 (상시). 상담전화 목록·결과 하단 안내 첫 줄은 공용 상수(apps/web/src/constants/crisis-phone.constant.ts)를 쓴다.
 // 아래 두 문구는 터치 상태 링크에서만 쓴다(PC 상태 글자에는 넣지 않는다).
 export const TAROT_CRISIS_PHONE_ARIA_LABEL = '자살예방 상담전화 109 전화 연결';
 export const TAROT_CRISIS_OTHER_PHONES_TITLE = '다른 상담전화';

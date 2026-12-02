@@ -1,3 +1,8 @@
+import type {
+  FortuneBirthInputType,
+  FortuneClockTimeType,
+  FortuneYmdType,
+} from '@pickle-eight/core/fortune/types/fortune.type';
 import { useCallback, useMemo, useReducer } from 'react';
 import {
   createFortuneBirthFlowReducer,
@@ -6,11 +11,6 @@ import {
   type FortuneBirthFlowConfigType,
   type FortuneBirthFlowStateType,
 } from '@/features/fortune/hooks/use-birth-flow.hook';
-import type {
-  FortuneBirthInputType,
-  FortuneClockTimeType,
-  FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
 
 // 입력값(생년월일)은 이 훅의 state(메모리)에만 둔다. 저장하지 않는다.
 // 한 사람의 판정이 끝나면 생년월일을 지우고 키와 표식만 남긴다(design 5.3).

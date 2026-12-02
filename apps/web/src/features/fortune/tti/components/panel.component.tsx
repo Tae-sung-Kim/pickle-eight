@@ -1,3 +1,7 @@
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
+import { FORTUNE_ZODIAC } from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
+import type { FortuneTtiKeyType } from '@pickle-eight/core/fortune/types/fortune.type';
 import {
   type JSX,
   useCallback,
@@ -6,13 +10,9 @@ import {
   useRef,
   useState,
 } from 'react';
-import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
-import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
-import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
 import { useKoreaDateKey } from '@/features/fortune/hooks/use-korea-date-key.hook';
 import { FortuneTtiFinderComponent } from '@/features/fortune/tti/components/finder.component';
 import { FortuneTtiListComponent } from '@/features/fortune/tti/components/list.component';
-import type { FortuneTtiKeyType } from '@/features/fortune/types/fortune.type';
 import { useTakeScreenHandoff } from '@/hooks/use-take-screen-handoff.hook';
 import { setScreenHandoff } from '@/lib/screen-handoff';
 import { cn } from '@/lib/utils';

@@ -1,10 +1,9 @@
-import type { JSX } from 'react';
-
-import { CollapsibleComponent } from '@/components/common/collapsible.component';
 import {
   FORTUNE_DETAIL_NOTICE_ITEMS,
   FORTUNE_DETAIL_NOTICE_TITLE,
-} from '@/features/fortune/constants/fortune-notice.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import type { JSX } from 'react';
+import { CollapsibleComponent } from '@/components/common/collapsible.component';
 
 // 책임(첫 항)과 만 14세(마지막 항)는 접지 않는다(AC-48). 나머지는 접는다.
 const ALWAYS_VISIBLE = [

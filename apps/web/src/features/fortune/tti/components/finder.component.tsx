@@ -1,33 +1,33 @@
-import { type JSX, useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   FORTUNE_FINDER_BASIS_NOTICE,
   FORTUNE_SEOLLAL_TEMPLATE,
   FORTUNE_SUPPORTED_RANGE_NOTICE,
-} from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_TTI_TIME_QUESTION_TEXTS } from '@/features/fortune/constants/fortune-time-question.constant';
-import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_TTI_TIME_QUESTION_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-time-question.constant';
+import { FORTUNE_ZODIAC } from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
+import type {
+  FortuneBirthInputType,
+  FortuneTtiKeyType,
+  FortuneYmdType,
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import { parseDateKey } from '@pickle-eight/core/fortune/utils/fortune-date.util';
+import {
+  getLunarLeapMonth,
+  getLunarMonthLength,
+} from '@pickle-eight/core/fortune/utils/fortune-lunar.util';
+import { getSolarTermTime } from '@pickle-eight/core/fortune/utils/fortune-solar-term.util';
+import {
+  determineFortuneTti,
+  getSeollalTti,
+  resolveFortuneTtiWithTime,
+} from '@pickle-eight/core/fortune/utils/fortune-tti.util';
+import { type JSX, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useBirthFlow } from '@/features/fortune/hooks/use-birth-flow.hook';
 import { FortuneAgeBlockedComponent } from '@/features/fortune/shared/components/age-blocked.component';
 import { FortuneBirthFormComponent } from '@/features/fortune/shared/components/birth-form.component';
 import { FortuneBirthTimeFormComponent } from '@/features/fortune/shared/components/birth-time-form.component';
 import { FortuneCandidateChoiceComponent } from '@/features/fortune/shared/components/candidate-choice.component';
 import { FortuneLunarConfirmComponent } from '@/features/fortune/shared/components/lunar-confirm.component';
-import type {
-  FortuneBirthInputType,
-  FortuneTtiKeyType,
-  FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
-import { parseDateKey } from '@/features/fortune/utils/fortune-date.util';
-import {
-  getLunarLeapMonth,
-  getLunarMonthLength,
-} from '@/features/fortune/utils/fortune-lunar.util';
-import { getSolarTermTime } from '@/features/fortune/utils/fortune-solar-term.util';
-import {
-  determineFortuneTti,
-  getSeollalTti,
-  resolveFortuneTtiWithTime,
-} from '@/features/fortune/utils/fortune-tti.util';
 
 // 화면 문구. ui-ux-design.md "문구"(패널 제목, 주요 버튼, 찾은 띠, 시각 질문(띠), 후보 버튼).
 // 운세 상수 파일에는 아직 없어 이 파일에 둔다

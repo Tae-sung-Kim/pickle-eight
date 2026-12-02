@@ -1,22 +1,22 @@
 'use client';
 
+import { FORTUNE_METHOD_A_STAR_SIGN_NOTICE } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_STAR_SIGNS } from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import { FORTUNE_COMMON_POOL } from '@pickle-eight/core/fortune/constants/pools/common.constant';
+import { FORTUNE_STAR_SIGN_POOLS } from '@pickle-eight/core/fortune/constants/pools/star-sign-pools.constant';
+import type {
+  FortuneReadingType,
+  FortuneStarSignKeyType,
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import { buildFortuneReading } from '@pickle-eight/core/fortune/utils/fortune-reading.util';
+import { buildFortuneStarSignSeed } from '@pickle-eight/core/fortune/utils/fortune-seed.util';
 import { type JSX, useEffect, useMemo, useRef } from 'react';
-import { FORTUNE_METHOD_A_STAR_SIGN_NOTICE } from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_STAR_SIGNS } from '@/features/fortune/constants/fortune-star-sign.constant';
-import { FORTUNE_COMMON_POOL } from '@/features/fortune/constants/pools/common.constant';
-import { FORTUNE_STAR_SIGN_POOLS } from '@/features/fortune/constants/pools/star-sign-pools.constant';
 import { FortuneShareComponent } from '@/features/fortune/shared/components/fortune-share.component';
 import { FortuneLuckyComponent } from '@/features/fortune/shared/components/lucky.component';
 import {
   FortuneReadingComponent,
   FortuneScoreScaleComponent,
 } from '@/features/fortune/shared/components/reading.component';
-import type {
-  FortuneReadingType,
-  FortuneStarSignKeyType,
-} from '@/features/fortune/types/fortune.type';
-import { buildFortuneReading } from '@/features/fortune/utils/fortune-reading.util';
-import { buildFortuneStarSignSeed } from '@/features/fortune/utils/fortune-seed.util';
 
 // 목록 문구. ui-ux-design.md "접근성 > 라벨·읽기", "결과 항목 이름". 운세 상수 파일에는 아직 없어 이 파일에 둔다
 const LIST_TEXTS = {

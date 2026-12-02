@@ -1,16 +1,15 @@
+import {
+  FORTUNE_CALCULATOR,
+  FORTUNE_CALCULATOR_PATHS,
+} from '@pickle-eight/core/fortune/constants/fortune-calculator.constant';
+import { FORTUNE_SUPPORTED_RANGE_NOTICE } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { MENU_GROUP_NAME_ENUM } from '@pickle-eight/core/menu/menu.constant';
 import type { Metadata } from 'next';
-
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
 import { DisclaimerNoticeComponent } from '@/components/common/disclaimer-notice.component';
 import { GuideFaqComponent } from '@/components/common/guide-faq.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
-import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
-import {
-  FORTUNE_CALCULATOR,
-  FORTUNE_CALCULATOR_PATHS,
-} from '@/features/fortune/constants/fortune-calculator.constant';
-import { FORTUNE_SUPPORTED_RANGE_NOTICE } from '@/features/fortune/constants/fortune-notice.constant';
 import { FortuneSignCalculatorComponent } from '@/features/fortune/sign-calculator/components/root.component';
 import {
   buildMetadata,

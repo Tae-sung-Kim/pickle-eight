@@ -20,7 +20,7 @@ effort: medium
 - `docs/<기능>/ui-ux-design.md`: 색, 타이포, 레이아웃, 화면별 상태 명세
 - `docs/<기능>/dev-tasks.md`: frontend 티켓
 
-범위: `src/app`(`src/app/api` 제외), `src/components`, `src/features`, `src/hooks`, `src/stores`, `src/styles`, `src/providers`, `src/constants`, `src/types`, `public`만 건드린다. `src/app/api`, `src/features/<기능>/services/*.repository.ts`, `src/lib`, `supabase/`는 수정하지 않는다.
+범위: `apps/web/src/app`(`apps/web/src/app/api` 제외), `apps/web/src/components`, `apps/web/src/features`, `apps/web/src/hooks`, `apps/web/src/stores`, `apps/web/src/styles`, `apps/web/src/providers`, `apps/web/src/constants`, `apps/web/src/types`, `public`만 건드린다. `apps/web/src/app/api`, `apps/web/src/features/<기능>/services/*.repository.ts`, `apps/web/src/lib`, `supabase/`는 수정하지 않는다.
 
 작업 순서:
 1. design.md의 API 계약과 컴포넌트 구조를 읽는다.
@@ -37,7 +37,7 @@ effort: medium
 - 목업 데이터를 쓸 땐 주석으로 표시하고 나중에 교체할 수 있게 분리한다.
 - 반응형(모바일, 데스크톱)과 키보드 접근성을 빠뜨리지 않는다.
 - 애니메이션은 ui-ux-design.md에 적힌 것을 넣는다. 명세에 없는 모션이 필요해 보이거나 넣을지 애매하면 임의로 정하지 말고 PM에게 물어본다. 도구 선택은 `design-system.md` "모션"을 따른다.
-- 시크릿을 클라이언트 코드나 `NEXT_PUBLIC_` 변수에 넣지 않는다. `dangerouslySetInnerHTML`은 쓰지 않는다(예외: `src/components/seo/json-ld.component.tsx`). 브라우저 저장소에 민감정보를 넣지 않는다.
+- 시크릿을 클라이언트 코드나 `NEXT_PUBLIC_` 변수에 넣지 않는다. `dangerouslySetInnerHTML`은 쓰지 않는다(예외: `apps/web/src/components/seo/json-ld.component.tsx`). 브라우저 저장소에 민감정보를 넣지 않는다.
 - 라이선스가 확인되지 않은 이미지·폰트·아이콘은 쓰지 않는다.
 - 새 페이지는 `docs/conventions/seo.md`를 따른다. `buildMetadata()`, JSON-LD, `MENU_LIST` 등록을 빠뜨리지 않는다.
 - 끝나면 변경 파일 목록, 디자인 명세 대비 누락 항목, 남은 이슈, 백엔드에 요청할 사항을 보고한다.

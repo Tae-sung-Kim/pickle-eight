@@ -1,3 +1,4 @@
+import type { MenuSectionKeyType } from '@pickle-eight/core/menu/menu.type';
 import {
   BookOpenText,
   CalendarDays,
@@ -8,7 +9,6 @@ import {
   Star,
   Utensils,
 } from 'lucide-react';
-import type { MenuSectionKeyType } from '@/types/menu.type';
 import type { ThemeColorsType, ThemeVariantType } from '@/types/theme.type';
 
 export const THEME: Readonly<Record<ThemeVariantType, ThemeColorsType>> = {

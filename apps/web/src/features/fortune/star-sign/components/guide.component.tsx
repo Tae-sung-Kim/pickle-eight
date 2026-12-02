@@ -1,11 +1,10 @@
-import type { JSX } from 'react';
-
-import { CollapsibleComponent } from '@/components/common/collapsible.component';
-import { FORTUNE_STAR_SIGN_GUIDE } from '@/features/fortune/constants/fortune-guide.constant';
+import { FORTUNE_STAR_SIGN_GUIDE } from '@pickle-eight/core/fortune/constants/fortune-guide.constant';
 import {
   FORTUNE_STAR_SIGN_GUIDE_RANGES,
   FORTUNE_STAR_SIGNS,
-} from '@/features/fortune/constants/fortune-star-sign.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import type { JSX } from 'react';
+import { CollapsibleComponent } from '@/components/common/collapsible.component';
 
 const TABLE_TITLE = '12별자리 일반적인 기간';
 const TABLE_HEADERS = { sign: '별자리', range: '기간(월.일)' } as const;

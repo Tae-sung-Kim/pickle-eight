@@ -1,17 +1,17 @@
 'use client';
 
-import { type JSX, type ReactNode, useEffect, useRef } from 'react';
 import {
   FORTUNE_CONSENT_TEXTS,
   FORTUNE_DECLINED_TEXTS,
-} from '@/features/fortune/constants/fortune-notice.constant';
-import { useFortuneConsent } from '@/features/fortune/hooks/use-fortune-consent.hook';
-import { FortuneConsentDeclinedComponent } from '@/features/fortune/shared/components/consent-declined.component';
-import { FortuneConsentFormComponent } from '@/features/fortune/shared/components/consent-form.component';
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
 import type {
   FortuneConsentTextsType,
   FortuneDeclinedTextsType,
-} from '@/features/fortune/types/fortune.type';
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import { type JSX, type ReactNode, useEffect, useRef } from 'react';
+import { useFortuneConsent } from '@/features/fortune/hooks/use-fortune-consent.hook';
+import { FortuneConsentDeclinedComponent } from '@/features/fortune/shared/components/consent-declined.component';
+import { FortuneConsentFormComponent } from '@/features/fortune/shared/components/consent-form.component';
 
 export type FortuneConsentGateComponentPropsType = Readonly<{
   /** 기능 영역. granted일 때만 렌더링한다(그 전에는 입력칸·결과가 DOM에 없다) */

@@ -1,4 +1,4 @@
-import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
 import type { ShareTargetType } from '@/types/share.type';
 
 /** 운세 3종 공유 문구와 대상. 값은 모두 고정 상수다(사용자 입력 없음) */

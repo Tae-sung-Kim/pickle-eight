@@ -1,12 +1,12 @@
+import {
+  getFortuneStarSignCalculatorResult,
+  getFortuneTtiCalculatorResult,
+} from '@pickle-eight/core/fortune/utils/fortune-calculator.util';
 import { describe, expect, test } from 'vitest';
 import {
   getDateToolsDiffResult,
   getDateToolsShiftResult,
 } from '@/features/date-tools/utils/date-tools.util';
-import {
-  getFortuneStarSignCalculatorResult,
-  getFortuneTtiCalculatorResult,
-} from '@/features/fortune/utils/fortune-calculator.util';
 
 const TODAY = '2026-12-01';
 const EARLY = { hour: 0, minute: 0 };

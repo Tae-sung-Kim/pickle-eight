@@ -1,9 +1,9 @@
+import { MENU_GROUP_NAME_ENUM } from '@pickle-eight/core/menu/menu.constant';
 import type { Metadata } from 'next';
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
 import { FaqComponent } from '@/components/common/faq.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
-import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { LottoGeneratorComponent } from '@/features/lotto/generator/components/root.component';
 import {
   buildMetadata,

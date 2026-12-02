@@ -1,8 +1,8 @@
 'use client';
 
+import { FORTUNE_KST_LABEL } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
 import { CalendarDays } from 'lucide-react';
 import { type JSX, useEffect, useMemo, useState } from 'react';
-import { FORTUNE_KST_LABEL } from '@/features/fortune/constants/fortune-notice.constant';
 import { useFortuneConsent } from '@/features/fortune/hooks/use-fortune-consent.hook';
 import { readTarotDailyCard } from '@/features/tarot/services/tarot-daily-storage.service';
 import type { TarotDrawnCardType } from '@/features/tarot/types/tarot.type';

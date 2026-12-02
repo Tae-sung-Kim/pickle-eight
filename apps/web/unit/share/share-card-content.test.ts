@@ -1,7 +1,7 @@
+import { FORTUNE_COMPATIBILITY_GRADE_NAMES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-grade.constant';
+import type { FortuneCompatibilityShareInputType } from '@pickle-eight/core/fortune/types/fortune-compatibility.type';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import { SHARE_CARD_LIST_LIMITS } from '@/constants/share.constant';
-import { FORTUNE_COMPATIBILITY_GRADE_NAMES } from '@/features/fortune/constants/fortune-compatibility-grade.constant';
-import type { FortuneCompatibilityShareInputType } from '@/features/fortune/types/fortune-compatibility.type';
 import { buildFortuneCompatibilityShareCard } from '@/features/fortune/utils/fortune-compatibility-share.util';
 import { luckyDrawLotsNumberTemplate } from '@/features/lucky-draw/constants/lucky-draw-share.constant';
 import {

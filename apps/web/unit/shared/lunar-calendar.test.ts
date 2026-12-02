@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { convertLunarToSolar } from '@pickle-eight/core/fortune/utils/fortune-lunar.util';
 import { LUNAR_TABLE } from '@pickle-eight/core/shared/constants/lunar-table.constant';
 import {
   fromJulianDayNumber,
@@ -7,7 +8,6 @@ import {
 } from '@pickle-eight/core/shared/lib/date';
 import { convertSolarToLunar } from '@pickle-eight/core/shared/lib/lunar-calendar';
 import { describe, expect, test } from 'vitest';
-import { convertLunarToSolar } from '@/features/fortune/utils/fortune-lunar.util';
 
 const START = toJulianDayNumber({ year: 2026, month: 1, day: 1 });
 const END = toJulianDayNumber({ year: 2049, month: 12, day: 31 });

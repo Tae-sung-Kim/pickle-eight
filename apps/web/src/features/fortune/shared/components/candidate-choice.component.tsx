@@ -1,8 +1,8 @@
 'use client';
 
+import { FORTUNE_TIME_UNKNOWN_NOTICE } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
 import { type JSX, type Ref, useId } from 'react';
 import { Button } from '@/components/ui/button';
-import { FORTUNE_TIME_UNKNOWN_NOTICE } from '@/features/fortune/constants/fortune-notice.constant';
 import { cn } from '@/lib/utils';
 
 export type FortuneCandidateType<K extends string> = Readonly<{

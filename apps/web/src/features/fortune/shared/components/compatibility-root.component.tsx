@@ -1,16 +1,16 @@
 'use client';
 
 import {
+  FORTUNE_COMPATIBILITY_CONSENT_TEXTS,
+  FORTUNE_COMPATIBILITY_DECLINED_TEXTS,
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-notice.constant';
+import {
   type ComponentType,
   type JSX,
   useEffect,
   useRef,
   useState,
 } from 'react';
-import {
-  FORTUNE_COMPATIBILITY_CONSENT_TEXTS,
-  FORTUNE_COMPATIBILITY_DECLINED_TEXTS,
-} from '@/features/fortune/constants/fortune-compatibility-notice.constant';
 import { useFortuneConsent } from '@/features/fortune/hooks/use-fortune-consent.hook';
 import { FortuneConsentGateComponent } from '@/features/fortune/shared/components/consent-gate.component';
 

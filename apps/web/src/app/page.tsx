@@ -1,3 +1,7 @@
+import {
+  type MENU_GROUP_NAME_ENUM,
+  MENU_LIST,
+} from '@pickle-eight/core/menu/menu.constant';
 import { ChevronRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -9,10 +13,6 @@ import {
   HOME_HERO_DESCRIPTION,
   HOME_TITLE,
 } from '@/constants/home.constant';
-import {
-  type MENU_GROUP_NAME_ENUM,
-  MENU_LIST,
-} from '@/constants/menu.constant';
 import { DailyLuckHomeSummaryComponent } from '@/features/daily-luck/home/components/summary-card.component';
 import {
   buildMetadata,

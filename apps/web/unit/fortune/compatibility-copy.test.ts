@@ -1,29 +1,29 @@
-import { describe, expect, test } from 'vitest';
-import { MENU_LIST } from '@/constants/menu.constant';
-import * as consentConstants from '@/features/fortune/constants/fortune-compatibility-consent.constant';
-import * as copyConstants from '@/features/fortune/constants/fortune-compatibility-copy.constant';
+import * as consentConstants from '@pickle-eight/core/fortune/constants/fortune-compatibility-consent.constant';
+import * as copyConstants from '@pickle-eight/core/fortune/constants/fortune-compatibility-copy.constant';
 import {
   FORTUNE_COMPATIBILITY_FORBIDDEN_TERMS,
   FORTUNE_COMPATIBILITY_META_FORBIDDEN_TERMS,
-} from '@/features/fortune/constants/fortune-compatibility-copy-rule.constant';
-import * as faqConstants from '@/features/fortune/constants/fortune-compatibility-faq.constant';
-import * as gradeConstants from '@/features/fortune/constants/fortune-compatibility-grade.constant';
-import * as guideConstants from '@/features/fortune/constants/fortune-compatibility-guide.constant';
-import * as introConstants from '@/features/fortune/constants/fortune-compatibility-intro.constant';
-import * as labelConstants from '@/features/fortune/constants/fortune-compatibility-label.constant';
-import * as menuConstants from '@/features/fortune/constants/fortune-compatibility-menu.constant';
-import * as noticeConstants from '@/features/fortune/constants/fortune-compatibility-notice.constant';
-import * as sameCopyConstants from '@/features/fortune/constants/fortune-compatibility-same-copy.constant';
-import * as seoConstants from '@/features/fortune/constants/fortune-compatibility-seo.constant';
-import * as shareConstants from '@/features/fortune/constants/fortune-compatibility-share.constant';
-import * as starSignConstants from '@/features/fortune/constants/fortune-compatibility-star-sign.constant';
-import * as ttiConstants from '@/features/fortune/constants/fortune-compatibility-tti.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-copy-rule.constant';
+import * as gradeConstants from '@pickle-eight/core/fortune/constants/fortune-compatibility-grade.constant';
+import * as guideConstants from '@pickle-eight/core/fortune/constants/fortune-compatibility-guide.constant';
+import * as introConstants from '@pickle-eight/core/fortune/constants/fortune-compatibility-intro.constant';
+import * as labelConstants from '@pickle-eight/core/fortune/constants/fortune-compatibility-label.constant';
+import * as menuConstants from '@pickle-eight/core/fortune/constants/fortune-compatibility-menu.constant';
+import * as noticeConstants from '@pickle-eight/core/fortune/constants/fortune-compatibility-notice.constant';
+import * as sameCopyConstants from '@pickle-eight/core/fortune/constants/fortune-compatibility-same-copy.constant';
+import * as starSignConstants from '@pickle-eight/core/fortune/constants/fortune-compatibility-star-sign.constant';
+import * as ttiConstants from '@pickle-eight/core/fortune/constants/fortune-compatibility-tti.constant';
 import {
   FORTUNE_COPY_ALLOWED_SENTENCES,
   FORTUNE_FORBIDDEN_PATTERNS,
   FORTUNE_FORBIDDEN_TERMS,
-} from '@/features/fortune/constants/fortune-copy-rule.constant';
-import type { FortuneCompatibilityCopyBundleType } from '@/features/fortune/types/fortune-compatibility.type';
+} from '@pickle-eight/core/fortune/constants/fortune-copy-rule.constant';
+import type { FortuneCompatibilityCopyBundleType } from '@pickle-eight/core/fortune/types/fortune-compatibility.type';
+import { MENU_LIST } from '@pickle-eight/core/menu/menu.constant';
+import { describe, expect, test } from 'vitest';
+import * as faqConstants from '@/features/fortune/constants/fortune-compatibility-faq.constant';
+import * as seoConstants from '@/features/fortune/constants/fortune-compatibility-seo.constant';
+import * as shareConstants from '@/features/fortune/constants/fortune-compatibility-share.constant';
 import {
   checkHabnidaStyle,
   collectTexts,

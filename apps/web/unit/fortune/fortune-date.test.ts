@@ -1,9 +1,7 @@
-import { getKoreaDateKey } from '@pickle-eight/core/shared/lib/date';
-import { afterEach, describe, expect, test, vi } from 'vitest';
-import { FORTUNE_SOLAR_TERM_TABLE } from '@/features/fortune/constants/calendar/solar-term-table.constant';
-import { FORTUNE_MIN_AGE } from '@/features/fortune/constants/fortune-input.constant';
-import { FORTUNE_COMMON_POOL } from '@/features/fortune/constants/pools/common.constant';
-import { FORTUNE_PERSONAL_POOL } from '@/features/fortune/constants/pools/personal.constant';
+import { FORTUNE_SOLAR_TERM_TABLE } from '@pickle-eight/core/fortune/constants/calendar/solar-term-table.constant';
+import { FORTUNE_MIN_AGE } from '@pickle-eight/core/fortune/constants/fortune-input.constant';
+import { FORTUNE_COMMON_POOL } from '@pickle-eight/core/fortune/constants/pools/common.constant';
+import { FORTUNE_PERSONAL_POOL } from '@pickle-eight/core/fortune/constants/pools/personal.constant';
 import type {
   FortuneBandType,
   FortuneBirthErrorType,
@@ -12,8 +10,8 @@ import type {
   FortuneStarSignKeyType,
   FortuneTtiKeyType,
   FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
-import { resolveFortuneBirth } from '@/features/fortune/utils/fortune-birth.util';
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import { resolveFortuneBirth } from '@pickle-eight/core/fortune/utils/fortune-birth.util';
 import {
   calculateFortuneManAge,
   compareYmd,
@@ -21,14 +19,16 @@ import {
   isValidSolarDate,
   parseDateKey,
   toJulianDayNumber,
-} from '@/features/fortune/utils/fortune-date.util';
+} from '@pickle-eight/core/fortune/utils/fortune-date.util';
 import {
   convertLunarToSolar,
   getLunarLeapMonth,
   getLunarMonthLength,
-} from '@/features/fortune/utils/fortune-lunar.util';
-import { buildFortuneReading } from '@/features/fortune/utils/fortune-reading.util';
-import { getSolarTermTime } from '@/features/fortune/utils/fortune-solar-term.util';
+} from '@pickle-eight/core/fortune/utils/fortune-lunar.util';
+import { buildFortuneReading } from '@pickle-eight/core/fortune/utils/fortune-reading.util';
+import { getSolarTermTime } from '@pickle-eight/core/fortune/utils/fortune-solar-term.util';
+import { getKoreaDateKey } from '@pickle-eight/core/shared/lib/date';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 
 // ---------- 도우미 ----------
 

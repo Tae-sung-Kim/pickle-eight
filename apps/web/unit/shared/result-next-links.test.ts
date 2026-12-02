@@ -1,13 +1,13 @@
+import { FORTUNE_FORBIDDEN_TERMS } from '@pickle-eight/core/fortune/constants/fortune-copy-rule.constant';
 import { MEAL_FORBIDDEN_TERMS } from '@pickle-eight/core/meal/constants/meal-copy-rule.constant';
+import { MENU_LIST } from '@pickle-eight/core/menu/menu.constant';
 import { describe, expect, test } from 'vitest';
-import { MENU_LIST } from '@/constants/menu.constant';
 import {
   MENU_LABEL_BY_HREF,
   RESULT_NEXT_LINK_SUFFIX,
   RESULT_NEXT_LINK_TARGETS,
   RESULT_NEXT_LINKS_TITLE,
 } from '@/constants/result-next-links.constant';
-import { FORTUNE_FORBIDDEN_TERMS } from '@/features/fortune/constants/fortune-copy-rule.constant';
 import { TAROT_FORBIDDEN_TERMS } from '@/features/tarot/constants/tarot-copy-rule.constant';
 
 const menuHrefs = new Set(

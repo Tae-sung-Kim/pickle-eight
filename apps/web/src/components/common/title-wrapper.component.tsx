@@ -1,6 +1,6 @@
+import type { MenuSectionKeyType } from '@pickle-eight/core/menu/menu.type';
 import { SECTION_ICON_COLOR } from '@/constants/theme.constant';
 import { cn } from '@/lib/utils';
-import type { MenuSectionKeyType } from '@/types/menu.type';
 
 export function TitleWrapperComponent({
   type,

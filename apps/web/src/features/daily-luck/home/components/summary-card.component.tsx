@@ -1,10 +1,10 @@
 'use client';
 
+import { FORTUNE_KST_LABEL } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
 import Link from 'next/link';
 import type { JSX } from 'react';
 import { Button } from '@/components/ui/button';
 import { HOME_DAILY_LUCK_LINK } from '@/constants/home.constant';
-import { FORTUNE_KST_LABEL } from '@/features/fortune/constants/fortune-notice.constant';
 import { NO_SON_DAYS_HUB_PATH } from '@/features/no-son-days/constants/no-son-days-route.constant';
 import { NO_SON_DAYS_VIEW } from '@/features/no-son-days/constants/no-son-days-view.constant';
 import {

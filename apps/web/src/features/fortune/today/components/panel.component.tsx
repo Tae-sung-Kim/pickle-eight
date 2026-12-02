@@ -1,11 +1,21 @@
 'use client';
 
+import { FORTUNE_METHOD_A_NOTICE } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
+import { FORTUNE_COMMON_POOL } from '@pickle-eight/core/fortune/constants/pools/common.constant';
+import { FORTUNE_PERSONAL_POOL } from '@pickle-eight/core/fortune/constants/pools/personal.constant';
+import type {
+  FortuneBirthInputType,
+  FortuneYmdType,
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import { parseDateKey } from '@pickle-eight/core/fortune/utils/fortune-date.util';
+import {
+  getLunarLeapMonth,
+  getLunarMonthLength,
+} from '@pickle-eight/core/fortune/utils/fortune-lunar.util';
+import { buildFortuneReading } from '@pickle-eight/core/fortune/utils/fortune-reading.util';
 import Link from 'next/link';
 import { type JSX, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { FORTUNE_METHOD_A_NOTICE } from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
-import { FORTUNE_COMMON_POOL } from '@/features/fortune/constants/pools/common.constant';
-import { FORTUNE_PERSONAL_POOL } from '@/features/fortune/constants/pools/personal.constant';
 import { useBirthFlow } from '@/features/fortune/hooks/use-birth-flow.hook';
 import { useKoreaDateKey } from '@/features/fortune/hooks/use-korea-date-key.hook';
 import { FortuneAgeBlockedComponent } from '@/features/fortune/shared/components/age-blocked.component';
@@ -14,16 +24,6 @@ import { FortuneShareComponent } from '@/features/fortune/shared/components/fort
 import { FortuneLuckyComponent } from '@/features/fortune/shared/components/lucky.component';
 import { FortuneLunarConfirmComponent } from '@/features/fortune/shared/components/lunar-confirm.component';
 import { FortuneReadingComponent } from '@/features/fortune/shared/components/reading.component';
-import type {
-  FortuneBirthInputType,
-  FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
-import { parseDateKey } from '@/features/fortune/utils/fortune-date.util';
-import {
-  getLunarLeapMonth,
-  getLunarMonthLength,
-} from '@/features/fortune/utils/fortune-lunar.util';
-import { buildFortuneReading } from '@/features/fortune/utils/fortune-reading.util';
 
 // 화면 문구. ui-ux-design.md "문구"(패널 제목, 주요 버튼, 다른 운세 링크 묶음, 결과 공지(sr)).
 // 운세 상수 파일에는 아직 없어 이 파일에 둔다

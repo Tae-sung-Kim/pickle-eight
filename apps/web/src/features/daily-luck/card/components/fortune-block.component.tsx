@@ -1,3 +1,5 @@
+import { FORTUNE_STAR_SIGNS } from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import { FORTUNE_ZODIAC } from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
 import { type JSX, useEffect, useId, useRef } from 'react';
 import { Label } from '@/components/ui/label';
 import {
@@ -9,8 +11,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { FORTUNE_STAR_SIGNS } from '@/features/fortune/constants/fortune-star-sign.constant';
-import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
 import { useFortuneConsent } from '@/features/fortune/hooks/use-fortune-consent.hook';
 import { FortuneConsentGateComponent } from '@/features/fortune/shared/components/consent-gate.component';
 import { DAILY_LUCK_TEXTS } from '../../constants/daily-luck.constant';

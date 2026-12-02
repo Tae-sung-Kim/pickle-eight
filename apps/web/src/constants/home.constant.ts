@@ -1,4 +1,4 @@
-import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
+import { MENU_GROUP_NAME_ENUM } from '@pickle-eight/core/menu/menu.constant';
 import { SITE_NAME } from '@/lib/seo';
 
 export const HOME_TITLE = `${SITE_NAME} - 오늘의 운세·메뉴·뽑기 도구 모음`;

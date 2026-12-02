@@ -1,9 +1,9 @@
+import { FORTUNE_CONSENT_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
+import { FORTUNE_SAJU_PANEL_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-saju-notice.constant';
 import { expect, type Page, test } from '@playwright/test';
 import { CRISIS_PHONES } from '@/constants/crisis-phone.constant';
 import { RESULT_NEXT_LINKS_TITLE } from '@/constants/result-next-links.constant';
-import { FORTUNE_CONSENT_TEXTS } from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
-import { FORTUNE_SAJU_PANEL_TEXTS } from '@/features/fortune/constants/fortune-saju-notice.constant';
 import { TAROT_RESULT_DISCLAIMER_TEXT } from '@/features/tarot/constants/tarot-notice.constant';
 import {
   declineCookies,

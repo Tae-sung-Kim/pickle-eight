@@ -1,4 +1,24 @@
 import {
+  FORTUNE_AGE_BLOCKED_TEXTS,
+  FORTUNE_BIRTH_ERROR_MESSAGES,
+  FORTUNE_CONSENT_TEXTS,
+  FORTUNE_DECLINED_TEXTS,
+  FORTUNE_DISCLAIMER_TEXT,
+  FORTUNE_FINDER_BASIS_NOTICE,
+  FORTUNE_FINDER_BASIS_STAR_SIGN_NOTICE,
+  FORTUNE_LOTTO_NOTICE,
+  FORTUNE_METHOD_B_NOTICE,
+  FORTUNE_NOSCRIPT_NOTICE,
+  FORTUNE_PRIVACY_INPUT_NOTICE,
+  FORTUNE_RESULT_DISCLAIMER_TEXT,
+  FORTUNE_SEOLLAL_TEMPLATE,
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
+import {
+  FORTUNE_SAJU_PANEL_TEXTS,
+  FORTUNE_SAJU_TIME_UNKNOWN_NOTICE,
+} from '@pickle-eight/core/fortune/constants/fortune-saju-notice.constant';
+import {
   expect as baseExpect,
   type Locator,
   type Page,
@@ -15,26 +35,6 @@ import {
   FORTUNE_TODAY_FAQ,
   FORTUNE_TTI_FAQ,
 } from '@/features/fortune/constants/fortune-faq.constant';
-import {
-  FORTUNE_AGE_BLOCKED_TEXTS,
-  FORTUNE_BIRTH_ERROR_MESSAGES,
-  FORTUNE_CONSENT_TEXTS,
-  FORTUNE_DECLINED_TEXTS,
-  FORTUNE_DISCLAIMER_TEXT,
-  FORTUNE_FINDER_BASIS_NOTICE,
-  FORTUNE_FINDER_BASIS_STAR_SIGN_NOTICE,
-  FORTUNE_LOTTO_NOTICE,
-  FORTUNE_METHOD_B_NOTICE,
-  FORTUNE_NOSCRIPT_NOTICE,
-  FORTUNE_PRIVACY_INPUT_NOTICE,
-  FORTUNE_RESULT_DISCLAIMER_TEXT,
-  FORTUNE_SEOLLAL_TEMPLATE,
-} from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
-import {
-  FORTUNE_SAJU_PANEL_TEXTS,
-  FORTUNE_SAJU_TIME_UNKNOWN_NOTICE,
-} from '@/features/fortune/constants/fortune-saju-notice.constant';
 import {
   FORTUNE_HUB_SEO,
   FORTUNE_SAJU_SEO,

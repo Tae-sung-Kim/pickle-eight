@@ -1,22 +1,21 @@
-import { describe, expect, test } from 'vitest';
-import { FORTUNE_SOLAR_TERM_TABLE } from '@/features/fortune/constants/calendar/solar-term-table.constant';
+import { FORTUNE_SOLAR_TERM_TABLE } from '@pickle-eight/core/fortune/constants/calendar/solar-term-table.constant';
 import {
   FORTUNE_LUCKY_NUMBER_MAX,
   FORTUNE_LUCKY_NUMBER_MIN,
   FORTUNE_LUCKY_TABLE,
-} from '@/features/fortune/constants/fortune-lucky.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-lucky.constant';
 import {
   FORTUNE_SCORE_HIGH_MIN,
   FORTUNE_SCORE_MAX,
   FORTUNE_SCORE_MID_MIN,
   FORTUNE_SCORE_MIN,
-} from '@/features/fortune/constants/fortune-score.constant';
-import { FORTUNE_STAR_SIGNS } from '@/features/fortune/constants/fortune-star-sign.constant';
-import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
-import { FORTUNE_COMMON_POOL } from '@/features/fortune/constants/pools/common.constant';
-import { FORTUNE_PERSONAL_POOL } from '@/features/fortune/constants/pools/personal.constant';
-import { FORTUNE_STAR_SIGN_POOLS } from '@/features/fortune/constants/pools/star-sign-pools.constant';
-import { FORTUNE_TTI_POOLS } from '@/features/fortune/constants/pools/tti-pools.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-score.constant';
+import { FORTUNE_STAR_SIGNS } from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import { FORTUNE_ZODIAC } from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
+import { FORTUNE_COMMON_POOL } from '@pickle-eight/core/fortune/constants/pools/common.constant';
+import { FORTUNE_PERSONAL_POOL } from '@pickle-eight/core/fortune/constants/pools/personal.constant';
+import { FORTUNE_STAR_SIGN_POOLS } from '@pickle-eight/core/fortune/constants/pools/star-sign-pools.constant';
+import { FORTUNE_TTI_POOLS } from '@pickle-eight/core/fortune/constants/pools/tti-pools.constant';
 import type {
   FortuneBandType,
   FortuneBirthErrorType,
@@ -25,39 +24,40 @@ import type {
   FortuneStarSignKeyType,
   FortuneTtiKeyType,
   FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
-import { resolveFortuneBirth } from '@/features/fortune/utils/fortune-birth.util';
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import { resolveFortuneBirth } from '@pickle-eight/core/fortune/utils/fortune-birth.util';
 import {
   calculateFortuneManAge,
   compareYmd,
   fromJulianDayNumber,
   parseDateKey,
   toJulianDayNumber,
-} from '@/features/fortune/utils/fortune-date.util';
+} from '@pickle-eight/core/fortune/utils/fortune-date.util';
 import {
   convertLunarToSolar,
   getLunarLeapMonth,
   getLunarMonthLength,
-} from '@/features/fortune/utils/fortune-lunar.util';
-import { buildFortuneReading } from '@/features/fortune/utils/fortune-reading.util';
+} from '@pickle-eight/core/fortune/utils/fortune-lunar.util';
+import { buildFortuneReading } from '@pickle-eight/core/fortune/utils/fortune-reading.util';
 import {
   createFortuneRng,
   getFortuneBand,
   hashFortuneSeed,
   pickFortuneVariant,
   toFortuneScore,
-} from '@/features/fortune/utils/fortune-seed.util';
-import { getSolarTermTime } from '@/features/fortune/utils/fortune-solar-term.util';
+} from '@pickle-eight/core/fortune/utils/fortune-seed.util';
+import { getSolarTermTime } from '@pickle-eight/core/fortune/utils/fortune-solar-term.util';
 import {
   determineFortuneStarSign,
   resolveFortuneStarSignWithTime,
-} from '@/features/fortune/utils/fortune-star-sign.util';
+} from '@pickle-eight/core/fortune/utils/fortune-star-sign.util';
 import {
   determineFortuneTti,
   getSeollalTti,
   getTtiKeyByYear,
   resolveFortuneTtiWithTime,
-} from '@/features/fortune/utils/fortune-tti.util';
+} from '@pickle-eight/core/fortune/utils/fortune-tti.util';
+import { describe, expect, test } from 'vitest';
 
 // ---------- 도우미 ----------
 

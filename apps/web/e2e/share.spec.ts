@@ -1,4 +1,10 @@
 import { readFileSync } from 'node:fs';
+import { FORTUNE_COMPATIBILITY_GRADE_NAMES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-grade.constant';
+import { FORTUNE_COMPATIBILITY_CONSENT_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-notice.constant';
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
+import { FORTUNE_STAR_SIGNS } from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import { resolveFortuneCompatibilityStarSign } from '@pickle-eight/core/fortune/utils/fortune-compatibility.util';
+import { getSolarTermTime } from '@pickle-eight/core/fortune/utils/fortune-solar-term.util';
 import {
   type BrowserContext,
   type Download,
@@ -6,13 +12,7 @@ import {
   type Page,
   test,
 } from '@playwright/test';
-import { FORTUNE_COMPATIBILITY_GRADE_NAMES } from '@/features/fortune/constants/fortune-compatibility-grade.constant';
-import { FORTUNE_COMPATIBILITY_CONSENT_TEXTS } from '@/features/fortune/constants/fortune-compatibility-notice.constant';
-import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
 import { FORTUNE_COMPATIBILITY_SHARE_NOTICE } from '@/features/fortune/constants/fortune-compatibility-share.constant';
-import { FORTUNE_STAR_SIGNS } from '@/features/fortune/constants/fortune-star-sign.constant';
-import { resolveFortuneCompatibilityStarSign } from '@/features/fortune/utils/fortune-compatibility.util';
-import { getSolarTermTime } from '@/features/fortune/utils/fortune-solar-term.util';
 import {
   declineCookies,
   passLottoAgeGate,

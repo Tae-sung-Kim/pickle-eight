@@ -11,8 +11,8 @@ import { MEAL_LUCK_LINES } from '@pickle-eight/core/meal/constants/meal-luck.con
 import { MEAL_MENUS } from '@pickle-eight/core/meal/constants/meal-menu.constant';
 import * as notice from '@pickle-eight/core/meal/constants/meal-notice.constant';
 import type { MealKeyType } from '@pickle-eight/core/meal/types/meal.type';
+import { MENU_LIST } from '@pickle-eight/core/menu/menu.constant';
 import { describe, expect, test } from 'vitest';
-import { MENU_LIST } from '@/constants/menu.constant';
 import { MEAL_FAQ } from '@/features/meal/constants/meal-faq.constant';
 import { MEAL_HUB_SEO } from '@/features/meal/constants/meal-seo.constant';
 import * as shareConst from '@/features/meal/constants/meal-share.constant';

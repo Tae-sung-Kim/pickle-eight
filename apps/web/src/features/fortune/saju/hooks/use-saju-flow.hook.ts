@@ -1,18 +1,18 @@
-import { useCallback, useReducer } from 'react';
-import { FORTUNE_MIN_AGE } from '@/features/fortune/constants/fortune-input.constant';
-import { FORTUNE_SAJU_LATE_ZI_STEM_BASIS } from '@/features/fortune/constants/fortune-saju.constant';
+import { FORTUNE_MIN_AGE } from '@pickle-eight/core/fortune/constants/fortune-input.constant';
+import { FORTUNE_SAJU_LATE_ZI_STEM_BASIS } from '@pickle-eight/core/fortune/constants/fortune-saju.constant';
 import type {
   FortuneBirthErrorType,
   FortuneBirthInputType,
   FortuneClockTimeType,
   FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
-import { resolveFortuneBirth } from '@/features/fortune/utils/fortune-birth.util';
-import { calculateFortuneManAge } from '@/features/fortune/utils/fortune-date.util';
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import { resolveFortuneBirth } from '@pickle-eight/core/fortune/utils/fortune-birth.util';
+import { calculateFortuneManAge } from '@pickle-eight/core/fortune/utils/fortune-date.util';
 import {
   buildFortuneSajuCharts,
   getFortuneSajuBoundary,
-} from '@/features/fortune/utils/fortune-saju.util';
+} from '@pickle-eight/core/fortune/utils/fortune-saju.util';
+import { useCallback, useReducer } from 'react';
 
 /** 차트·오행·십신·표준시 안내 여부는 상태에 넣지 않고 렌더링 중 계산한다(design V4.1) */
 export type FortuneSajuFlowStateType =

@@ -1,8 +1,7 @@
+import { FORTUNE_TODAY_LINK_LABEL } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
 import Link from 'next/link';
 import type { JSX } from 'react';
-
-import { FORTUNE_TODAY_LINK_LABEL } from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
 
 // 링크 앞 안내 한 줄. ui-ux-design.md "승인됨(U-1)" 문구. 운세 상수 파일에는 아직 없어 이 파일에 둔다
 const FORTUNE_TODAY_LINK_INTRO =

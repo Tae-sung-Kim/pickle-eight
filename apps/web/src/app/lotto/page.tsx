@@ -1,7 +1,10 @@
+import {
+  MENU_GROUP_NAME_ENUM,
+  MENU_LIST,
+} from '@pickle-eight/core/menu/menu.constant';
 import type { Metadata } from 'next';
 import { MenuListComponent } from '@/components/common/menu-list.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
-import { MENU_GROUP_NAME_ENUM, MENU_LIST } from '@/constants/menu.constant';
 import {
   buildMetadata,
   canonicalUrl,

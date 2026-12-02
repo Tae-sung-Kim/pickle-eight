@@ -1,12 +1,12 @@
 'use client';
 
+import type { FortuneCompatibilityShareInputType } from '@pickle-eight/core/fortune/types/fortune-compatibility.type';
 import type { JSX } from 'react';
 import { ShareCardFrameComponent } from '@/components/share/share-card-frame.component';
 import { ShareCardHostComponent } from '@/components/share/share-card-host.component';
 import { SharePanelComponent } from '@/components/share/share-panel.component';
 import { FORTUNE_COMPATIBILITY_SHARE_TARGETS } from '@/features/fortune/constants/fortune-compatibility-share.constant';
 import { FortuneCompatibilityShareCardComponent } from '@/features/fortune/shared/components/compatibility-share-card.component';
-import type { FortuneCompatibilityShareInputType } from '@/features/fortune/types/fortune-compatibility.type';
 import { buildFortuneCompatibilityShareCard } from '@/features/fortune/utils/fortune-compatibility-share.util';
 import { useShare } from '@/hooks/use-share.hook';
 import { toShareCardKey } from '@/lib/share';

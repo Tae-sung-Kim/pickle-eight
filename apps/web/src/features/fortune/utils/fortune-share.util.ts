@@ -1,10 +1,10 @@
+import type { FortuneLuckyType } from '@pickle-eight/core/fortune/types/fortune.type';
 import {
   FORTUNE_SHARE_FEATURE_NAMES,
   FORTUNE_SHARE_NOTICE,
   FORTUNE_SHARE_TARGETS,
   type FortuneShareKindType,
 } from '@/features/fortune/constants/fortune-share.constant';
-import type { FortuneLuckyType } from '@/features/fortune/types/fortune.type';
 import type { ShareCardFrameType } from '@/types/share.type';
 
 /** 카드 입력. 생년월일, 입력 이름, 날짜는 받지 않는다. name은 띠·별자리 이름만 */

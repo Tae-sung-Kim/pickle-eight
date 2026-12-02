@@ -1,11 +1,10 @@
+import { MENU_GROUP_NAME_ENUM } from '@pickle-eight/core/menu/menu.constant';
 import type { Metadata } from 'next';
-
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
 import { DisclaimerNoticeComponent } from '@/components/common/disclaimer-notice.component';
 import { GuideFaqComponent } from '@/components/common/guide-faq.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
-import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { DateToolsAgeComponent } from '@/features/date-tools/age/components/root.component';
 import { DATE_TOOLS_AGE_PATH } from '@/features/date-tools/constants/date-tools.constant';
 import { DATE_TOOLS_AGE } from '@/features/date-tools/constants/date-tools-copy.constant';

@@ -1,9 +1,9 @@
-import { CalendarDays } from 'lucide-react';
-import type { JSX } from 'react';
 import type {
   FortuneBirthInputType,
   FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import { CalendarDays } from 'lucide-react';
+import type { JSX } from 'react';
 
 // 확인 줄 문구 조각. ui-ux-design.md "입력"의 형식과 AC-85의 "(윤달)" 표시. 운세 상수 파일에는 아직 없어 이 파일에 둔다
 const LUNAR_CONFIRM_TEXTS = {

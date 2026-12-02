@@ -1,9 +1,8 @@
+import { MENU_GROUP_NAME_ENUM } from '@pickle-eight/core/menu/menu.constant';
 import Link from 'next/link';
-
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { Button } from '@/components/ui/button';
-import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import {
   DREAM_NOT_FOUND_DESCRIPTION,
   DREAM_NOT_FOUND_PRIMARY_LABEL,

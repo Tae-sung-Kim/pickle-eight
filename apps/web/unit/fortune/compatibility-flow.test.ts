@@ -1,20 +1,20 @@
+import type {
+  FortuneBirthInputType,
+  FortuneTtiKeyType,
+  FortuneYmdType,
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import { getSolarTermTime } from '@pickle-eight/core/fortune/utils/fortune-solar-term.util';
+import {
+  determineFortuneTti,
+  getTtiKeyByYear,
+  resolveFortuneTtiWithTime,
+} from '@pickle-eight/core/fortune/utils/fortune-tti.util';
 import { describe, expect, test } from 'vitest';
 import {
   createFortuneCompatibilityFlowReducer,
   FORTUNE_COMPATIBILITY_FLOW_INITIAL_STATE,
   type FortuneCompatibilityFlowStateType,
 } from '@/features/fortune/hooks/use-compatibility-flow.hook';
-import type {
-  FortuneBirthInputType,
-  FortuneTtiKeyType,
-  FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
-import { getSolarTermTime } from '@/features/fortune/utils/fortune-solar-term.util';
-import {
-  determineFortuneTti,
-  getTtiKeyByYear,
-  resolveFortuneTtiWithTime,
-} from '@/features/fortune/utils/fortune-tti.util';
 
 type StateType = FortuneCompatibilityFlowStateType<FortuneTtiKeyType>;
 

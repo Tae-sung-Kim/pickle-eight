@@ -1,4 +1,4 @@
-import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
 
 /**
  * 페이지별 SEO 값 (design.md 13.1). 금지 표현·"사주" 용어 검사 대상이라 상수로 한곳에 둔다.

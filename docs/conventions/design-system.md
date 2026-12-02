@@ -1,6 +1,6 @@
 # 디자인 시스템
 
-화면을 디자인하거나 구현할 때 따른다. 값의 원본은 `src/app/globals.css`이고, 이 문서는 쓰는 규칙을 정리한다.
+화면을 디자인하거나 구현할 때 따른다. 값의 원본은 `apps/web/src/app/globals.css`이고, 이 문서는 쓰는 규칙을 정리한다.
 
 ## 컨셉: 피클 병 속 연구실
 
@@ -37,7 +37,7 @@
 - 쓰는 곳: 메뉴 아이콘, 배지, 그 메뉴 화면의 강조 요소(선택 상태, 주요 버튼 한두 개, 제목 장식).
 - 배경 전체나 큰 면적에는 쓰지 않는다. 면은 `bg-menu-<key>/10`처럼 옅게 쓴다.
 - 기본 버튼, 링크, 포커스 링은 메뉴와 상관없이 `primary`를 쓴다.
-- 새 메뉴를 추가하면 `globals.css`에 `--menu-<key>`를 추가하고, 위 표와 `src/constants/theme.constant.ts`를 같이 갱신한다. 새 색은 종이 배경 대비 4.5:1 이상이어야 한다.
+- 새 메뉴를 추가하면 `globals.css`에 `--menu-<key>`를 추가하고, 위 표와 `apps/web/src/constants/theme.constant.ts`를 같이 갱신한다. 새 색은 종이 배경 대비 4.5:1 이상이어야 한다.
 
 ### 금지 (design-guard.js가 검사)
 
@@ -78,13 +78,13 @@
 - ui-ux-design.md에 넣는 모션마다 이유를 한 줄로 적는다.
 - **판단이 애매하면 넣지도 빼지도 말고 사용자에게 묻는다.** ui-ux-designer는 "넣는 안 / 빼는 안"과 각각의 장단점을 적어 PM에게 올리고, PM이 사용자에게 결정을 요청한다. 구현 중에 생긴 애매한 경우도 frontend-dev가 PM에게 올린다.
 - 길이: 사용자 행동에 대한 반응은 150~300ms, 공개 연출은 1초 이내.
-- 접근성: framer-motion은 `src/providers/motion.provider.tsx`(`MotionConfig reducedMotion="user"`)가 자동으로 줄인다. CSS 애니메이션을 쓰는 파일에는 `motion-reduce:animate-none` 같은 처리를 직접 넣는다.
+- 접근성: framer-motion은 `apps/web/src/providers/motion.provider.tsx`(`MotionConfig reducedMotion="user"`)가 자동으로 줄인다. CSS 애니메이션을 쓰는 파일에는 `motion-reduce:animate-none` 같은 처리를 직접 넣는다.
 
-하네스: `.claude/hooks/design-guard.js`가 tsx 수정 직후 검사한다. 모션 개수는 검사하지 않는다. CSS 애니메이션에 `motion-reduce:` 처리가 없을 때만 알린다. (`src/components/ui/`는 제외)
+하네스: `.claude/hooks/design-guard.js`가 tsx 수정 직후 검사한다. 모션 개수는 검사하지 않는다. CSS 애니메이션에 `motion-reduce:` 처리가 없을 때만 알린다. (`apps/web/src/components/ui/`는 제외)
 
 ## 다크 모드
 
 - **지금은 쓰지 않는다.** `globals.css`의 `.dark` 블록은 나중을 위해 남겨 둔 것이다. 켜는 코드(토글, 시스템 설정 연동)는 없다.
-- 토스트(`src/components/ui/sonner.tsx`)도 `theme="light"`로 고정했다.
+- 토스트(`apps/web/src/components/ui/sonner.tsx`)도 `theme="light"`로 고정했다.
 - 새 토큰을 추가할 때 `.dark` 값은 넣지 않아도 된다. 다크 모드를 도입할 때 한꺼번에 정한다.
 - `dark:` 클래스를 새로 쓰지 않는다. (design-guard.js가 검사)

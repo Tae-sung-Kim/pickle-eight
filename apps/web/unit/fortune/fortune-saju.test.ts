@@ -1,10 +1,8 @@
-import { getKoreaDateKey } from '@pickle-eight/core/shared/lib/date';
-import { describe, expect, test } from 'vitest';
-import { FORTUNE_SOLAR_TERM_TABLE } from '@/features/fortune/constants/calendar/solar-term-table.constant';
+import { FORTUNE_SOLAR_TERM_TABLE } from '@pickle-eight/core/fortune/constants/calendar/solar-term-table.constant';
 import {
   FORTUNE_SAJU_BRANCHES,
   FORTUNE_SAJU_STEMS,
-} from '@/features/fortune/constants/fortune-saju.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-saju.constant';
 import type {
   FortuneBandType,
   FortuneBirthErrorType,
@@ -14,23 +12,23 @@ import type {
   FortuneTtiKeyType,
   FortuneYmdType,
   FortuneClockTimeType as SajuClockType,
-} from '@/features/fortune/types/fortune.type';
+} from '@pickle-eight/core/fortune/types/fortune.type';
 import type {
   FortuneLateZiStemBasisType,
   FortunePillarType,
   FortuneSajuChartType,
-} from '@/features/fortune/types/fortune-saju.type';
+} from '@pickle-eight/core/fortune/types/fortune-saju.type';
 import {
   compareYmd,
   fromJulianDayNumber,
   parseDateKey,
   toJulianDayNumber,
-} from '@/features/fortune/utils/fortune-date.util';
+} from '@pickle-eight/core/fortune/utils/fortune-date.util';
 import {
   convertLunarToSolar,
   getLunarLeapMonth,
   getLunarMonthLength,
-} from '@/features/fortune/utils/fortune-lunar.util';
+} from '@pickle-eight/core/fortune/utils/fortune-lunar.util';
 import {
   buildFortuneSajuCharts,
   countFortuneElements,
@@ -42,8 +40,10 @@ import {
   getMonthPillar,
   getYearPillar,
   shouldShowFortuneDstNotice,
-} from '@/features/fortune/utils/fortune-saju.util';
-import { getSolarTermTime } from '@/features/fortune/utils/fortune-solar-term.util';
+} from '@pickle-eight/core/fortune/utils/fortune-saju.util';
+import { getSolarTermTime } from '@pickle-eight/core/fortune/utils/fortune-solar-term.util';
+import { getKoreaDateKey } from '@pickle-eight/core/shared/lib/date';
+import { describe, expect, test } from 'vitest';
 import { readSourceFiles } from '../helpers/source-scan.util';
 
 const TEN_GOD_KEY_TO_NAME: Readonly<Record<string, string>> = {
@@ -794,7 +794,7 @@ describe('SJ-QA1 사주 계산', () => {
 
   test('AC-54: 사주 기본 점수 변동 폭 상수는 30(SQ-2 안 A)', () => {
     const file = readSourceFiles(['.ts']).find((f) =>
-      f.path.endsWith('src/features/fortune/utils/fortune-reading.util.ts')
+      f.path.endsWith('fortune/utils/fortune-reading.util.ts')
     );
     expect(file).toBeDefined();
     expect(file?.content).toMatch(/BASE_SCORE_SPREAD\s*=\s*30/);

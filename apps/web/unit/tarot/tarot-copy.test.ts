@@ -1,6 +1,6 @@
+import { MENU_LIST } from '@pickle-eight/core/menu/menu.constant';
 import { describe, expect, it } from 'vitest';
 import * as crisisPhoneConstants from '@/constants/crisis-phone.constant';
-import { MENU_LIST } from '@/constants/menu.constant';
 import { TAROT_CARDS } from '@/features/tarot/constants/tarot-cards.constant';
 import {
   TAROT_COPY_ALLOWED_SENTENCES,

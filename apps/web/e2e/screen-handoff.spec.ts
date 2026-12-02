@@ -1,11 +1,11 @@
-import { expect as baseExpect, type Page, test } from '@playwright/test';
-import { DAILY_LUCK_TEXTS } from '@/features/daily-luck/constants/daily-luck.constant';
-import { DATE_TOOLS_DATE } from '@/features/date-tools/constants/date-tools-copy.constant';
-import { FORTUNE_COMPATIBILITY_CONSENT_TEXTS } from '@/features/fortune/constants/fortune-compatibility-notice.constant';
+import { FORTUNE_COMPATIBILITY_CONSENT_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-notice.constant';
 import {
   FORTUNE_CALC_BASIS_TTI,
   FORTUNE_CONSENT_TEXTS,
-} from '@/features/fortune/constants/fortune-notice.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { expect as baseExpect, type Page, test } from '@playwright/test';
+import { DAILY_LUCK_TEXTS } from '@/features/daily-luck/constants/daily-luck.constant';
+import { DATE_TOOLS_DATE } from '@/features/date-tools/constants/date-tools-copy.constant';
 import {
   declineCookies,
   recordRequests,

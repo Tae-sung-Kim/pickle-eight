@@ -1,7 +1,4 @@
-import { describe, expect, test } from 'vitest';
-import * as crisisPhoneConstants from '@/constants/crisis-phone.constant';
-import { MENU_LIST } from '@/constants/menu.constant';
-import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
 import {
   FORTUNE_COPY_ALLOWED_SENTENCES,
   FORTUNE_FORBIDDEN_PATTERNS,
@@ -11,7 +8,38 @@ import {
   FORTUNE_SAJU_ALLOWED_TEXTS_METHOD_A,
   FORTUNE_SAJU_PAGE_FORBIDDEN_TERMS,
   FORTUNE_SAJU_REDUNDANT_TERMS,
-} from '@/features/fortune/constants/fortune-copy-rule.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-copy-rule.constant';
+import {
+  FORTUNE_HUB_GUIDE,
+  FORTUNE_SAJU_GUIDE,
+  FORTUNE_STAR_SIGN_GUIDE,
+  FORTUNE_TODAY_GUIDE,
+  FORTUNE_TTI_GUIDE,
+} from '@pickle-eight/core/fortune/constants/fortune-guide.constant';
+import {
+  FORTUNE_MAX_BIRTH,
+  FORTUNE_MIN_BIRTH,
+} from '@pickle-eight/core/fortune/constants/fortune-input.constant';
+import { FORTUNE_LUCKY_TABLE } from '@pickle-eight/core/fortune/constants/fortune-lucky.constant';
+import * as noticeConstants from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
+import * as sajuNoticeConstants from '@pickle-eight/core/fortune/constants/fortune-saju-notice.constant';
+import {
+  FORTUNE_STAR_SIGN_GUIDE_RANGES,
+  FORTUNE_STAR_SIGNS,
+} from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import { FORTUNE_ZODIAC } from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
+import { FORTUNE_COMMON_POOL } from '@pickle-eight/core/fortune/constants/pools/common.constant';
+import { FORTUNE_PERSONAL_POOL } from '@pickle-eight/core/fortune/constants/pools/personal.constant';
+import {
+  FORTUNE_SAJU_BASE_SCORES,
+  FORTUNE_SAJU_POOLS,
+} from '@pickle-eight/core/fortune/constants/pools/saju-pools.constant';
+import { FORTUNE_STAR_SIGN_POOLS } from '@pickle-eight/core/fortune/constants/pools/star-sign-pools.constant';
+import { FORTUNE_TTI_POOLS } from '@pickle-eight/core/fortune/constants/pools/tti-pools.constant';
+import { MENU_LIST } from '@pickle-eight/core/menu/menu.constant';
+import { describe, expect, test } from 'vitest';
+import * as crisisPhoneConstants from '@/constants/crisis-phone.constant';
 import {
   FORTUNE_HUB_FAQ,
   FORTUNE_SAJU_FAQ,
@@ -19,21 +47,6 @@ import {
   FORTUNE_TODAY_FAQ,
   FORTUNE_TTI_FAQ,
 } from '@/features/fortune/constants/fortune-faq.constant';
-import {
-  FORTUNE_HUB_GUIDE,
-  FORTUNE_SAJU_GUIDE,
-  FORTUNE_STAR_SIGN_GUIDE,
-  FORTUNE_TODAY_GUIDE,
-  FORTUNE_TTI_GUIDE,
-} from '@/features/fortune/constants/fortune-guide.constant';
-import {
-  FORTUNE_MAX_BIRTH,
-  FORTUNE_MIN_BIRTH,
-} from '@/features/fortune/constants/fortune-input.constant';
-import { FORTUNE_LUCKY_TABLE } from '@/features/fortune/constants/fortune-lucky.constant';
-import * as noticeConstants from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
-import * as sajuNoticeConstants from '@/features/fortune/constants/fortune-saju-notice.constant';
 import {
   FORTUNE_BREADCRUMB_GROUP,
   FORTUNE_HUB_SEO,
@@ -44,19 +57,6 @@ import {
   type FortunePageSeoType,
 } from '@/features/fortune/constants/fortune-seo.constant';
 import * as shareConstants from '@/features/fortune/constants/fortune-share.constant';
-import {
-  FORTUNE_STAR_SIGN_GUIDE_RANGES,
-  FORTUNE_STAR_SIGNS,
-} from '@/features/fortune/constants/fortune-star-sign.constant';
-import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
-import { FORTUNE_COMMON_POOL } from '@/features/fortune/constants/pools/common.constant';
-import { FORTUNE_PERSONAL_POOL } from '@/features/fortune/constants/pools/personal.constant';
-import {
-  FORTUNE_SAJU_BASE_SCORES,
-  FORTUNE_SAJU_POOLS,
-} from '@/features/fortune/constants/pools/saju-pools.constant';
-import { FORTUNE_STAR_SIGN_POOLS } from '@/features/fortune/constants/pools/star-sign-pools.constant';
-import { FORTUNE_TTI_POOLS } from '@/features/fortune/constants/pools/tti-pools.constant';
 import {
   checkHabnidaStyle,
   collectTexts,

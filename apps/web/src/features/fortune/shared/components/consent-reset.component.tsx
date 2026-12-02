@@ -1,7 +1,7 @@
 'use client';
 
+import { FORTUNE_CONSENT_RESET_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
 import type { JSX } from 'react';
-import { FORTUNE_CONSENT_RESET_TEXTS } from '@/features/fortune/constants/fortune-notice.constant';
 import { useFortuneConsent } from '@/features/fortune/hooks/use-fortune-consent.hook';
 
 /**

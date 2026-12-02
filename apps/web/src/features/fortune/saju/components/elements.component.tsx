@@ -1,14 +1,14 @@
-import { type JSX, useId } from 'react';
 import {
   FORTUNE_SAJU_ELEMENTS_NOTE,
   FORTUNE_SAJU_PANEL_TEXTS,
-} from '@/features/fortune/constants/fortune-saju-notice.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-saju-notice.constant';
 import {
   FORTUNE_SAJU_ELEMENT_ROWS,
   FORTUNE_SAJU_SCALE_CELLS_WITH_HOUR,
   FORTUNE_SAJU_SCALE_CELLS_WITHOUT_HOUR,
-} from '@/features/fortune/constants/fortune-saju-view.constant';
-import type { FortuneSajuChartType } from '@/features/fortune/types/fortune-saju.type';
+} from '@pickle-eight/core/fortune/constants/fortune-saju-view.constant';
+import type { FortuneSajuChartType } from '@pickle-eight/core/fortune/types/fortune-saju.type';
+import { type JSX, useId } from 'react';
 import { cn } from '@/lib/utils';
 
 export type FortuneSajuElementsComponentPropsType = Readonly<{

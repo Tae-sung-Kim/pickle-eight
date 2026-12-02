@@ -1,10 +1,10 @@
-import { FORTUNE_COMPATIBILITY_GRADE_NAMES } from '@/features/fortune/constants/fortune-compatibility-grade.constant';
+import { FORTUNE_COMPATIBILITY_GRADE_NAMES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-grade.constant';
+import type { FortuneCompatibilityShareInputType } from '@pickle-eight/core/fortune/types/fortune-compatibility.type';
 import {
   FORTUNE_COMPATIBILITY_SHARE_FEATURE_NAMES,
   FORTUNE_COMPATIBILITY_SHARE_NOTICE,
   FORTUNE_COMPATIBILITY_SHARE_TARGETS,
 } from '@/features/fortune/constants/fortune-compatibility-share.constant';
-import type { FortuneCompatibilityShareInputType } from '@/features/fortune/types/fortune-compatibility.type';
 import type { ShareCardFrameType } from '@/types/share.type';
 
 export type FortuneCompatibilityShareBodyType = Readonly<{

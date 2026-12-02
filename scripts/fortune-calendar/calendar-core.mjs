@@ -352,7 +352,7 @@ export function formatSolarTermTable(table, generatedAt) {
     .join('\n');
   return `${header}
 
-import type { FortuneSolarTermYearType } from '@/features/fortune/types/fortune-calendar.type';
+import type { FortuneSolarTermYearType } from '#core/fortune/types/fortune-calendar.type';
 
 export const FORTUNE_SOLAR_TERM_TABLE: Readonly<
   Record<number, FortuneSolarTermYearType>

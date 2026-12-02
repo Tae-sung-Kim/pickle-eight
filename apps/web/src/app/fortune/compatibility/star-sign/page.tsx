@@ -1,20 +1,19 @@
+import { FORTUNE_COMPATIBILITY_OG_TAGS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-menu.constant';
+import { FORTUNE_NOSCRIPT_NOTICE } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { MENU_GROUP_NAME_ENUM } from '@pickle-eight/core/menu/menu.constant';
 import type { Metadata } from 'next';
-
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
 import { FaqComponent } from '@/components/common/faq.component';
 import { NoscriptNoticeComponent } from '@/components/common/noscript-notice.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
-import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { FortuneCompatibilityStarSignGuideComponent } from '@/features/fortune/compatibility-star-sign/components/guide.component';
 import { FortuneCompatibilityStarSignComponent } from '@/features/fortune/compatibility-star-sign/components/root.component';
 import { FORTUNE_COMPATIBILITY_STAR_SIGN_FAQ } from '@/features/fortune/constants/fortune-compatibility-faq.constant';
-import { FORTUNE_COMPATIBILITY_OG_TAGS } from '@/features/fortune/constants/fortune-compatibility-menu.constant';
 import {
   FORTUNE_COMPATIBILITY_HUB_SEO,
   FORTUNE_COMPATIBILITY_STAR_SIGN_SEO,
 } from '@/features/fortune/constants/fortune-compatibility-seo.constant';
-import { FORTUNE_NOSCRIPT_NOTICE } from '@/features/fortune/constants/fortune-notice.constant';
 import { FORTUNE_BREADCRUMB_GROUP } from '@/features/fortune/constants/fortune-seo.constant';
 import { FortuneCalcBasisComponent } from '@/features/fortune/shared/components/calc-basis.component';
 import { FortuneCompatibilityCrossLinkComponent } from '@/features/fortune/shared/components/compatibility-cross-link.component';

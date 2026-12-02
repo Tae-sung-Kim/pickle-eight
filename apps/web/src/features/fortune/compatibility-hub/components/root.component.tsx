@@ -1,14 +1,13 @@
+import { FORTUNE_COMPATIBILITY_HUB_INTRO } from '@pickle-eight/core/fortune/constants/fortune-compatibility-intro.constant';
+import { FORTUNE_COMPATIBILITY_LABELS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-label.constant';
+import { FORTUNE_COMPATIBILITY_HUB_LIST_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-menu.constant';
+import { FORTUNE_COMPATIBILITY_LINK_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-notice.constant';
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
+import type { MenuItemType } from '@pickle-eight/core/menu/menu.type';
 import Link from 'next/link';
 import type { JSX } from 'react';
-
 import { MenuListComponent } from '@/components/common/menu-list.component';
-import { FORTUNE_COMPATIBILITY_HUB_INTRO } from '@/features/fortune/constants/fortune-compatibility-intro.constant';
-import { FORTUNE_COMPATIBILITY_LABELS } from '@/features/fortune/constants/fortune-compatibility-label.constant';
-import { FORTUNE_COMPATIBILITY_HUB_LIST_TEXTS } from '@/features/fortune/constants/fortune-compatibility-menu.constant';
-import { FORTUNE_COMPATIBILITY_LINK_TEXTS } from '@/features/fortune/constants/fortune-compatibility-notice.constant';
-import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
-import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
-import type { MenuItemType } from '@/types/menu.type';
 
 const LIST_HEADING_ID = 'fortune-compatibility-hub-list-heading';
 

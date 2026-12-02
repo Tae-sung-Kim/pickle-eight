@@ -1,6 +1,9 @@
+import {
+  MENU_GROUP_NAME_ENUM,
+  MENU_LIST,
+} from '@pickle-eight/core/menu/menu.constant';
 import Link from 'next/link';
 import type { JSX } from 'react';
-import { MENU_GROUP_NAME_ENUM, MENU_LIST } from '@/constants/menu.constant';
 import { MENU_ICONS } from '@/constants/menu-icon.constant';
 import {
   LUCKY_DRAW_LADDER_RULE,

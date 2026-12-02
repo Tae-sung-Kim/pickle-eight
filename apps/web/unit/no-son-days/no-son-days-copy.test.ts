@@ -1,5 +1,8 @@
+import {
+  MENU_GROUP_NAME_ENUM,
+  MENU_LIST,
+} from '@pickle-eight/core/menu/menu.constant';
 import { describe, expect, test } from 'vitest';
-import { MENU_GROUP_NAME_ENUM, MENU_LIST } from '@/constants/menu.constant';
 import { NO_SON_DAYS_FORBIDDEN_TERMS } from '@/features/no-son-days/constants/no-son-days-copy-rule.constant';
 import { NO_SON_DAYS_GUIDE } from '@/features/no-son-days/constants/no-son-days-guide.constant';
 import { NO_SON_DAYS_MOVING } from '@/features/no-son-days/constants/no-son-days-moving.constant';

@@ -1,23 +1,23 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { type JSX, type Ref, useId } from 'react';
 import {
   FORTUNE_KST_LABEL,
   FORTUNE_SCORE_NOTICE,
-} from '@/features/fortune/constants/fortune-notice.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
 import {
   FORTUNE_SCORE_HIGH_MIN,
   FORTUNE_SCORE_MAX,
   FORTUNE_SCORE_MID_MIN,
   FORTUNE_SCORE_MIN,
-} from '@/features/fortune/constants/fortune-score.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-score.constant';
 import type {
   FortuneCategoryKeyType,
   FortuneReadingType,
   FortuneScoredTextType,
-} from '@/features/fortune/types/fortune.type';
-import { parseDateKey } from '@/features/fortune/utils/fortune-date.util';
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import { parseDateKey } from '@pickle-eight/core/fortune/utils/fortune-date.util';
+import { motion } from 'framer-motion';
+import { type JSX, type Ref, useId } from 'react';
 import { cn } from '@/lib/utils';
 
 // 결과 화면 문구. ui-ux-design.md "승인됨(2026-11-05)"의 결과 제목·항목 이름·기준 날짜 형식.

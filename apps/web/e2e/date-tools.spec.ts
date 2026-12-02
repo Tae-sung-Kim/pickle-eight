@@ -1,14 +1,14 @@
+import {
+  FORTUNE_CALCULATOR,
+  FORTUNE_CALCULATOR_COMMON,
+} from '@pickle-eight/core/fortune/constants/fortune-calculator.constant';
+import { FORTUNE_BIRTH_ERROR_MESSAGES } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
 import { expect, type Page, test } from '@playwright/test';
 import {
   DATE_TOOLS_AGE,
   DATE_TOOLS_DATE,
   DATE_TOOLS_LUNAR,
 } from '@/features/date-tools/constants/date-tools-copy.constant';
-import {
-  FORTUNE_CALCULATOR,
-  FORTUNE_CALCULATOR_COMMON,
-} from '@/features/fortune/constants/fortune-calculator.constant';
-import { FORTUNE_BIRTH_ERROR_MESSAGES } from '@/features/fortune/constants/fortune-notice.constant';
 import {
   declineCookies,
   recordRequests,

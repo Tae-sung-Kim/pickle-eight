@@ -1,25 +1,24 @@
-import type { JSX } from 'react';
-
-import { CollapsibleComponent } from '@/components/common/collapsible.component';
-import { FORTUNE_COMPATIBILITY_GRADES } from '@/features/fortune/constants/fortune-compatibility-grade.constant';
+import { FORTUNE_COMPATIBILITY_GRADES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-grade.constant';
 import {
   FORTUNE_COMPATIBILITY_GRADE_RULE_HEADING,
   FORTUNE_COMPATIBILITY_TABLE_CAPTIONS,
   FORTUNE_COMPATIBILITY_TTI_GRADE_RULE_PARAGRAPHS,
   FORTUNE_COMPATIBILITY_TTI_GUIDE,
   FORTUNE_COMPATIBILITY_TTI_RELATION_GUIDE,
-} from '@/features/fortune/constants/fortune-compatibility-guide.constant';
-import { FORTUNE_COMPATIBILITY_TTI_INTRO } from '@/features/fortune/constants/fortune-compatibility-intro.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-guide.constant';
+import { FORTUNE_COMPATIBILITY_TTI_INTRO } from '@pickle-eight/core/fortune/constants/fortune-compatibility-intro.constant';
 import {
   FORTUNE_COMPATIBILITY_TTI_GRADE_BY_RELATION,
   FORTUNE_COMPATIBILITY_TTI_GROUP_RULES,
   FORTUNE_COMPATIBILITY_TTI_PAIR_RULES,
   FORTUNE_COMPATIBILITY_TTI_RELATION_NAMES,
   FORTUNE_COMPATIBILITY_TTI_RELATION_PRIORITY,
-} from '@/features/fortune/constants/fortune-compatibility-tti.constant';
-import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
-import type { FortuneTtiKeyType } from '@/features/fortune/types/fortune.type';
-import type { FortuneCompatibilityTtiRuleRelationKeyType } from '@/features/fortune/types/fortune-compatibility.type';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-tti.constant';
+import { FORTUNE_ZODIAC } from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
+import type { FortuneTtiKeyType } from '@pickle-eight/core/fortune/types/fortune.type';
+import type { FortuneCompatibilityTtiRuleRelationKeyType } from '@pickle-eight/core/fortune/types/fortune-compatibility.type';
+import type { JSX } from 'react';
+import { CollapsibleComponent } from '@/components/common/collapsible.component';
 
 // 표 머리글. 문구 상수에 없어 여기에 둔다(ui-ux-design.md "등급 규칙 표(등급 | 관계)")
 const GRADE_TABLE_HEADERS = { grade: '등급', relation: '관계' } as const;

@@ -12,6 +12,8 @@
       "!**/node_modules",
       "!**/.token-optimizer",
       "!**/.archify",
+      "!apps/toss/dist",
+      "!**/.granite",
       "!docs/**/*.html",
       "!**/next-env.d.ts",
       "!**/*.tsbuildinfo",

@@ -1,4 +1,9 @@
 'use client';
+import { MENU_LIST } from '@pickle-eight/core/menu/menu.constant';
+import type {
+  MenuItemType,
+  MenuSectionKeyType,
+} from '@pickle-eight/core/menu/menu.type';
 import { Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -12,11 +17,9 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
-import { MENU_LIST } from '@/constants/menu.constant';
 import { MENU_ICONS } from '@/constants/menu-icon.constant';
 import { SECTION_ICON_COLOR, SECTION_ICONS } from '@/constants/theme.constant';
 import { cn } from '@/lib/utils';
-import type { MenuItemType, MenuSectionKeyType } from '@/types/menu.type';
 
 export function PcMenuComponent() {
   const pathname = usePathname();

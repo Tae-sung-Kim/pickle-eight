@@ -1,7 +1,6 @@
+import { FORTUNE_TODAY_GUIDE } from '@pickle-eight/core/fortune/constants/fortune-guide.constant';
 import type { JSX } from 'react';
-
 import { CollapsibleComponent } from '@/components/common/collapsible.component';
-import { FORTUNE_TODAY_GUIDE } from '@/features/fortune/constants/fortune-guide.constant';
 
 /**
  * FortuneTodayGuideComponent

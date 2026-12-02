@@ -1,5 +1,5 @@
+import type { MenuSectionKeyType } from '@pickle-eight/core/menu/menu.type';
 import { BACKGROUND_COLORS } from '@/constants/theme.constant';
-import type { MenuSectionKeyType } from '@/types/menu.type';
 
 type ContentWarpperType = {
   className?: string;

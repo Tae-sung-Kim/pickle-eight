@@ -1,16 +1,16 @@
 'use client';
 
+import { FORTUNE_COMPATIBILITY_GRADES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-grade.constant';
+import type {
+  FortuneCompatibilityCopyBundleType,
+  FortuneCompatibilityGradeKeyType,
+} from '@pickle-eight/core/fortune/types/fortune-compatibility.type';
 import { MotionConfig, motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { type JSX, type ReactNode, useId, useRef, useState } from 'react';
 import { ScreenHandoffLinkComponent } from '@/components/common/screen-handoff-link.component';
 import { Button } from '@/components/ui/button';
-import { FORTUNE_COMPATIBILITY_GRADES } from '@/features/fortune/constants/fortune-compatibility-grade.constant';
 import { useRevealHeadingOnMount } from '@/features/fortune/hooks/use-reveal-heading.hook';
-import type {
-  FortuneCompatibilityCopyBundleType,
-  FortuneCompatibilityGradeKeyType,
-} from '@/features/fortune/types/fortune-compatibility.type';
 import type { ScreenHandoffType } from '@/lib/screen-handoff';
 import { cn } from '@/lib/utils';
 

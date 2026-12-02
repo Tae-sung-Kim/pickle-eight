@@ -1,4 +1,4 @@
-import { MENU_LIST } from '@/constants/menu.constant';
+import { MENU_LIST } from '@pickle-eight/core/menu/menu.constant';
 
 export const RESULT_NEXT_LINKS_TITLE = '다른 기능도 볼 수 있어요';
 export const RESULT_NEXT_LINK_SUFFIX = '도 볼까요?';

@@ -1,8 +1,8 @@
 'use client';
 
+import { FORTUNE_STAR_SIGNS } from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
 import dynamic from 'next/dynamic';
 import { type JSX, useEffect, useRef, useState } from 'react';
-import { FORTUNE_STAR_SIGNS } from '@/features/fortune/constants/fortune-star-sign.constant';
 import { useFortuneConsent } from '@/features/fortune/hooks/use-fortune-consent.hook';
 import { FortuneConsentGateComponent } from '@/features/fortune/shared/components/consent-gate.component';
 

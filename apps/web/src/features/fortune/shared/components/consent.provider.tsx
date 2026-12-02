@@ -1,5 +1,9 @@
 'use client';
 
+import type {
+  FortuneConsentScopeType,
+  FortuneConsentStatusType,
+} from '@pickle-eight/core/fortune/types/fortune.type';
 import {
   createContext,
   type JSX,
@@ -14,10 +18,6 @@ import {
   readFortuneConsent,
   writeFortuneConsent,
 } from '@/features/fortune/services/fortune-consent-storage.service';
-import type {
-  FortuneConsentScopeType,
-  FortuneConsentStatusType,
-} from '@/features/fortune/types/fortune.type';
 
 type FortuneConsentActionType =
   | Readonly<{ type: 'RESTORE'; isGranted: boolean }>

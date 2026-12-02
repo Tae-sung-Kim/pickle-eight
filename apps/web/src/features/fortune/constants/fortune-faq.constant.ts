@@ -1,9 +1,9 @@
 import {
   FORTUNE_MAX_BIRTH,
   FORTUNE_MIN_BIRTH,
-} from '@/features/fortune/constants/fortune-input.constant';
-import { FORTUNE_SAJU_GLOSS } from '@/features/fortune/constants/fortune-notice.constant';
-import type { FortuneFaqItemType } from '@/features/fortune/types/fortune.type';
+} from '@pickle-eight/core/fortune/constants/fortune-input.constant';
+import { FORTUNE_SAJU_GLOSS } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import type { FortuneFaqItemType } from '@pickle-eight/core/fortune/types/fortune.type';
 
 /**
  * 페이지별 FAQ. 화면과 FAQPage JSON-LD가 같은 배열을 쓴다.

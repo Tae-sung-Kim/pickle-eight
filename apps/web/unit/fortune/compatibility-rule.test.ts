@@ -1,27 +1,22 @@
-import { describe, expect, test } from 'vitest';
-import { FORTUNE_COMPATIBILITY_CONSENT_STORAGE_KEY_SUFFIX } from '@/features/fortune/constants/fortune-compatibility-consent.constant';
+import { FORTUNE_COMPATIBILITY_CONSENT_STORAGE_KEY_SUFFIX } from '@pickle-eight/core/fortune/constants/fortune-compatibility-consent.constant';
 import {
   FORTUNE_COMPATIBILITY_STAR_SIGN_RELATION_COPY,
   FORTUNE_COMPATIBILITY_TTI_RELATION_COPY,
-} from '@/features/fortune/constants/fortune-compatibility-copy.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-copy.constant';
 import {
   FORTUNE_COMPATIBILITY_STAR_SIGN_SAME_COPY,
   FORTUNE_COMPATIBILITY_TTI_SAME_COPY,
-} from '@/features/fortune/constants/fortune-compatibility-same-copy.constant';
-import { FORTUNE_COMPATIBILITY_STAR_SIGN_ELEMENTS } from '@/features/fortune/constants/fortune-compatibility-star-sign.constant';
-import { FORTUNE_STAR_SIGNS } from '@/features/fortune/constants/fortune-star-sign.constant';
-import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
-import {
-  createFortuneCompatibilityFlowReducer,
-  FORTUNE_COMPATIBILITY_FLOW_INITIAL_STATE,
-} from '@/features/fortune/hooks/use-compatibility-flow.hook';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-same-copy.constant';
+import { FORTUNE_COMPATIBILITY_STAR_SIGN_ELEMENTS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-star-sign.constant';
+import { FORTUNE_STAR_SIGNS } from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import { FORTUNE_ZODIAC } from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
 import type {
   FortuneStarSignKeyType,
   FortuneTtiKeyType,
   FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
-import type { FortuneCompatibilityGradeKeyType } from '@/features/fortune/types/fortune-compatibility.type';
-import { resolveFortuneBirth } from '@/features/fortune/utils/fortune-birth.util';
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import type { FortuneCompatibilityGradeKeyType } from '@pickle-eight/core/fortune/types/fortune-compatibility.type';
+import { resolveFortuneBirth } from '@pickle-eight/core/fortune/utils/fortune-birth.util';
 import {
   createFortuneCompatibilityStarSignPairKey,
   createFortuneCompatibilityTtiPairKey,
@@ -31,21 +26,26 @@ import {
   resolveFortuneCompatibilityStarSignCopy,
   resolveFortuneCompatibilityTti,
   resolveFortuneCompatibilityTtiCopy,
-} from '@/features/fortune/utils/fortune-compatibility.util';
+} from '@pickle-eight/core/fortune/utils/fortune-compatibility.util';
 import {
   fromJulianDayNumber,
   toJulianDayNumber,
-} from '@/features/fortune/utils/fortune-date.util';
-import { getSolarTermTime } from '@/features/fortune/utils/fortune-solar-term.util';
+} from '@pickle-eight/core/fortune/utils/fortune-date.util';
+import { getSolarTermTime } from '@pickle-eight/core/fortune/utils/fortune-solar-term.util';
 import {
   determineFortuneStarSign,
   resolveFortuneStarSignWithTime,
-} from '@/features/fortune/utils/fortune-star-sign.util';
+} from '@pickle-eight/core/fortune/utils/fortune-star-sign.util';
 import {
   determineFortuneTti,
   getTtiKeyByYear,
   resolveFortuneTtiWithTime,
-} from '@/features/fortune/utils/fortune-tti.util';
+} from '@pickle-eight/core/fortune/utils/fortune-tti.util';
+import { describe, expect, test } from 'vitest';
+import {
+  createFortuneCompatibilityFlowReducer,
+  FORTUNE_COMPATIBILITY_FLOW_INITIAL_STATE,
+} from '@/features/fortune/hooks/use-compatibility-flow.hook';
 
 /** 만 14세 이상이 되는 기기 시계(2028년생까지) */
 const LATE_TODAY: FortuneYmdType = { year: 2060, month: 6, day: 1 };

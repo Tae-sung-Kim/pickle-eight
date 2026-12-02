@@ -1,4 +1,9 @@
 'use client';
+import { MENU_LIST } from '@pickle-eight/core/menu/menu.constant';
+import type {
+  MenuItemType,
+  MenuSectionKeyType,
+} from '@pickle-eight/core/menu/menu.type';
 import { Menu, Sparkles, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -13,10 +18,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { MENU_LIST } from '@/constants/menu.constant';
 import { SECTION_ICON_COLOR, SECTION_ICONS } from '@/constants/theme.constant';
 import { cn } from '@/lib/utils';
-import type { MenuItemType, MenuSectionKeyType } from '@/types/menu.type';
 
 export type MobileMenuComponentProps = {
   hiddenClass?: string;

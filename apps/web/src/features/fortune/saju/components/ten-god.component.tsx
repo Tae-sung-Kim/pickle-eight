@@ -1,17 +1,17 @@
-import { type JSX, useId } from 'react';
 import {
   FORTUNE_SAJU_BRANCHES,
   FORTUNE_SAJU_STEMS,
   FORTUNE_SAJU_TEN_GODS,
-} from '@/features/fortune/constants/fortune-saju.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-saju.constant';
 import {
   FORTUNE_SAJU_PANEL_TEXTS,
   FORTUNE_SAJU_TEN_GOD_DESCRIPTIONS,
-} from '@/features/fortune/constants/fortune-saju-notice.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-saju-notice.constant';
 import type {
   FortunePillarType,
   FortuneTenGodKeyType,
-} from '@/features/fortune/types/fortune-saju.type';
+} from '@pickle-eight/core/fortune/types/fortune-saju.type';
+import { type JSX, useId } from 'react';
 import { cn } from '@/lib/utils';
 
 const ROW_CLASS =

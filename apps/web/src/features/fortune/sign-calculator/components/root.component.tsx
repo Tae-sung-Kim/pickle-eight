@@ -1,29 +1,29 @@
 'use client';
 
+import {
+  FORTUNE_CALCULATOR,
+  FORTUNE_CALCULATOR_COMMON,
+} from '@pickle-eight/core/fortune/constants/fortune-calculator.constant';
+import { FORTUNE_STAR_SIGNS } from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import {
+  FORTUNE_STAR_SIGN_TIME_QUESTION_TEXTS,
+  FORTUNE_TTI_TIME_QUESTION_TEXTS,
+} from '@pickle-eight/core/fortune/constants/fortune-time-question.constant';
+import type {
+  FortuneCalculatorResultType,
+  FortuneClockTimeType,
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import {
+  getFortuneStarSignCalculatorResult,
+  getFortuneTtiCalculatorResult,
+} from '@pickle-eight/core/fortune/utils/fortune-calculator.util';
 import { parseDateKey } from '@pickle-eight/core/shared/lib/date';
 import { type FormEvent, useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import {
-  FORTUNE_CALCULATOR,
-  FORTUNE_CALCULATOR_COMMON,
-} from '@/features/fortune/constants/fortune-calculator.constant';
-import { FORTUNE_STAR_SIGNS } from '@/features/fortune/constants/fortune-star-sign.constant';
-import {
-  FORTUNE_STAR_SIGN_TIME_QUESTION_TEXTS,
-  FORTUNE_TTI_TIME_QUESTION_TEXTS,
-} from '@/features/fortune/constants/fortune-time-question.constant';
 import { useKoreaDateKey } from '@/features/fortune/hooks/use-korea-date-key.hook';
 import { FortuneBirthTimeFormComponent } from '@/features/fortune/shared/components/birth-time-form.component';
-import type {
-  FortuneCalculatorResultType,
-  FortuneClockTimeType,
-} from '@/features/fortune/types/fortune.type';
-import {
-  getFortuneStarSignCalculatorResult,
-  getFortuneTtiCalculatorResult,
-} from '@/features/fortune/utils/fortune-calculator.util';
 import {
   type FortuneSignCalculatorKindType,
   FortuneSignCalculatorResultComponent,

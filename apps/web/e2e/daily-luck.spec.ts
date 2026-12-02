@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { FORTUNE_CONSENT_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_ZODIAC } from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
 import { expect as baseExpect, type Page, test } from '@playwright/test';
 import {
   DAILY_LUCK_GUIDE,
@@ -10,8 +12,6 @@ import {
   getDailyLuckUpcomingNoSon,
   pickDailyLuckMeals,
 } from '@/features/daily-luck/utils/daily-luck.util';
-import { FORTUNE_CONSENT_TEXTS } from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
 import { NO_SON_DAYS_VIEW } from '@/features/no-son-days/constants/no-son-days-view.constant';
 import {
   declineCookies,

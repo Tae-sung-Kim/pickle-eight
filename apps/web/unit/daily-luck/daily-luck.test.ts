@@ -1,3 +1,9 @@
+import { FORTUNE_STAR_SIGNS } from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import { FORTUNE_ZODIAC } from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
+import {
+  buildFortuneStarSignSeed,
+  buildFortuneTtiSeed,
+} from '@pickle-eight/core/fortune/utils/fortune-seed.util';
 import { MEAL_MENUS } from '@pickle-eight/core/meal/constants/meal-menu.constant';
 import { getKoreaDateKey } from '@pickle-eight/core/shared/lib/date';
 import * as random from '@pickle-eight/core/shared/lib/random';
@@ -13,12 +19,6 @@ import {
   pickDailyLuckMeals,
   toDailyLuckSelectValue,
 } from '@/features/daily-luck/utils/daily-luck.util';
-import { FORTUNE_STAR_SIGNS } from '@/features/fortune/constants/fortune-star-sign.constant';
-import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
-import {
-  buildFortuneStarSignSeed,
-  buildFortuneTtiSeed,
-} from '@/features/fortune/utils/fortune-seed.util';
 
 afterEach(() => vi.restoreAllMocks());
 

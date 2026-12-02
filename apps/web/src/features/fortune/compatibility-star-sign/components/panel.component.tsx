@@ -1,44 +1,44 @@
 'use client';
 
-import { type JSX, useCallback, useEffect, useRef, useState } from 'react';
-import { FORTUNE_COMPATIBILITY_STAR_SIGN_RELATION_COPY } from '@/features/fortune/constants/fortune-compatibility-copy.constant';
+import { FORTUNE_COMPATIBILITY_STAR_SIGN_RELATION_COPY } from '@pickle-eight/core/fortune/constants/fortune-compatibility-copy.constant';
 import {
   FORTUNE_COMPATIBILITY_PERSON_LABELS,
   FORTUNE_COMPATIBILITY_TIME_UNKNOWN_LINE_TEMPLATE,
-} from '@/features/fortune/constants/fortune-compatibility-menu.constant';
-import { FORTUNE_COMPATIBILITY_AGE_BLOCKED_TEXTS } from '@/features/fortune/constants/fortune-compatibility-notice.constant';
-import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
-import { FORTUNE_COMPATIBILITY_STAR_SIGN_SAME_COPY } from '@/features/fortune/constants/fortune-compatibility-same-copy.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-menu.constant';
+import { FORTUNE_COMPATIBILITY_AGE_BLOCKED_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-notice.constant';
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
+import { FORTUNE_COMPATIBILITY_STAR_SIGN_SAME_COPY } from '@pickle-eight/core/fortune/constants/fortune-compatibility-same-copy.constant';
 import {
   FORTUNE_COMPATIBILITY_ELEMENT_NAMES,
   FORTUNE_COMPATIBILITY_ELEMENT_RELATION_NAMES,
   FORTUNE_COMPATIBILITY_STAR_SIGN_ELEMENTS,
-} from '@/features/fortune/constants/fortune-compatibility-star-sign.constant';
-import { FORTUNE_TIME_UNKNOWN_NOTICE } from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_STAR_SIGNS } from '@/features/fortune/constants/fortune-star-sign.constant';
-import { FORTUNE_STAR_SIGN_TIME_QUESTION_TEXTS } from '@/features/fortune/constants/fortune-time-question.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-star-sign.constant';
+import { FORTUNE_TIME_UNKNOWN_NOTICE } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_STAR_SIGNS } from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import { FORTUNE_STAR_SIGN_TIME_QUESTION_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-time-question.constant';
+import type {
+  FortuneBirthInputType,
+  FortuneStarSignKeyType,
+  FortuneYmdType,
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import {
+  resolveFortuneCompatibilityElementRelation,
+  resolveFortuneCompatibilityStarSign,
+  resolveFortuneCompatibilityStarSignCopy,
+} from '@pickle-eight/core/fortune/utils/fortune-compatibility.util';
+import { parseDateKey } from '@pickle-eight/core/fortune/utils/fortune-date.util';
+import { getSolarTermTime } from '@pickle-eight/core/fortune/utils/fortune-solar-term.util';
+import {
+  determineFortuneStarSign,
+  resolveFortuneStarSignWithTime,
+} from '@pickle-eight/core/fortune/utils/fortune-star-sign.util';
+import { type JSX, useCallback, useEffect, useRef, useState } from 'react';
 import { useCompatibilityFlow } from '@/features/fortune/hooks/use-compatibility-flow.hook';
 import { useKoreaDateKey } from '@/features/fortune/hooks/use-korea-date-key.hook';
 import { FortuneAgeBlockedComponent } from '@/features/fortune/shared/components/age-blocked.component';
 import { FortuneCompatibilityPersonStepComponent } from '@/features/fortune/shared/components/compatibility-person-step.component';
 import { FortuneCompatibilityResultComponent } from '@/features/fortune/shared/components/compatibility-result.component';
 import { FortuneCompatibilityShareComponent } from '@/features/fortune/shared/components/compatibility-share.component';
-import type {
-  FortuneBirthInputType,
-  FortuneStarSignKeyType,
-  FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
-import {
-  resolveFortuneCompatibilityElementRelation,
-  resolveFortuneCompatibilityStarSign,
-  resolveFortuneCompatibilityStarSignCopy,
-} from '@/features/fortune/utils/fortune-compatibility.util';
-import { parseDateKey } from '@/features/fortune/utils/fortune-date.util';
-import { getSolarTermTime } from '@/features/fortune/utils/fortune-solar-term.util';
-import {
-  determineFortuneStarSign,
-  resolveFortuneStarSignWithTime,
-} from '@/features/fortune/utils/fortune-star-sign.util';
 import { useTakeScreenHandoff } from '@/hooks/use-take-screen-handoff.hook';
 
 const TIME_PAD_LENGTH = 2;

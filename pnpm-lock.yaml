@@ -170,6 +170,19 @@ importers:
         specifier: 2.6.3
         version: 2.6.3
 
+  apps/toss:
+    dependencies:
+      '@pickle-eight/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+    devDependencies:
+      '@types/node':
+        specifier: ^24.19.2
+        version: 24.19.2
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   apps/web:
     dependencies:
       '@hookform/resolvers':

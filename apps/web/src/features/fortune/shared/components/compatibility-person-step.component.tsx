@@ -1,22 +1,22 @@
 'use client';
 
+import { FORTUNE_SUPPORTED_RANGE_NOTICE } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import type {
+  FortuneBirthInputType,
+  FortuneClockTimeType,
+  FortuneYmdType,
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import {
+  getLunarLeapMonth,
+  getLunarMonthLength,
+} from '@pickle-eight/core/fortune/utils/fortune-lunar.util';
 import { type JSX, useEffect, useId, useRef } from 'react';
-import { FORTUNE_SUPPORTED_RANGE_NOTICE } from '@/features/fortune/constants/fortune-notice.constant';
 import type { FortuneBirthFlowStateType } from '@/features/fortune/hooks/use-birth-flow.hook';
 import { useRevealHeadingOnMount } from '@/features/fortune/hooks/use-reveal-heading.hook';
 import { FortuneBirthFormComponent } from '@/features/fortune/shared/components/birth-form.component';
 import { FortuneBirthTimeFormComponent } from '@/features/fortune/shared/components/birth-time-form.component';
 import { FortuneCandidateChoiceComponent } from '@/features/fortune/shared/components/candidate-choice.component';
 import { FortuneLunarConfirmComponent } from '@/features/fortune/shared/components/lunar-confirm.component';
-import type {
-  FortuneBirthInputType,
-  FortuneClockTimeType,
-  FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
-import {
-  getLunarLeapMonth,
-  getLunarMonthLength,
-} from '@/features/fortune/utils/fortune-lunar.util';
 import { cn } from '@/lib/utils';
 
 // 화면 구조 문구. ui-ux-design.md "문구" 초안. 운세 상수 파일에는 아직 없어 이 파일에 둔다

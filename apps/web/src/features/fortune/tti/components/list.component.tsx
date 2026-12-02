@@ -1,26 +1,26 @@
-import { type JSX, useEffect, useId, useMemo, useRef } from 'react';
 import {
   FORTUNE_CALC_BASIS_TTI,
   FORTUNE_DIFFERENT_BASIS_NOTICE,
   FORTUNE_KST_LABEL,
   FORTUNE_METHOD_A_TTI_NOTICE,
-} from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
-import { FORTUNE_COMMON_POOL } from '@/features/fortune/constants/pools/common.constant';
-import { FORTUNE_TTI_POOLS } from '@/features/fortune/constants/pools/tti-pools.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_ZODIAC } from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
+import { FORTUNE_COMMON_POOL } from '@pickle-eight/core/fortune/constants/pools/common.constant';
+import { FORTUNE_TTI_POOLS } from '@pickle-eight/core/fortune/constants/pools/tti-pools.constant';
+import type {
+  FortuneReadingType,
+  FortuneTtiKeyType,
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import { parseDateKey } from '@pickle-eight/core/fortune/utils/fortune-date.util';
+import { buildFortuneReading } from '@pickle-eight/core/fortune/utils/fortune-reading.util';
+import { buildFortuneTtiSeed } from '@pickle-eight/core/fortune/utils/fortune-seed.util';
+import { type JSX, useEffect, useId, useMemo, useRef } from 'react';
 import { FortuneShareComponent } from '@/features/fortune/shared/components/fortune-share.component';
 import { FortuneLuckyComponent } from '@/features/fortune/shared/components/lucky.component';
 import {
   FortuneReadingComponent,
   FortuneScoreScaleComponent,
 } from '@/features/fortune/shared/components/reading.component';
-import type {
-  FortuneReadingType,
-  FortuneTtiKeyType,
-} from '@/features/fortune/types/fortune.type';
-import { parseDateKey } from '@/features/fortune/utils/fortune-date.util';
-import { buildFortuneReading } from '@/features/fortune/utils/fortune-reading.util';
-import { buildFortuneTtiSeed } from '@/features/fortune/utils/fortune-seed.util';
 
 // 화면 문구. ui-ux-design.md "문구"(패널 제목, 목록 빈 상태, 기준 날짜, 항목 이름).
 // 운세 상수 파일에는 아직 없어 이 파일에 둔다

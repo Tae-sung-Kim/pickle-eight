@@ -1,21 +1,36 @@
-import { type JSX, useEffect, useMemo, useRef, useState } from 'react';
-import { FORTUNE_COMPATIBILITY_TTI_RELATION_COPY } from '@/features/fortune/constants/fortune-compatibility-copy.constant';
-import { FORTUNE_COMPATIBILITY_LABELS } from '@/features/fortune/constants/fortune-compatibility-label.constant';
+import { FORTUNE_COMPATIBILITY_TTI_RELATION_COPY } from '@pickle-eight/core/fortune/constants/fortune-compatibility-copy.constant';
+import { FORTUNE_COMPATIBILITY_LABELS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-label.constant';
 import {
   FORTUNE_COMPATIBILITY_PERSON_LABELS,
   FORTUNE_COMPATIBILITY_TIME_UNKNOWN_LINE_TEMPLATE,
-} from '@/features/fortune/constants/fortune-compatibility-menu.constant';
-import { FORTUNE_COMPATIBILITY_AGE_BLOCKED_TEXTS } from '@/features/fortune/constants/fortune-compatibility-notice.constant';
-import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
-import { FORTUNE_COMPATIBILITY_TTI_SAME_COPY } from '@/features/fortune/constants/fortune-compatibility-same-copy.constant';
-import { FORTUNE_COMPATIBILITY_TTI_RELATION_NAMES } from '@/features/fortune/constants/fortune-compatibility-tti.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-menu.constant';
+import { FORTUNE_COMPATIBILITY_AGE_BLOCKED_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-notice.constant';
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
+import { FORTUNE_COMPATIBILITY_TTI_SAME_COPY } from '@pickle-eight/core/fortune/constants/fortune-compatibility-same-copy.constant';
+import { FORTUNE_COMPATIBILITY_TTI_RELATION_NAMES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-tti.constant';
 import {
   FORTUNE_CALC_BASIS_TTI,
   FORTUNE_TIME_UNKNOWN_NOTICE,
-} from '@/features/fortune/constants/fortune-notice.constant';
-import { FORTUNE_ROUTES } from '@/features/fortune/constants/fortune-route.constant';
-import { FORTUNE_TTI_TIME_QUESTION_TEXTS } from '@/features/fortune/constants/fortune-time-question.constant';
-import { FORTUNE_ZODIAC } from '@/features/fortune/constants/fortune-zodiac.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
+import { FORTUNE_TTI_TIME_QUESTION_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-time-question.constant';
+import { FORTUNE_ZODIAC } from '@pickle-eight/core/fortune/constants/fortune-zodiac.constant';
+import type {
+  FortuneBirthInputType,
+  FortuneTtiKeyType,
+  FortuneYmdType,
+} from '@pickle-eight/core/fortune/types/fortune.type';
+import {
+  resolveFortuneCompatibilityTti,
+  resolveFortuneCompatibilityTtiCopy,
+} from '@pickle-eight/core/fortune/utils/fortune-compatibility.util';
+import { parseDateKey } from '@pickle-eight/core/fortune/utils/fortune-date.util';
+import { getSolarTermTime } from '@pickle-eight/core/fortune/utils/fortune-solar-term.util';
+import {
+  determineFortuneTti,
+  resolveFortuneTtiWithTime,
+} from '@pickle-eight/core/fortune/utils/fortune-tti.util';
+import { type JSX, useEffect, useMemo, useRef, useState } from 'react';
 import { useCompatibilityFlow } from '@/features/fortune/hooks/use-compatibility-flow.hook';
 import { useKoreaDateKey } from '@/features/fortune/hooks/use-korea-date-key.hook';
 import { FortuneAgeBlockedComponent } from '@/features/fortune/shared/components/age-blocked.component';
@@ -25,21 +40,6 @@ import {
   type FortuneCompatibilityResultSwapType,
 } from '@/features/fortune/shared/components/compatibility-result.component';
 import { FortuneCompatibilityShareComponent } from '@/features/fortune/shared/components/compatibility-share.component';
-import type {
-  FortuneBirthInputType,
-  FortuneTtiKeyType,
-  FortuneYmdType,
-} from '@/features/fortune/types/fortune.type';
-import {
-  resolveFortuneCompatibilityTti,
-  resolveFortuneCompatibilityTtiCopy,
-} from '@/features/fortune/utils/fortune-compatibility.util';
-import { parseDateKey } from '@/features/fortune/utils/fortune-date.util';
-import { getSolarTermTime } from '@/features/fortune/utils/fortune-solar-term.util';
-import {
-  determineFortuneTti,
-  resolveFortuneTtiWithTime,
-} from '@/features/fortune/utils/fortune-tti.util';
 import { useTakeScreenHandoff } from '@/hooks/use-take-screen-handoff.hook';
 
 /** 24절기 인덱스 2 = 입춘 */

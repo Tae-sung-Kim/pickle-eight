@@ -1,9 +1,9 @@
 'use client';
 
+import { FORTUNE_DECLINED_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
+import type { FortuneDeclinedTextsType } from '@pickle-eight/core/fortune/types/fortune.type';
 import { type JSX, type Ref, useId } from 'react';
 import { Button } from '@/components/ui/button';
-import { FORTUNE_DECLINED_TEXTS } from '@/features/fortune/constants/fortune-notice.constant';
-import type { FortuneDeclinedTextsType } from '@/features/fortune/types/fortune.type';
 
 export type FortuneConsentDeclinedComponentPropsType = Readonly<{
   onBack: () => void;

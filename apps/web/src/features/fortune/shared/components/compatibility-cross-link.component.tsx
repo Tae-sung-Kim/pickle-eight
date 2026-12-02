@@ -1,9 +1,8 @@
+import { FORTUNE_COMPATIBILITY_MENU_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-menu.constant';
+import { FORTUNE_COMPATIBILITY_LINK_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-notice.constant';
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
 import Link from 'next/link';
 import type { JSX } from 'react';
-
-import { FORTUNE_COMPATIBILITY_MENU_TEXTS } from '@/features/fortune/constants/fortune-compatibility-menu.constant';
-import { FORTUNE_COMPATIBILITY_LINK_TEXTS } from '@/features/fortune/constants/fortune-compatibility-notice.constant';
-import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
 
 const CROSS_LINKS = {
   tti: {

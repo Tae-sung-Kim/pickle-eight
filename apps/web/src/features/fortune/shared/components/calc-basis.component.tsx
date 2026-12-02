@@ -1,13 +1,10 @@
-import type { JSX } from 'react';
-
-import { CollapsibleComponent } from '@/components/common/collapsible.component';
 import {
   FORTUNE_CALC_BASIS_STAR_SIGN,
   FORTUNE_CALC_BASIS_TTI,
   FORTUNE_DST_NOTICE,
   FORTUNE_SUPPORTED_RANGE_NOTICE,
   FORTUNE_TIME_UNKNOWN_NOTICE,
-} from '@/features/fortune/constants/fortune-notice.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
 import {
   FORTUNE_SAJU_CALC_BASIS_DAY_HOUR,
   FORTUNE_SAJU_CALC_BASIS_NO_CORRECTION,
@@ -16,7 +13,9 @@ import {
   FORTUNE_SAJU_CALC_BASIS_STATEMENT,
   FORTUNE_SAJU_CALC_BASIS_ZI_START,
   FORTUNE_SAJU_TIME_UNKNOWN_NOTICE,
-} from '@/features/fortune/constants/fortune-saju-notice.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-saju-notice.constant';
+import type { JSX } from 'react';
+import { CollapsibleComponent } from '@/components/common/collapsible.component';
 
 // 제목 라벨. 운세 상수 파일에는 아직 없어 이 파일에 둔다(ui-ux-design.md "계산 기준")
 const FORTUNE_CALC_BASIS_TITLE = '계산 기준';

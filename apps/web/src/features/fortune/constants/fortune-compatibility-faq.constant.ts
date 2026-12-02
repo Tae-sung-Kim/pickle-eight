@@ -1,4 +1,4 @@
-import type { FortuneFaqItemType } from '@/features/fortune/types/fortune.type';
+import type { FortuneFaqItemType } from '@pickle-eight/core/fortune/types/fortune.type';
 
 /**
  * 궁합 페이지별 FAQ 초안(합니다체, 5개씩). CP-2 승인 전에는 화면에 연결하지 않는다.

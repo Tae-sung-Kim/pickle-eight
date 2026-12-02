@@ -1,5 +1,5 @@
-import { FORTUNE_COMPATIBILITY_ROUTES } from '@/features/fortune/constants/fortune-compatibility-route.constant';
-import type { FortuneCompatibilityShareKindType } from '@/features/fortune/types/fortune-compatibility.type';
+import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
+import type { FortuneCompatibilityShareKindType } from '@pickle-eight/core/fortune/types/fortune-compatibility.type';
 import type { ShareTargetType } from '@/types/share.type';
 
 /** 궁합 공유 문구와 대상. 값은 모두 고정 상수다(사용자 입력 없음). 합니다체 */

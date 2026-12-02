@@ -1,13 +1,12 @@
+import { FORTUNE_COMPATIBILITY_MENU_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-menu.constant';
+import { MENU_GROUP_NAME_ENUM } from '@pickle-eight/core/menu/menu.constant';
 import type { Metadata } from 'next';
-
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
 import { FaqComponent } from '@/components/common/faq.component';
 import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
-import { MENU_GROUP_NAME_ENUM } from '@/constants/menu.constant';
 import { FortuneCompatibilityHubComponent } from '@/features/fortune/compatibility-hub/components/root.component';
 import { FORTUNE_COMPATIBILITY_HUB_FAQ } from '@/features/fortune/constants/fortune-compatibility-faq.constant';
-import { FORTUNE_COMPATIBILITY_MENU_TEXTS } from '@/features/fortune/constants/fortune-compatibility-menu.constant';
 import { FORTUNE_COMPATIBILITY_HUB_SEO } from '@/features/fortune/constants/fortune-compatibility-seo.constant';
 import { FORTUNE_BREADCRUMB_GROUP } from '@/features/fortune/constants/fortune-seo.constant';
 import { FortuneCompatibilityDisclaimerComponent } from '@/features/fortune/shared/components/compatibility-disclaimer.component';

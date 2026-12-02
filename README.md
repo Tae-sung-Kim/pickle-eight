@@ -33,14 +33,14 @@
 - 데이터베이스: Supabase (Postgres)
 - 린트 / 포맷: Biome
 - E2E 테스트: Playwright (`pnpm e2e`, 모바일 smoke는 `pnpm e2e:mobile`)
-- 단위 테스트: Vitest (`pnpm test`, `unit/` 폴더)
+- 단위 테스트: Vitest (`pnpm test`, `apps/web/unit/` 폴더)
 - 코드리뷰: 푸시 전에 `/code-review`를 직접 실행한다. 커밋·푸시 훅으로 강제하지 않는다.
 
 ## 시작하기
 
 ```bash
 pnpm install
-cp .env.example .env.local   # 값 채우기
+cp apps/web/.env.example apps/web/.env.local   # 값 채우기
 pnpm dev
 ```
 
@@ -94,10 +94,10 @@ pnpm dev
 
 운세 기능의 음력 변환과 절기(입춘, 중기) 판정은 런타임에 외부 API를 부르지 않고 미리 만들어 둔 표를 씁니다.
 
-- 표 위치: 음력 표 `src/constants/lunar-table.constant.ts`, 절기 표 `src/features/fortune/constants/calendar/solar-term-table.constant.ts`
+- 표 위치: 음력 표 `packages/core/src/shared/constants/lunar-table.constant.ts`, 절기 표 `packages/core/src/fortune/constants/calendar/solar-term-table.constant.ts`
 - 출처: 한국천문연구원(KASI) 공공데이터포털 특일 정보(24절기)와 음양력 정보
 - 지원 범위: 출생일 1920-01-01 ~ 2028-12-31. 절기 표는 1920~2028년, 음력 표는 1919~2049년입니다. 2029년 이후 출생은 후속 작업 F-1(기한 2028-12-01)에서 다룹니다.
-- 다시 만드는 방법: `.env`에 `DATA_GO_KR_API_KEY`를 넣고 `node --env-file=.env scripts/fortune-calendar/generate.mjs`로 표를 만든 뒤 `node --env-file=.env scripts/fortune-calendar/verify.mjs`로 대조합니다. 키는 저장소에 적지 않습니다.
+- 다시 만드는 방법: `apps/web/.env`에 `DATA_GO_KR_API_KEY`를 넣고 `node --env-file=apps/web/.env scripts/fortune-calendar/generate.mjs`로 표를 만든 뒤 `node --env-file=.env scripts/fortune-calendar/verify.mjs`로 대조합니다. 키는 저장소에 적지 않습니다.
 - 검증 기록: [docs/fortune/calendar-verification.md](docs/fortune/calendar-verification.md)
 
 ## API
@@ -109,7 +109,7 @@ pnpm dev
 | `GET /api/lotto/export`         | CSV 내보내기 (`from`, `to` 선택, IP 기준 분당 제한) |
 | `GET /api/lotto/stats/hot-cold` | 핫/콜드 통계                                        |
 | `GET` / `POST /api/lotto/sync` | 크론 동기화 |
-| `GET /api-docs`, `GET /openapi.json` | Swagger UI와 OpenAPI 명세 (개발 환경 전용, 운영은 404). 명세 조각은 `src/features/api-docs/specs/*.openapi.json`에 추가 |
+| `GET /api-docs`, `GET /openapi.json` | Swagger UI와 OpenAPI 명세 (개발 환경 전용, 운영은 404). 명세 조각은 `apps/web/src/features/api-docs/specs/*.openapi.json`에 추가 |
 
 ## 배포
 

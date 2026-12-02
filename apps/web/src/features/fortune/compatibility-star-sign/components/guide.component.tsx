@@ -1,23 +1,22 @@
-import type { JSX } from 'react';
-
-import { CollapsibleComponent } from '@/components/common/collapsible.component';
-import { FORTUNE_COMPATIBILITY_GRADES } from '@/features/fortune/constants/fortune-compatibility-grade.constant';
+import { FORTUNE_COMPATIBILITY_GRADES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-grade.constant';
 import {
   FORTUNE_COMPATIBILITY_ELEMENT_RELATION_GUIDE,
   FORTUNE_COMPATIBILITY_GRADE_RULE_HEADING,
   FORTUNE_COMPATIBILITY_STAR_SIGN_GRADE_RULE_PARAGRAPHS,
   FORTUNE_COMPATIBILITY_STAR_SIGN_GUIDE,
   FORTUNE_COMPATIBILITY_TABLE_CAPTIONS,
-} from '@/features/fortune/constants/fortune-compatibility-guide.constant';
-import { FORTUNE_COMPATIBILITY_STAR_SIGN_INTRO } from '@/features/fortune/constants/fortune-compatibility-intro.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-guide.constant';
+import { FORTUNE_COMPATIBILITY_STAR_SIGN_INTRO } from '@pickle-eight/core/fortune/constants/fortune-compatibility-intro.constant';
 import {
   FORTUNE_COMPATIBILITY_ELEMENT_NAMES,
   FORTUNE_COMPATIBILITY_ELEMENT_RELATION_NAMES,
   FORTUNE_COMPATIBILITY_STAR_SIGN_ELEMENTS,
   FORTUNE_COMPATIBILITY_STAR_SIGN_GRADE_BY_RELATION,
-} from '@/features/fortune/constants/fortune-compatibility-star-sign.constant';
-import { FORTUNE_STAR_SIGNS } from '@/features/fortune/constants/fortune-star-sign.constant';
-import type { FortuneCompatibilityElementRelationKeyType } from '@/features/fortune/types/fortune-compatibility.type';
+} from '@pickle-eight/core/fortune/constants/fortune-compatibility-star-sign.constant';
+import { FORTUNE_STAR_SIGNS } from '@pickle-eight/core/fortune/constants/fortune-star-sign.constant';
+import type { FortuneCompatibilityElementRelationKeyType } from '@pickle-eight/core/fortune/types/fortune-compatibility.type';
+import type { JSX } from 'react';
+import { CollapsibleComponent } from '@/components/common/collapsible.component';
 
 // 표 머리글. 화면 구조 라벨이라 문단 상수가 아닌 이 파일에 둔다
 const TABLE_HEADERS = {

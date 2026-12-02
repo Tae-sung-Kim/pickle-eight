@@ -1,11 +1,11 @@
 import {
   FORTUNE_CONSENT_SCOPE_CONFIG,
   FORTUNE_CONSENT_STORAGE_MODE,
-} from '@/features/fortune/constants/fortune-consent.constant';
+} from '@pickle-eight/core/fortune/constants/fortune-consent.constant';
 import type {
   FortuneConsentScopeType,
   FortuneConsentStoredType,
-} from '@/features/fortune/types/fortune.type';
+} from '@pickle-eight/core/fortune/types/fortune.type';
 
 /**
  * 이용 동의는 sessionStorage 키 하나만 쓴다(design.md 6.3). 쿠키 동의 상태와 무관.
