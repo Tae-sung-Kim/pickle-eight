@@ -2,6 +2,7 @@
 
 import { CircleAlert } from 'lucide-react';
 import { type JSX, useEffect, useRef, useState } from 'react';
+import { takeRoulettePrefill } from '@/components/common/roulette-prefill-link.component';
 import { StatusComponent } from '@/components/common/status.component';
 import { ShareCardHostComponent } from '@/components/share/share-card-host.component';
 import { SharePanelComponent } from '@/components/share/share-panel.component';
@@ -17,6 +18,7 @@ import { LuckyDrawRevealModeComponent } from '../../shared/components/reveal-mod
 import { LuckyDrawShareOptionsComponent } from '../../shared/components/share-options.component';
 import { LuckyDrawToolNavComponent } from '../../shared/components/tool-nav.component';
 import { parseLuckyDrawLines } from '../../utils/lucky-draw-input.util';
+import { buildLuckyDrawRoulettePrefill } from '../../utils/lucky-draw-prefill.util';
 import {
   isLuckyDrawRandomAvailable,
   randomIntBelow,
@@ -40,6 +42,20 @@ export function LuckyDrawRouletteComponent(): JSX.Element {
   const [state, dispatch] = useLuckyDrawRoulette();
   const [isRandomAvailable, setIsRandomAvailable] = useState(true);
   const resultRef = useRef<HTMLDivElement>(null);
+  const tookPrefillRef = useRef(false);
+
+  // 뭐 먹지에서 넘어온 이름을 한 번만 읽는다(StrictMode 이중 실행 방어)
+  useEffect(() => {
+    if (tookPrefillRef.current) return;
+    tookPrefillRef.current = true;
+    const names = takeRoulettePrefill();
+    if (names) {
+      dispatch({
+        type: 'SET_TEXT',
+        text: buildLuckyDrawRoulettePrefill(names),
+      });
+    }
+  }, [dispatch]);
 
   useEffect(() => {
     setIsRandomAvailable(isLuckyDrawRandomAvailable());

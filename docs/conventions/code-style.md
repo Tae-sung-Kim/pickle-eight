@@ -12,13 +12,13 @@ import 방향은 한쪽이다: 공용(`components/common·ui·seo`, `hooks`, `li
 
 ## 모노레포 구성
 
-pnpm workspace다. 웹은 `apps/web`(`@pickle-eight/web`), 토스 앱은 `apps/toss`(`@pickle-eight/toss`), 둘이 함께 쓰는 순수 TS는 `packages/core`(`@pickle-eight/core`)다. 아래 `apps/web/src/` 경로는 웹 앱 안의 구조다.
+pnpm workspace다. 웹은 `apps/web`(`@pickle-eight/web`), `apps/toss`(`@pickle-eight/toss`)는 토스 앱을 하지 않기로 해서(2026-12-02) 지금은 골격만 있는 자리표시 앱이고, 나중에 다른 용도의 앱으로 대체해 쓴다. 웹과 다른 앱이 함께 쓰는 순수 TS는 `packages/core`(`@pickle-eight/core`)다. 아래 `apps/web/src/` 경로는 웹 앱 안의 구조다.
 
 - core에는 React·Next·브라우저 API·시크릿을 쓰지 않는다. 메뉴·운세·식사 데이터와 계산, 고지·금칙 문구, 날짜·음력·난수 유틸이 들어간다. 광고, SEO·공유·FAQ 상수, 컴포넌트, 훅, 서비스는 web에 남긴다.
 - core 안의 import 방향은 `shared` → `meal`·`fortune` → `menu`다. 기능끼리는 import하지 않는다.
 - import: web·toss·테스트에서는 `@pickle-eight/core/<영역>/<폴더>/<파일>`, core 안에서는 `#core/*`(`@/` 금지).
 - 위치: `packages/core/src/{shared,meal,fortune,menu}/`. 새 순수 로직은 쓰는 앱이 둘 이상일 때만 core에 둔다.
-- 앱별 노출 메뉴는 앱 설정 상수(`apps/toss/src/config/menu-exposure.constant.ts`)가 정하고, core의 `filterMenuByHrefs`로 거른다.
+- 웹 외 앱이 생기면 앱별 노출 메뉴는 그 앱의 설정 상수(현재 골격: `apps/toss/src/config/menu-exposure.constant.ts`)가 정하고, core의 `filterMenuByHrefs`로 거른다.
 
 ## 폴더 구조
 

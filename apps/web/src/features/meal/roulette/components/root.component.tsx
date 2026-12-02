@@ -244,7 +244,13 @@ export function MealRouletteComponent(): JSX.Element {
         ) : null}
         {resultMenu && !spinning ? (
           <div className="min-w-0 md:col-start-2 md:row-start-2">
-            <ResultNextLinksComponent from="/meal" />
+            <ResultNextLinksComponent
+              from="/meal"
+              roulettePrefill={[
+                resultMenu.name,
+                ...alternativeMenus.map((m) => m.name),
+              ]}
+            />
           </div>
         ) : null}
       </div>

@@ -97,7 +97,7 @@ pnpm dev
 - 표 위치: 음력 표 `packages/core/src/shared/constants/lunar-table.constant.ts`, 절기 표 `packages/core/src/fortune/constants/calendar/solar-term-table.constant.ts`
 - 출처: 한국천문연구원(KASI) 공공데이터포털 특일 정보(24절기)와 음양력 정보
 - 지원 범위: 출생일 1920-01-01 ~ 2028-12-31. 절기 표는 1920~2028년, 음력 표는 1919~2049년입니다. 2029년 이후 출생은 후속 작업 F-1(기한 2028-12-01)에서 다룹니다.
-- 다시 만드는 방법: `apps/web/.env`에 `DATA_GO_KR_API_KEY`를 넣고 `node --env-file=apps/web/.env scripts/fortune-calendar/generate.mjs`로 표를 만든 뒤 `node --env-file=.env scripts/fortune-calendar/verify.mjs`로 대조합니다. 키는 저장소에 적지 않습니다.
+- 다시 만드는 방법: `apps/web/.env`에 `DATA_GO_KR_API_KEY`를 넣고 `node --env-file=apps/web/.env scripts/fortune-calendar/generate.mjs`로 표를 만든 뒤 `node --env-file=apps/web/.env scripts/fortune-calendar/verify.mjs`로 대조합니다. 키는 저장소에 적지 않습니다.
 - 검증 기록: [docs/fortune/calendar-verification.md](docs/fortune/calendar-verification.md)
 
 ## API

@@ -2,12 +2,19 @@ import Link from 'next/link';
 import type { JSX } from 'react';
 
 import {
+  ROULETTE_PREFILL_TARGET,
+  RoulettePrefillLinkComponent,
+} from '@/components/common/roulette-prefill-link.component';
+import {
   MENU_LABEL_BY_HREF,
   RESULT_NEXT_LINK_SUFFIX,
   RESULT_NEXT_LINK_TARGETS,
   RESULT_NEXT_LINKS_TITLE,
   type ResultNextLinkFromType,
 } from '@/constants/result-next-links.constant';
+
+const LINK_CLASS =
+  'inline-flex min-h-11 items-center rounded-sm text-base font-medium break-keep text-primary underline underline-offset-4 hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none';
 
 /**
  * ResultNextLinksComponent
@@ -16,7 +23,12 @@ import {
  */
 export function ResultNextLinksComponent({
   from,
-}: Readonly<{ from: ResultNextLinkFromType }>): JSX.Element {
+  roulettePrefill,
+}: Readonly<{
+  from: ResultNextLinkFromType;
+  /** 있으면 돌림판 링크를 누를 때 이 이름들을 돌림판 입력란에 채운다 */
+  roulettePrefill?: readonly string[];
+}>): JSX.Element {
   return (
     <nav aria-label={RESULT_NEXT_LINKS_TITLE}>
       <p className="text-sm leading-6 break-keep text-muted-foreground">
@@ -25,13 +37,20 @@ export function ResultNextLinksComponent({
       <ul className="flex flex-wrap gap-x-6">
         {RESULT_NEXT_LINK_TARGETS[from].map((href) => (
           <li key={href}>
-            <Link
-              href={href}
-              className="inline-flex min-h-11 items-center rounded-sm text-base font-medium break-keep text-primary underline underline-offset-4 hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
-            >
-              {MENU_LABEL_BY_HREF.get(href)}
-              {RESULT_NEXT_LINK_SUFFIX}
-            </Link>
+            {roulettePrefill && href === ROULETTE_PREFILL_TARGET ? (
+              <RoulettePrefillLinkComponent
+                names={roulettePrefill}
+                className={LINK_CLASS}
+              >
+                {MENU_LABEL_BY_HREF.get(href)}
+                {RESULT_NEXT_LINK_SUFFIX}
+              </RoulettePrefillLinkComponent>
+            ) : (
+              <Link href={href} className={LINK_CLASS}>
+                {MENU_LABEL_BY_HREF.get(href)}
+                {RESULT_NEXT_LINK_SUFFIX}
+              </Link>
+            )}
           </li>
         ))}
       </ul>
