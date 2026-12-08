@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { DH_LOTTO_ENDPOINT } from '@/features/lotto/constants/lotto.constant';
 import { lottoRepository } from '@/features/lotto/services/lotto.repository';
+import { refreshHotColdStats } from '@/features/lotto/services/lotto-stats.service';
 import type {
   DhLottoApiResponseType,
   LottoDrawType,
@@ -73,6 +74,12 @@ async function syncForwardFromLatestStored(): Promise<{
     last = current;
     current += 1;
     await new Promise((r) => setTimeout(r, 100));
+  }
+  // 새 회차가 들어왔을 때 통계를 미리 만들어 둔다. 실패해도 동기화 결과는 유지한다
+  if (last !== null) {
+    await refreshHotColdStats(last).catch((e) =>
+      console.error('[lotto/sync] stats refresh failed', e)
+    );
   }
   return { upserted, lastProcessed: last };
 }

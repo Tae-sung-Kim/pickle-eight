@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto';
 import type {
   DhLottoApiResponseType,
   LottoDrawType,
@@ -5,6 +6,14 @@ import type {
 
 /** 한 번의 sync 호출이 처리할 최대 회차 수 */
 export const SYNC_MAX_RANGE = 200 as const;
+
+/** 비교 시간으로 값을 추측당하지 않도록 고정 시간 비교. 길이가 다르면 바로 false */
+function safeEqual(given: string | null, expected: string): boolean {
+  if (given === null) return false;
+  const a = Buffer.from(given);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
 
 /** 크론 인증. 비밀값이 없거나 틀리면 던진다(개발 환경 제외) */
 export function requireCronSecret(req: Request): void {
@@ -22,7 +31,7 @@ export function requireCronSecret(req: Request): void {
   const bearer = auth?.startsWith('Bearer ')
     ? auth.slice('Bearer '.length)
     : null;
-  if (headerSecret !== configured && bearer !== configured) {
+  if (!safeEqual(headerSecret, configured) && !safeEqual(bearer, configured)) {
     throw new Error('Unauthorized');
   }
 }

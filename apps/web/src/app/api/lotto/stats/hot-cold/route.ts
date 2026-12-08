@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 import { lottoRepository } from '@/features/lotto/services/lotto.repository';
-import { computeHotCold } from '@/features/lotto/utils/hot-cold.util';
-
-const STATS_KEY = 'hot-cold-latest' as const;
+import {
+  HOT_COLD_STATS_KEY,
+  refreshHotColdStats,
+} from '@/features/lotto/services/lotto-stats.service';
 
 export async function GET() {
   try {
@@ -15,7 +16,7 @@ export async function GET() {
     }
 
     // 새 회차가 저장되기 전까지는 통계가 바뀌지 않으므로 회차 번호로 캐시를 판단한다
-    const cached = await lottoRepository.getStats(STATS_KEY);
+    const cached = await lottoRepository.getStats(HOT_COLD_STATS_KEY);
     if (cached && cached.last_computed_draw_no >= latest) {
       return NextResponse.json(
         {
@@ -30,19 +31,17 @@ export async function GET() {
       );
     }
 
-    const all = await lottoRepository.getDrawsRange(1, latest);
-    const payload = computeHotCold(all, { from: 1, to: latest });
-
-    await lottoRepository.saveStats(STATS_KEY, payload, latest);
+    const payload = await refreshHotColdStats(latest);
 
     return NextResponse.json(
       { ok: true, data: payload, meta: { cached: false } },
       { status: 200, headers: { 'Cache-Control': 'public, s-maxage=600' } }
     );
   } catch (e) {
+    console.error('[lotto/hot-cold]', e);
     return NextResponse.json(
-      { ok: false, error: `internal/hot_cold_failed _${e}` },
-      { status: 500 }
+      { ok: false, error: 'server_error' },
+      { status: 500, headers: { 'Cache-Control': 'no-store' } }
     );
   }
 }

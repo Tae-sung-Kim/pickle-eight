@@ -217,7 +217,7 @@
           "ok": { "type": "boolean", "enum": [false] },
           "error": {
             "type": "string",
-            "example": "internal/hot_cold_failed _Error"
+            "example": "server_error"
           }
         }
       },
