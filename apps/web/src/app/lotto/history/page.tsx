@@ -7,7 +7,6 @@ import { LottoHistoryComponent } from '@/features/lotto/history/components/root.
 import {
   canonicalUrl,
   generateOgImageUrl,
-  getOgTag,
   jsonLdBreadcrumb,
   jsonLdWebSite,
 } from '@/lib/seo';
@@ -31,14 +30,7 @@ export const metadata: Metadata = {
       process.env.NEXT_PUBLIC_SITE_URL +
       `/${MENU_GROUP_NAME_ENUM.LOTTO}/history`,
     siteName: process.env.NEXT_PUBLIC_SITE_NAME,
-    images: [
-      generateOgImageUrl(
-        '로또 당첨 결과 히스토리 - 회차별 당첨번호 조회',
-        '회차별 로또 당첨번호와 보너스 번호, 1등 당첨 인원 등 기록을 범위로 조회하세요.',
-        '로또 당첨 결과 히스토리',
-        getOgTag({ label: '회차 기록' })
-      ),
-    ],
+    images: [generateOgImageUrl('/lotto/history', '로또 당첨 결과 히스토리')],
     locale: 'ko_KR',
     type: 'website',
   },
@@ -47,14 +39,7 @@ export const metadata: Metadata = {
     title: '로또 당첨 결과 히스토리 - 회차별 당첨번호 조회',
     description:
       '회차별 로또 당첨번호와 보너스 번호, 1등 당첨 인원 등 기록을 범위로 조회하세요.',
-    images: [
-      generateOgImageUrl(
-        '로또 당첨 결과 히스토리 - 회차별 당첨번호 조회',
-        '회차별 로또 당첨번호와 보너스 번호, 1등 당첨 인원 등 기록을 범위로 조회하세요.',
-        '로또 당첨 결과 히스토리',
-        getOgTag({ label: '회차 기록' })
-      ),
-    ],
+    images: [generateOgImageUrl('/lotto/history', '로또 당첨 결과 히스토리')],
   },
   alternates: {
     canonical:

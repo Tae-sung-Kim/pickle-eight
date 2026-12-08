@@ -78,7 +78,6 @@ const ALL_TEXTS: NamedTextType[] = collectTexts([
 /** 검색·공유에 노출되는 메타 문구 */
 const META_TEXTS: NamedTextType[] = collectTexts([
   ['seo', seoConstants],
-  ['menu-og-tags', menuConstants.FORTUNE_COMPATIBILITY_OG_TAGS],
   ['menu-item', MENU_COMPATIBILITY_ITEMS],
 ]);
 

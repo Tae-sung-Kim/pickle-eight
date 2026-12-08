@@ -14,7 +14,7 @@ export type DreamTopicSeoType = Readonly<{
   description: string;
   pathname: string;
   keywords: string[];
-  ogImage: { alt: string; tag: string };
+  ogImage: { alt: string };
 }>;
 
 export type DreamTopicJsonLdInputType = Readonly<{
@@ -42,7 +42,6 @@ export function buildDreamTopicSeo(topic: DreamTopicType): DreamTopicSeoType {
     keywords,
     ogImage: {
       alt: fillTemplate(t.ogImageAlt, topic),
-      tag: t.ogImageTag,
     },
   };
 }

@@ -1,4 +1,3 @@
-import { FORTUNE_COMPATIBILITY_OG_TAGS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-menu.constant';
 import { FORTUNE_NOSCRIPT_NOTICE } from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
 import { MENU_GROUP_NAME_ENUM } from '@pickle-eight/core/menu/menu.constant';
 import type { Metadata } from 'next';
@@ -22,6 +21,7 @@ import { FortuneCompatibilityInputNoticeComponent } from '@/features/fortune/sha
 import { FortuneCompatibilityResultNoticeComponent } from '@/features/fortune/shared/components/compatibility-result-notice.component';
 import { FortuneConsentResetComponent } from '@/features/fortune/shared/components/consent-reset.component';
 import { FortuneDetailNoticeComponent } from '@/features/fortune/shared/components/detail-notice.component';
+import { FortuneNewYearLinkComponent } from '@/features/fortune/shared/components/new-year-link.component';
 import {
   buildMetadata,
   canonicalUrl,
@@ -37,7 +37,6 @@ export const metadata: Metadata = buildMetadata({
   keywords: [...FORTUNE_COMPATIBILITY_TTI_SEO.keywords],
   ogImage: {
     alt: FORTUNE_COMPATIBILITY_TTI_SEO.ogImageAlt,
-    tag: FORTUNE_COMPATIBILITY_OG_TAGS.tti,
   },
 });
 
@@ -86,6 +85,7 @@ export default function FortuneCompatibilityTtiPage() {
         <div className="space-y-4">
           <FortuneCompatibilityResultNoticeComponent />
           <FortuneCompatibilityCrossLinkComponent current="tti" />
+          <FortuneNewYearLinkComponent variant="compatibility" />
         </div>
         <FortuneCompatibilityTtiGuideComponent />
         <FortuneCalcBasisComponent items={['tti', 'time-unknown']} />

@@ -22,6 +22,7 @@ import { FortuneCompatibilityLinkComponent } from '@/features/fortune/shared/com
 import { FortuneConsentResetComponent } from '@/features/fortune/shared/components/consent-reset.component';
 import { FortuneDetailNoticeComponent } from '@/features/fortune/shared/components/detail-notice.component';
 import { FortuneInputNoticeComponent } from '@/features/fortune/shared/components/input-notice.component';
+import { FortuneNewYearLinkComponent } from '@/features/fortune/shared/components/new-year-link.component';
 import { FortuneTodayLinkComponent } from '@/features/fortune/shared/components/today-link.component';
 import { FortuneStarSignGuideComponent } from '@/features/fortune/star-sign/components/guide.component';
 import { FortuneStarSignComponent } from '@/features/fortune/star-sign/components/root.component';
@@ -86,6 +87,7 @@ export default function FortuneStarSignPage() {
           <CrisisResultNoticeComponent text={FORTUNE_RESULT_DISCLAIMER_TEXT} />
           <FortuneTodayLinkComponent />
           <FortuneCompatibilityLinkComponent target="star-sign" />
+          <FortuneNewYearLinkComponent />
         </div>
         <FortuneStarSignGuideComponent />
         <FortuneCalcBasisComponent items={['star-sign', 'time-unknown']} />

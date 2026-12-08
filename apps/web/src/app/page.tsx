@@ -1,4 +1,9 @@
 import {
+  FORTUNE_NEW_YEAR_COMING_SOON,
+  FORTUNE_NEW_YEAR_MENU_TEXTS,
+} from '@pickle-eight/core/fortune/constants/fortune-new-year.constant';
+import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
+import {
   type MENU_GROUP_NAME_ENUM,
   MENU_LIST,
 } from '@pickle-eight/core/menu/menu.constant';
@@ -17,28 +22,15 @@ import { DailyLuckHomeSummaryComponent } from '@/features/daily-luck/home/compon
 import {
   buildMetadata,
   canonicalUrl,
-  generateOgImageUrl,
   jsonLdWebSite,
   SITE_NAME,
 } from '@/lib/seo';
 
-const baseMeta = buildMetadata({
+export const metadata: Metadata = buildMetadata({
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
   pathname: '/',
 });
-
-export const metadata: Metadata = {
-  ...baseMeta,
-  openGraph: {
-    ...baseMeta.openGraph,
-    images: [generateOgImageUrl(HOME_TITLE, HOME_DESCRIPTION, SITE_NAME)],
-  },
-  twitter: {
-    ...baseMeta.twitter,
-    images: [generateOgImageUrl(HOME_TITLE, HOME_DESCRIPTION, SITE_NAME)],
-  },
-};
 
 function isHomeGroup(group: string): group is MENU_GROUP_NAME_ENUM {
   return group in HOME_GROUP_DESCRIPTIONS;
@@ -76,6 +68,24 @@ export default function RootPage() {
       </div>
 
       <DailyLuckHomeSummaryComponent />
+
+      {/* 신년 시즌 진입점. 준비 중이면 숨긴다(메뉴·sitemap과 같은 기준) */}
+      {!FORTUNE_NEW_YEAR_COMING_SOON && (
+        <Link
+          href={FORTUNE_ROUTES.newYear}
+          className="mt-4 flex min-h-11 items-center justify-between gap-3 rounded-panel border border-menu-fortune/30 bg-menu-fortune/10 px-4 py-3 hover:border-menu-fortune focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
+        >
+          <span className="min-w-0 break-keep">
+            <span className="block text-base font-bold text-foreground">
+              {FORTUNE_NEW_YEAR_MENU_TEXTS.label}
+            </span>
+            <span className="mt-0.5 block text-sm text-foreground">
+              {FORTUNE_NEW_YEAR_MENU_TEXTS.description}
+            </span>
+          </span>
+          <ChevronRight className="size-5 shrink-0" aria-hidden="true" />
+        </Link>
+      )}
 
       {/* 메뉴가 추가되면 MENU_LIST 기준으로 자동 노출 */}
       <div className="mt-12">

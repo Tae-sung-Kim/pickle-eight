@@ -1,5 +1,14 @@
 import { FORTUNE_COMPATIBILITY_MENU_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-menu.constant';
 import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
+import {
+  CALENDAR_PATH,
+  CALENDAR_YEARS,
+} from '#core/fortune/constants/calendar-year.constant';
+import {
+  FORTUNE_NEW_YEAR_COMING_SOON,
+  FORTUNE_NEW_YEAR_MENU_TEXTS,
+} from '#core/fortune/constants/fortune-new-year.constant';
+import { FORTUNE_ROUTES } from '#core/fortune/constants/fortune-route.constant';
 import type { MenuGroupType } from '#core/menu/menu.type';
 
 export enum MENU_GROUP_NAME_ENUM {
@@ -51,6 +60,19 @@ export const MENU_LIST: MenuGroupType[] = [
         description: FORTUNE_COMPATIBILITY_MENU_TEXTS.description,
         example: FORTUNE_COMPATIBILITY_MENU_TEXTS.example,
       },
+      // 준비 중이면 메뉴에 넣지 않는다(sitemap·기존 화면 링크와 같은 기준)
+      ...(FORTUNE_NEW_YEAR_COMING_SOON
+        ? []
+        : [
+            {
+              href: FORTUNE_ROUTES.newYear,
+              label: FORTUNE_NEW_YEAR_MENU_TEXTS.label,
+              icon: 'PartyPopper',
+              colorClass: 'text-menu-fortune',
+              description: FORTUNE_NEW_YEAR_MENU_TEXTS.description,
+              example: FORTUNE_NEW_YEAR_MENU_TEXTS.example,
+            },
+          ]),
       {
         href: `/${MENU_GROUP_NAME_ENUM.FORTUNE}/saju`,
         label: '사주',
@@ -209,6 +231,14 @@ export const MENU_LIST: MenuGroupType[] = [
         colorClass: 'text-menu-no-son-days',
         description: '두 날짜 사이 일수와 N일 후·전 날짜·요일을 계산.',
         example: '예: 오늘부터 100일 뒤가 며칠인지 확인',
+      },
+      {
+        href: `${CALENDAR_PATH}/${CALENDAR_YEARS[0]}`,
+        label: '연도별 설날·입춘·윤달',
+        icon: 'CalendarCheck',
+        colorClass: 'text-menu-no-son-days',
+        description: '연도별 설날, 입춘 날짜와 윤달 유무, 24절기 시각을 확인.',
+        example: '예: 올해 설날이 몇 월 며칠인지 확인',
       },
     ],
   },

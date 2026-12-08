@@ -165,6 +165,12 @@ export const FORTUNE_SAJU_ALLOWED_TEXTS_METHOD_A: readonly string[] = [
   `${FORTUNE_SAJU_GLOSS}를 계산해 해석하는 방식과는 다릅니다.`,
 ];
 
+/** 신년운세 전용 추가 금지 표현. 기존 금지 목록과 함께 적용한다 */
+export const FORTUNE_NEW_YEAR_FORBIDDEN_TERMS: readonly string[] = [
+  '확률',
+  '사주',
+];
+
 /** 사주 페이지 전용 추가 금지 표현(설계 V10.2). 기존 금지 목록과 함께 적용한다 */
 export const FORTUNE_SAJU_PAGE_FORBIDDEN_TERMS: readonly string[] = [
   '정확한',

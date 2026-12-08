@@ -26,7 +26,6 @@ export const DREAM_TOPIC_SEO_TEMPLATE = {
   description:
     '{summary} 민간에서 전해 온 풀이와 요즘 생각해 볼 점을 함께 정리했습니다.',
   ogImageAlt: '{keywordName} 해몽 안내 이미지',
-  ogImageTag: '꿈 해몽',
 } as const;
 
 /** BreadcrumbList 2단계(꿈 해몽 그룹) */

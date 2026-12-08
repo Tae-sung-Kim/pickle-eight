@@ -6,7 +6,6 @@ import { TitleWrapperComponent } from '@/components/common/title-wrapper.compone
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { NO_SON_DAYS_MOVING } from '@/features/no-son-days/constants/no-son-days-moving.constant';
 import { NO_SON_DAYS_MOVING_PATH } from '@/features/no-son-days/constants/no-son-days-route.constant';
-import { NO_SON_DAYS_SEO } from '@/features/no-son-days/constants/no-son-days-seo.constant';
 import { NoSonDaysMovingComponent } from '@/features/no-son-days/moving/components/root.component';
 import { NoSonDaysBreadcrumbComponent } from '@/features/no-son-days/shared/components/breadcrumb.component';
 import { NoSonDaysDisclaimerNoticeComponent } from '@/features/no-son-days/shared/components/disclaimer-notice.component';
@@ -23,7 +22,7 @@ export const metadata: Metadata = buildMetadata({
   description: M.seo.description,
   pathname: NO_SON_DAYS_MOVING_PATH,
   keywords: [...M.seo.keywords],
-  ogImage: { alt: M.seo.ogAlt, tag: NO_SON_DAYS_SEO.ogTag },
+  ogImage: { alt: M.seo.ogAlt },
 });
 
 export default function NoSonDaysMovingPage() {

@@ -9,6 +9,7 @@ import {
   GLOBAL_KEYWORDS,
 } from '@/constants/seo-keywords.constant';
 import {
+  generateOgImageUrl,
   jsonLdOrganization,
   jsonLdWebSite,
   SITE_NAME,
@@ -22,6 +23,8 @@ import { Analytics } from '@vercel/analytics/next';
 import { CookieConsentComponent } from '@/components/consent/cookie-consent.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { AdFitSlotComponent } from '@/features/ad/components/adfit-slot.component';
+
+const OG_DEFAULT = generateOgImageUrl('/', '운빨연구소 대표 이미지');
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -50,9 +53,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     images: [
       {
-        url: `${SITE_URL}/og-image.svg`,
-        width: 1200,
-        height: 630,
+        ...OG_DEFAULT,
         alt: '운빨연구소 대표 이미지',
       },
     ],
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
       default: HOME_TITLE,
     },
     description: HOME_DESCRIPTION,
-    images: [`${SITE_URL}/og-image.svg`],
+    images: [OG_DEFAULT.url],
   },
   authors: [
     {

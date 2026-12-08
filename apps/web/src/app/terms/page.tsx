@@ -7,40 +7,15 @@ import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import {
   buildMetadata,
   canonicalUrl,
-  generateOgImageUrl,
   jsonLdBreadcrumb,
   jsonLdWebSite,
 } from '@/lib/seo';
 
-const baseMeta = buildMetadata({
+export const metadata: Metadata = buildMetadata({
   title: '이용약관',
   description: '서비스 이용 조건, 권리와 의무, 책임 제한 등 약관을 확인하세요.',
   pathname: '/terms',
 });
-
-export const metadata: Metadata = {
-  ...baseMeta,
-  openGraph: {
-    ...baseMeta.openGraph,
-    images: [
-      generateOgImageUrl(
-        `이용약관 - ${process.env.NEXT_PUBLIC_SITE_NAME as string}`,
-        '서비스 이용 조건, 권리와 의무, 책임 제한 등 약관을 확인하세요.',
-        '이용약관'
-      ),
-    ],
-  },
-  twitter: {
-    ...baseMeta.twitter,
-    images: [
-      generateOgImageUrl(
-        `이용약관 - ${process.env.NEXT_PUBLIC_SITE_NAME as string}`,
-        '서비스 이용 조건, 권리와 의무, 책임 제한 등 약관을 확인하세요.',
-        '이용약관'
-      ),
-    ],
-  },
-};
 
 export default function TermsPage() {
   const EFFECTIVE_DATE = '2026-11-30' as const;

@@ -1,8 +1,11 @@
+import { CALENDAR_YEARS } from '@pickle-eight/core/fortune/constants/calendar-year.constant';
 import { FORTUNE_COMPATIBILITY_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-compatibility-route.constant';
 import { MENU_LIST } from '@pickle-eight/core/menu/menu.constant';
 import type { MetadataRoute } from 'next';
+import { getCalendarYearPath } from '@/features/calendar/utils/calendar-view.util';
 import { DAILY_LUCK_PATH } from '@/features/daily-luck/constants/daily-luck.constant';
 import { getDreamTopicPaths } from '@/features/dream/utils/dream-topic.util';
+import { getFortuneNewYearPaths } from '@/features/fortune/utils/fortune-new-year-seo.util';
 import { getNoSonDaysYearPaths } from '@/features/no-son-days/utils/no-son-days-seo.util';
 import { SITE_URL } from '@/lib/seo';
 
@@ -29,6 +32,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 손 없는 날 연도 경로 24개 (허브는 메뉴 항목으로 포함됨)
   const noSonDaysYearRoutes: string[] = [...getNoSonDaysYearPaths()];
 
+  // 신년운세 지난 연도 허브와 상세 (준비 중이면 빈 목록, 최신 허브는 메뉴 항목으로 포함됨)
+  const newYearRoutes: string[] = [...getFortuneNewYearPaths()];
+
+  // 연도 달력 1차 연도 경로
+  const calendarRoutes: string[] = CALENDAR_YEARS.map(getCalendarYearPath);
+
   // 경로 중복 제거
   const allRoutes = Array.from(
     new Set([
@@ -37,6 +46,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...compatibilityRoutes,
       ...dreamTopicRoutes,
       ...noSonDaysYearRoutes,
+      ...newYearRoutes,
+      ...calendarRoutes,
     ])
   );
 

@@ -26,7 +26,6 @@ export const DAILY_LUCK_SEO = {
     '오늘의 운빨 카드',
   ],
   ogAlt: '오늘의 운빨 카드 소개 이미지',
-  ogTag: '오늘의 운빨 카드',
 } as const;
 
 /** 화면 문구. 모든 값은 copy 테스트 대상이다 */

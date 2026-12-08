@@ -22,6 +22,7 @@ import { FortuneCompatibilityLinkComponent } from '@/features/fortune/shared/com
 import { FortuneConsentResetComponent } from '@/features/fortune/shared/components/consent-reset.component';
 import { FortuneDetailNoticeComponent } from '@/features/fortune/shared/components/detail-notice.component';
 import { FortuneInputNoticeComponent } from '@/features/fortune/shared/components/input-notice.component';
+import { FortuneNewYearLinkComponent } from '@/features/fortune/shared/components/new-year-link.component';
 import { FortuneTodayLinkComponent } from '@/features/fortune/shared/components/today-link.component';
 import { FortuneTtiGuideComponent } from '@/features/fortune/tti/components/guide.component';
 import { FortuneTtiComponent } from '@/features/fortune/tti/components/root.component';
@@ -84,6 +85,7 @@ export default function FortuneTtiPage() {
           <CrisisResultNoticeComponent text={FORTUNE_RESULT_DISCLAIMER_TEXT} />
           <FortuneTodayLinkComponent />
           <FortuneCompatibilityLinkComponent target="tti" />
+          <FortuneNewYearLinkComponent />
         </div>
         <FortuneTtiGuideComponent />
         <FortuneCalcBasisComponent items={['tti', 'time-unknown']} />

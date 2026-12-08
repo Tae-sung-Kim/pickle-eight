@@ -23,7 +23,10 @@ export function FortuneShareComponent(
 ): JSX.Element | null {
   const card = buildFortuneShareCard(input);
   const { cardRef, controller } = useShare({
-    target: FORTUNE_SHARE_TARGETS[input.kind],
+    target: {
+      ...FORTUNE_SHARE_TARGETS[input.kind],
+      ...(input.pathname && { pathname: input.pathname }),
+    },
     cardKey: card ? toShareCardKey(card.body) : null,
     requiresPreview: false,
   });

@@ -5,7 +5,7 @@ import type { ShareTargetType } from '@/types/share.type';
 export const FORTUNE_SHARE_NOTICE =
   '재미로 보는 참고용 결과입니다. 실제 상황과 다를 수 있습니다.';
 
-export type FortuneShareKindType = 'today' | 'tti' | 'starSign';
+export type FortuneShareKindType = 'today' | 'tti' | 'starSign' | 'newYear';
 
 export const FORTUNE_SHARE_FEATURE_NAMES: Readonly<
   Record<FortuneShareKindType, string>
@@ -13,6 +13,7 @@ export const FORTUNE_SHARE_FEATURE_NAMES: Readonly<
   today: '오늘의 운세',
   tti: '띠별 운세',
   starSign: '별자리 운세',
+  newYear: '신년운세',
 };
 
 export const FORTUNE_SHARE_TARGETS: Readonly<
@@ -35,6 +36,12 @@ export const FORTUNE_SHARE_TARGETS: Readonly<
     title: FORTUNE_SHARE_FEATURE_NAMES.starSign,
     text: '별자리 운세를 재미로 봤어요.',
     fileName: 'share-fortune-star-sign.png',
+  },
+  newYear: {
+    pathname: FORTUNE_ROUTES.newYear,
+    title: FORTUNE_SHARE_FEATURE_NAMES.newYear,
+    text: '신년운세를 재미로 봤어요.',
+    fileName: 'share-fortune-new-year.png',
   },
 };
 

@@ -7,7 +7,7 @@
 Google, Naver에 이미 등록되어 있다. 새 페이지는 기존 SEO 구조를 그대로 따른다.
 
 - 메타데이터: 새 페이지는 `apps/web/src/lib/seo.ts`의 `buildMetadata()`로 title, description, canonical, OG를 만든다. 직접 객체를 만들지 않는다.
-  - OG 이미지는 `ogImage: { alt, tag? }`, 키워드는 `keywords`로 넘긴다. `tag`를 빼면 메뉴 라벨(`getOgTag`)을 쓴다.
+  - OG 이미지는 `ogImage: { alt }`, 키워드는 `keywords`로 넘긴다. og:image는 경로 접두사로 정한 그룹 PNG(`/og/<그룹>.png`)가 항상 들어가며, 새 경로는 `og-image.constant.ts`의 접두사 표에 등록한다.
   - `pathname`과 `canonicalUrl()`의 인자는 반드시 `/`로 시작한다. (`/lotto/check` O, `lotto/check` X)
   - 기존 로또 페이지 일부(check, history, analysis, simulator)는 metadata 객체를 직접 쓴다. og 제목·설명이 title과 달라서 옮기면 검색 노출 문구가 바뀐다. 그 페이지를 고칠 일이 생기면 사용자에게 묻고 바꾼다.
 - 구조화 데이터: `apps/web/src/components/seo/json-ld.component.tsx`와 `seo.ts`의 `jsonLdBreadcrumb`, `jsonLdFaq` 등을 쓴다.

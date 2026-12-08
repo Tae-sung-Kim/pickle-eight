@@ -8,7 +8,6 @@ import { LottoAnalysisComponent } from '@/features/lotto/analysis/components/roo
 import {
   canonicalUrl,
   generateOgImageUrl,
-  getOgTag,
   jsonLdBreadcrumb,
   jsonLdFaq,
   jsonLdWebSite,
@@ -27,30 +26,14 @@ export const metadata: Metadata = {
     siteName: process.env.NEXT_PUBLIC_SITE_NAME,
     locale: 'ko_KR',
     type: 'website',
-    images: [
-      generateOgImageUrl(
-        '로또 분석 - 당첨번호 통계·빈도·패턴 시각화 | ' +
-          (process.env.NEXT_PUBLIC_SITE_NAME as string),
-        '로또 당첨번호의 빈도·구간·홀짝·합계·연속수 등 핵심 지표를 시각화로 분석하세요. 참고용 통계이며 당첨을 보장하지 않습니다.',
-        '로또 분석',
-        getOgTag({ label: '로또 분석' })
-      ),
-    ],
+    images: [generateOgImageUrl('/lotto/analysis', '로또 분석')],
   },
   twitter: {
     card: 'summary_large_image',
     title: '로또 분석 - 당첨번호 통계·빈도·패턴 시각화',
     description:
       '로또 당첨번호 통계/패턴 분석. 빈도·구간·홀짝·합계·연속수 지표 제공. 참고용이며 당첨 보장 없음.',
-    images: [
-      generateOgImageUrl(
-        '로또 분석 - 당첨번호 통계·빈도·패턴 시각화 | ' +
-          (process.env.NEXT_PUBLIC_SITE_NAME as string),
-        '로또 당첨번호 통계/패턴 분석. 빈도·구간·홀짝·합계·연속수 지표 제공. 참고용이며 당첨 보장 없음.',
-        '로또 분석',
-        getOgTag({ label: '로또 분석' })
-      ),
-    ],
+    images: [generateOgImageUrl('/lotto/analysis', '로또 분석')],
   },
   alternates: {
     canonical: canonicalUrl(`/${MENU_GROUP_NAME_ENUM.LOTTO}/analysis`),

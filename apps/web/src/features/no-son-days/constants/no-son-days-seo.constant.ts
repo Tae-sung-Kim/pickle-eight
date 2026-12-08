@@ -15,7 +15,6 @@ export const NO_SON_DAYS_SEO = {
     ogAlt: '손 없는 날 달력',
     breadcrumbName: '손 없는 날 달력',
   },
-  ogTag: '손 없는 날',
   year: {
     title: (year: number) =>
       `${year}년 손 없는 날 달력 - ${year} 손없는날 월별 목록`,

@@ -6,7 +6,12 @@ import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import { LottoDrawCardComponent } from '@/features/lotto/draw/components/card.component';
 import { lottoRepository } from '@/features/lotto/services/lotto.repository';
 import type { LottoDrawType } from '@/features/lotto/types/lotto.type';
-import { canonicalUrl, jsonLdBreadcrumb, jsonLdWebSite } from '@/lib/seo';
+import {
+  canonicalUrl,
+  generateOgImageUrl,
+  jsonLdBreadcrumb,
+  jsonLdWebSite,
+} from '@/lib/seo';
 
 type Params = { draw: string };
 
@@ -34,6 +39,7 @@ export async function generateMetadata({
   const description = valid
     ? `${draw}회차 당첨 번호, 보너스 번호, 추첨일 및 간단 통계를 확인하세요.`
     : '요청하신 회차 값이 올바르지 않습니다.';
+  const ogImage = generateOgImageUrl(`/lotto/${draw}`, title);
   return {
     title,
     description,
@@ -46,13 +52,13 @@ export async function generateMetadata({
       url,
       title,
       description,
-      images: [{ url: '/og-image.svg' }],
+      images: [ogImage],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: ['/og-image.svg'],
+      images: [ogImage.url],
     },
     keywords: valid
       ? [

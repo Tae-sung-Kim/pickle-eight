@@ -1,4 +1,3 @@
-import { FORTUNE_COMPATIBILITY_MENU_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-compatibility-menu.constant';
 import { MENU_GROUP_NAME_ENUM } from '@pickle-eight/core/menu/menu.constant';
 import type { Metadata } from 'next';
 import { ContentWrapperComponent } from '@/components/common/content-wrapper.component';
@@ -26,7 +25,6 @@ export const metadata: Metadata = buildMetadata({
   keywords: [...FORTUNE_COMPATIBILITY_HUB_SEO.keywords],
   ogImage: {
     alt: FORTUNE_COMPATIBILITY_HUB_SEO.ogImageAlt,
-    tag: FORTUNE_COMPATIBILITY_MENU_TEXTS.label,
   },
 });
 

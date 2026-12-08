@@ -8,8 +8,6 @@ import { LottoGeneratorComponent } from '@/features/lotto/generator/components/r
 import {
   buildMetadata,
   canonicalUrl,
-  generateOgImageUrl,
-  getOgTag,
   jsonLdBreadcrumb,
   jsonLdFaq,
   jsonLdWebSite,
@@ -26,20 +24,9 @@ const baseMeta = buildMetadata({
   pathname: PATHNAME,
 });
 
-const ogImages = [
-  generateOgImageUrl(
-    TITLE,
-    DESCRIPTION,
-    '로또 번호 생성기',
-    getOgTag({ label: '번호 생성기' })
-  ),
-];
-
 export const metadata: Metadata = {
   ...baseMeta,
   keywords: ['로또', '번호 생성', '무작위', '제외번호', '패턴', '빈도', '조합'],
-  openGraph: { ...baseMeta.openGraph, images: ogImages },
-  twitter: { ...baseMeta.twitter, images: ogImages },
   alternates: { canonical: canonicalUrl(PATHNAME) },
 };
 

@@ -33,9 +33,3 @@ export const FORTUNE_COMPATIBILITY_PERSON_LABELS = {
   first: '첫 번째 사람',
   second: '두 번째 사람',
 } as const;
-
-/** OG 이미지 tag. 허브는 메뉴 라벨이 자동으로 쓰인다(design.md 5.6) */
-export const FORTUNE_COMPATIBILITY_OG_TAGS = {
-  tti: '띠 궁합',
-  starSign: '별자리 궁합',
-} as const;

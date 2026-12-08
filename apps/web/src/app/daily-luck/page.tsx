@@ -21,7 +21,7 @@ export const metadata: Metadata = buildMetadata({
   description: DAILY_LUCK_SEO.description,
   pathname: DAILY_LUCK_PATH,
   keywords: [...DAILY_LUCK_SEO.keywords],
-  ogImage: { alt: DAILY_LUCK_SEO.ogAlt, tag: DAILY_LUCK_SEO.ogTag },
+  ogImage: { alt: DAILY_LUCK_SEO.ogAlt },
 });
 
 export default function DailyLuckPage() {

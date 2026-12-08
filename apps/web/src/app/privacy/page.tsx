@@ -3,41 +3,16 @@ import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import {
   buildMetadata,
   canonicalUrl,
-  generateOgImageUrl,
   jsonLdBreadcrumb,
   jsonLdWebSite,
 } from '@/lib/seo';
 
-const baseMeta = buildMetadata({
+export const metadata: Metadata = buildMetadata({
   title: '개인정보처리방침',
   description:
     '이용자의 개인정보 보호 원칙과 수집·이용·보관·파기 정책을 안내합니다.',
   pathname: '/privacy',
 });
-
-export const metadata: Metadata = {
-  ...baseMeta,
-  openGraph: {
-    ...baseMeta.openGraph,
-    images: [
-      generateOgImageUrl(
-        `개인정보처리방침 - ${process.env.NEXT_PUBLIC_SITE_NAME as string}`,
-        '이용자의 개인정보 보호 원칙과 수집·이용·보관·파기 정책을 안내합니다.',
-        '개인정보처리방침'
-      ),
-    ],
-  },
-  twitter: {
-    ...baseMeta.twitter,
-    images: [
-      generateOgImageUrl(
-        `개인정보처리방침 - ${process.env.NEXT_PUBLIC_SITE_NAME as string}`,
-        '이용자의 개인정보 보호 원칙과 수집·이용·보관·파기 정책을 안내합니다.',
-        '개인정보처리방침'
-      ),
-    ],
-  },
-};
 
 export default function PrivacyPolicyPage() {
   const EFFECTIVE_DATE = '2026-11-30' as const;

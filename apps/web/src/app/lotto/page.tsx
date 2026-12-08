@@ -8,8 +8,6 @@ import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import {
   buildMetadata,
   canonicalUrl,
-  generateOgImageUrl,
-  getOgTag,
   jsonLdBreadcrumb,
   jsonLdWebSite,
 } from '@/lib/seo';
@@ -19,37 +17,11 @@ const TITLE = '로또 - 번호 생성 · 분석 · 당첨 확인';
 const DESCRIPTION =
   '로또 번호 생성, 당첨번호 확인, 회차별 기록, 통계 분석, 나의 번호 보관 등 로또 관련 기능을 모아봤어요.';
 
-const baseMeta = buildMetadata({
+export const metadata: Metadata = buildMetadata({
   title: TITLE,
   description: DESCRIPTION,
   pathname: PATHNAME,
 });
-
-export const metadata: Metadata = {
-  ...baseMeta,
-  openGraph: {
-    ...baseMeta.openGraph,
-    images: [
-      generateOgImageUrl(
-        `${TITLE} | ${process.env.NEXT_PUBLIC_SITE_NAME as string}`,
-        DESCRIPTION,
-        '로또',
-        getOgTag({ href: PATHNAME })
-      ),
-    ],
-  },
-  twitter: {
-    ...baseMeta.twitter,
-    images: [
-      generateOgImageUrl(
-        `${TITLE} | ${process.env.NEXT_PUBLIC_SITE_NAME as string}`,
-        DESCRIPTION,
-        '로또',
-        getOgTag({ href: PATHNAME })
-      ),
-    ],
-  },
-};
 
 export default function LottoPage() {
   const siteName = process.env.NEXT_PUBLIC_SITE_NAME || '운빨연구소';

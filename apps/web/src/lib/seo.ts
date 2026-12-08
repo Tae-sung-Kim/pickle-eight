@@ -3,8 +3,15 @@
  * Code style: English, explicit types, no any.
  */
 
-import { MENU_LIST } from '@pickle-eight/core/menu/menu.constant';
 import type { Metadata } from 'next';
+import {
+  OG_IMAGE_DEFAULT_GROUP,
+  OG_IMAGE_DIR,
+  OG_IMAGE_GROUPS,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
+  type OgImageGroupType,
+} from '@/constants/og-image.constant';
 
 /** Site base URL derived from env with trailing slash removed */
 export const SITE_URL: string = (
@@ -34,8 +41,8 @@ export function buildMetadata(input: {
   pathname: string;
   locale?: string;
   keywords?: string[];
-  /** OG 이미지를 만든다. alt는 이미지 대체 텍스트, tag는 생략하면 메뉴 라벨(getOgTag) */
-  ogImage?: { alt: string; tag?: string };
+  /** OG 이미지 대체 텍스트. 생략하면 title. 이미지는 경로 그룹 PNG */
+  ogImage?: { alt: string };
 }): Metadata {
   const {
     title,
@@ -46,16 +53,7 @@ export function buildMetadata(input: {
     ogImage,
   } = input;
   const url: string = canonicalUrl(pathname);
-  const images = ogImage
-    ? [
-        generateOgImageUrl(
-          title,
-          description,
-          ogImage.alt,
-          ogImage.tag ?? getOgTag({ href: pathname })
-        ),
-      ]
-    : undefined;
+  const images = [generateOgImageUrl(pathname, ogImage?.alt ?? title)];
   return {
     metadataBase: new URL(SITE_URL),
     // 사이트명은 루트 레이아웃의 title.template이 붙인다
@@ -75,13 +73,13 @@ export function buildMetadata(input: {
       description,
       siteName: SITE_NAME,
       locale,
-      ...(images && { images }),
+      images,
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      ...(images && { images }),
+      images,
     },
     robots: {
       index: true,
@@ -155,52 +153,28 @@ export function jsonLdFaq(
 }
 
 /**
- * Build Open Graph image descriptor used by Next.js Metadata images.
- * Appends title/subtitle (and optional tag) to `/api/og-image` URL.
- *
- * @param {string} title - Main title text.
- * @param {string} description - Subtitle text.
- * @param {string} alt - Alternative text for the image.
- * @param {string} [tag] - Optional short badge text to display.
- * @returns {{ url: string; width: number; height: number; alt: string }} Image descriptor.
+ * 경로 접두사로 OG 이미지 그룹을 찾는다. 표 순서대로 첫 일치, 없으면 null.
+ * 접두사와 같거나 "접두사/"로 시작하면 일치다.
  */
-export function generateOgImageUrl(
-  title: string,
-  description: string,
-  alt: string,
-  tag?: string
-): { url: string; width: number; height: number; alt: string } {
-  const params = new URLSearchParams({ title, subtitle: description });
-  if (tag) params.set('tag', tag);
-  return {
-    url: `${SITE_URL}/api/og-image?${params}`,
-    width: 1200,
-    height: 630,
-    alt,
-  };
+export function getOgImageGroup(pathname: string): OgImageGroupType | null {
+  const path = pathname.split(/[?#]/)[0];
+  return (
+    OG_IMAGE_GROUPS.find((g) =>
+      g.prefixes.some((p) => path === p || path.startsWith(`${p}/`))
+    ) ?? null
+  );
 }
 
-type OgTagParams = Readonly<{
-  href?: string;
-  label?: string;
-}>;
-
-/**
- * Return a concise tag for OG image pill.
- */
-export function getOgTag(params: OgTagParams = {}): string {
-  const href: string | undefined = params.href;
-  const label: string | undefined = params.label;
-  if (href) {
-    // group match
-    const group = MENU_LIST.find((g) => g.href === href);
-    if (group) return group.label;
-    // item match
-    for (const g of MENU_LIST) {
-      const item = g.items.find((it) => it.href === href);
-      if (item) return item.label;
-    }
-  }
-  if (label) return label;
-  return process.env.NEXT_PUBLIC_SITE_NAME ?? '운빨연구소';
+/** 경로의 그룹 PNG 주소. 미등록 경로는 default PNG */
+export function generateOgImageUrl(
+  pathname: string,
+  alt: string
+): { url: string; width: number; height: number; alt: string } {
+  const group = getOgImageGroup(pathname) ?? OG_IMAGE_DEFAULT_GROUP;
+  return {
+    url: `${SITE_URL}${OG_IMAGE_DIR}/${group.key}.png`,
+    width: OG_IMAGE_WIDTH,
+    height: OG_IMAGE_HEIGHT,
+    alt,
+  };
 }

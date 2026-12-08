@@ -41,6 +41,7 @@ const EXPECTED_ITEM_HREFS: Record<string, readonly string[]> = {
     '/fortune/tti',
     '/fortune/star-sign',
     '/fortune/compatibility',
+    '/fortune/new-year',
     '/fortune/saju',
   ],
   meal: ['/meal'],
@@ -59,6 +60,7 @@ const EXPECTED_ITEM_HREFS: Record<string, readonly string[]> = {
     '/tti-calculator',
     '/star-sign-calculator',
     '/date-calculator',
+    '/calendar/2027',
   ],
   lotto: [
     '/lotto/generator',

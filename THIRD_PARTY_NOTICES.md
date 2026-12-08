@@ -61,4 +61,5 @@ Notes:
 
 - Apache-2.0 packages: class-variance-authority (client bundle), TypeScript and Playwright (development only).
 - Pretendard is used unmodified under SIL OFL 1.1, which permits commercial use. The font may not be sold by itself.
+- Pretendard is also rendered into the fixed OG image PNG files in `apps/web/public/og/` (text only; the font file is not distributed).
 - This project does not embed or redistribute ad network SDKs; they are loaded from vendor CDNs at runtime subject to vendor terms.

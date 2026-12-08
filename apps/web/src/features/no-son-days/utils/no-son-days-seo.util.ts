@@ -8,7 +8,7 @@ export type NoSonDaysSeoType = Readonly<{
   description: string;
   pathname: string;
   keywords: readonly string[];
-  ogImage: Readonly<{ alt: string; tag: string }>;
+  ogImage: Readonly<{ alt: string }>;
 }>;
 
 /** '/no-son-days/2027' */
@@ -28,7 +28,7 @@ export function buildNoSonDaysYearSeo(year: number): NoSonDaysSeoType {
     description: seo.description(year),
     pathname: getNoSonDaysYearPath(year),
     keywords: seo.keywords(year),
-    ogImage: { alt: seo.ogAlt(year), tag: NO_SON_DAYS_SEO.ogTag },
+    ogImage: { alt: seo.ogAlt(year) },
   };
 }
 

@@ -1,3 +1,4 @@
+import { FORTUNE_NEW_YEAR_FORBIDDEN_TERMS } from '@pickle-eight/core/fortune/constants/fortune-copy-rule.constant';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import { SHARE_CARD_LIST_LIMITS } from '@/constants/share.constant';
 import * as fortuneShare from '@/features/fortune/constants/fortune-share.constant';
@@ -14,8 +15,27 @@ const LOTTO_FORBIDDEN = /당첨\s*보장|필승|확률\s*(상승|높)|대박|1�
 describe('AC-5: 운세 카드', () => {
   it('입력 타입에 생년월일·날짜 키가 없다', () => {
     expectTypeOf<keyof FortuneShareInputType>().toEqualTypeOf<
-      'kind' | 'name' | 'summary' | 'lucky'
+      'kind' | 'name' | 'pathname' | 'summary' | 'lucky'
     >();
+  });
+  it('신년 카드 주소는 입력한 상세 경로이고 문구에 금지어가 없다', () => {
+    const detail = '/fortune/new-year/2027/tti/goat';
+    const card = buildFortuneShareCard({
+      kind: 'newYear',
+      name: '2027년 양띠',
+      pathname: detail,
+      summary: '차분하게 한 해를 시작해 보세요.',
+      lucky: null,
+    });
+    expect(card?.frame.pathname).toBe(detail);
+    expect(card?.frame.featureName).toBe('신년운세');
+    const texts = [
+      fortuneShare.FORTUNE_SHARE_FEATURE_NAMES.newYear,
+      fortuneShare.FORTUNE_SHARE_TARGETS.newYear.text,
+    ];
+    for (const t of texts)
+      for (const w of FORTUNE_NEW_YEAR_FORBIDDEN_TERMS)
+        expect(t.includes(w), `${t}: ${w}`).toBe(false);
   });
   it('결과가 없으면 null, 있으면 이름·요약·행운 요소·고지·주소만', () => {
     expect(buildFortuneShareCard(null)).toBeNull();

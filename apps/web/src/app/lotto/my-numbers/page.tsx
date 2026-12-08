@@ -8,8 +8,6 @@ import { MyNumbersComponent } from '@/features/lotto/my-numbers/components/my-nu
 import {
   buildMetadata,
   canonicalUrl,
-  generateOgImageUrl,
-  getOgTag,
   jsonLdBreadcrumb,
   jsonLdFaq,
   jsonLdWebSite,
@@ -17,38 +15,12 @@ import {
 
 const PATHNAME = `/${MENU_GROUP_NAME_ENUM.LOTTO}/my-numbers`;
 
-const baseMeta = buildMetadata({
+export const metadata: Metadata = buildMetadata({
   title: '나의 번호 보관함 - 저장 번호 자동 당첨 체크',
   description:
     '마음에 드는 로또 번호를 저장하면 저장 이후 추첨되는 회차와 자동으로 비교해 회차별 등수를 보여줍니다. 저장한 번호는 이 브라우저에만 보관되며, 참고용 기능이라 당첨을 보장하지 않습니다.',
   pathname: PATHNAME,
 });
-
-export const metadata: Metadata = {
-  ...baseMeta,
-  openGraph: {
-    ...baseMeta.openGraph,
-    images: [
-      generateOgImageUrl(
-        `나의 번호 보관함 | ${process.env.NEXT_PUBLIC_SITE_NAME as string}`,
-        '저장한 번호를 최근 회차와 자동으로 비교해 등수를 확인하세요.',
-        '나의 번호',
-        getOgTag({ href: PATHNAME })
-      ),
-    ],
-  },
-  twitter: {
-    ...baseMeta.twitter,
-    images: [
-      generateOgImageUrl(
-        `나의 번호 보관함 | ${process.env.NEXT_PUBLIC_SITE_NAME as string}`,
-        '저장한 번호를 최근 회차와 자동으로 비교해 등수를 확인하세요.',
-        '나의 번호',
-        getOgTag({ href: PATHNAME })
-      ),
-    ],
-  },
-};
 
 const FAQ_ITEMS = [
   {

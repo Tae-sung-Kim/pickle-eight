@@ -14,6 +14,14 @@ const FORTUNE = '/fortune';
  */
 export const RESULT_NEXT_LINK_TARGETS = {
   [`${FORTUNE}/saju`]: [`${FORTUNE}/today`, `${FORTUNE}/tti`],
+  [`${FORTUNE}/new-year/[year]/tti/[slug]`]: [
+    `${FORTUNE}/tti`,
+    `${FORTUNE}/compatibility`,
+  ],
+  [`${FORTUNE}/new-year/[year]/star-sign/[slug]`]: [
+    `${FORTUNE}/star-sign`,
+    `${FORTUNE}/compatibility`,
+  ],
   [`${TAROT}/daily`]: [`${TAROT}/three-card`, `${FORTUNE}/today`],
   [`${TAROT}/three-card`]: [`${TAROT}/daily`, '/dream'],
   '/dream/[slug]': ['/dream', `${TAROT}/daily`],

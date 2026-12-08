@@ -11,6 +11,8 @@ import type { ShareCardFrameType } from '@/types/share.type';
 export type FortuneShareInputType = Readonly<{
   kind: FortuneShareKindType;
   name?: string;
+  /** 상세 경로처럼 kind 기본 경로와 다를 때만. 검사는 buildShareUrl */
+  pathname?: string;
   summary: string;
   lucky: Pick<FortuneLuckyType, 'color' | 'direction' | 'numbers'> | null;
 }>;
@@ -39,7 +41,7 @@ export function buildFortuneShareCard(
   return {
     frame: {
       featureName: FORTUNE_SHARE_FEATURE_NAMES[input.kind],
-      pathname: FORTUNE_SHARE_TARGETS[input.kind].pathname,
+      pathname: input.pathname ?? FORTUNE_SHARE_TARGETS[input.kind].pathname,
       notice: FORTUNE_SHARE_NOTICE,
       accent: 'fortune',
     },
