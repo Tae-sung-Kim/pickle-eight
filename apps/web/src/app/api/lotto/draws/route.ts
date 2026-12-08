@@ -7,6 +7,10 @@ import {
 } from '@/features/lotto/constants/lotto.constant';
 import { lottoRepository } from '@/features/lotto/services/lotto.repository';
 import type { LottoDrawType } from '@/features/lotto/types/lotto.type';
+import {
+  clampToLatest,
+  parseDrawRange,
+} from '@/features/lotto/utils/lotto-sync.util';
 import { createRateLimiter } from '@/lib/rate-limit';
 
 const checkRate = createRateLimiter(
@@ -42,25 +46,22 @@ function parseQuery(url: string): GetQuery | { error: string; status: number } {
   }
 
   if (fromParam && toParam) {
-    const from = Number(fromParam);
-    const to = Number(toParam);
-    if (
-      !Number.isInteger(from) ||
-      !Number.isInteger(to) ||
-      from <= 0 ||
-      to < from
-    ) {
-      return { error: 'Invalid from/to', status: 400 };
-    }
-    // Allow up to LOTTO_MAX_HISTORY_RANGE difference (inclusive upper bound)
-    const diff = to - from; // e.g., 400..900 => 500
-    if (diff > LOTTO_MAX_HISTORY_RANGE) {
+    // to-from이 LOTTO_MAX_HISTORY_RANGE 이하면 허용(예: 400..900 => 500)
+    const range = parseDrawRange(
+      fromParam,
+      toParam,
+      LOTTO_MAX_HISTORY_RANGE + 1
+    );
+    if (!range.ok) {
       return {
-        error: `Range too large. Max ${LOTTO_MAX_HISTORY_RANGE}`,
+        error:
+          range.reason === 'too_large'
+            ? `Range too large. Max ${LOTTO_MAX_HISTORY_RANGE}`
+            : 'Invalid from/to',
         status: 400,
       };
     }
-    return { kind: 'range', from, to };
+    return { kind: 'range', from: range.from, to: range.to };
   }
 
   return { error: 'Provide drwNo or from/to or latest', status: 400 };
@@ -115,14 +116,11 @@ async function handleSingle(drwNo: number): Promise<NextResponse> {
 async function handleRange(from: number, to: number): Promise<NextResponse> {
   // Clamp upper bound to latest stored draw
   const latest = (await lottoRepository.getLatestDrawNumber()) ?? 0;
-  const safeTo = Math.min(to, latest);
-  const safeFrom = Math.max(1, Math.min(from, safeTo));
-
-  const results: LottoDrawType[] = await lottoRepository.getDrawsRange(
-    safeFrom,
-    safeTo
-  );
-  const requestedCount = safeTo - safeFrom + 1;
+  const clamped = clampToLatest(from, to, latest);
+  const results: LottoDrawType[] = clamped
+    ? await lottoRepository.getDrawsRange(clamped.from, clamped.to)
+    : [];
+  const requestedCount = clamped ? clamped.to - clamped.from + 1 : 0;
   const partial = results.length !== requestedCount;
   return NextResponse.json(
     {

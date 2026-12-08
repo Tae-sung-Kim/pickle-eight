@@ -75,3 +75,36 @@ export function mapToLottoDraw(
     totalSalesAmount: raw.rlvtEpsdSumNtslAmt,
   };
 }
+
+export type DrawRangeResultType =
+  | { readonly ok: true; readonly from: number; readonly to: number }
+  | { readonly ok: false; readonly reason: 'invalid' | 'too_large' };
+
+/** from/to 문자열을 회차 범위로 바꾼다. maxSpan은 한 번에 허용할 회차 수(양 끝 포함) */
+export function parseDrawRange(
+  fromRaw: string,
+  toRaw: string,
+  maxSpan: number
+): DrawRangeResultType {
+  const from = Number(fromRaw);
+  const to = Number(toRaw);
+  if (
+    !Number.isInteger(from) ||
+    !Number.isInteger(to) ||
+    from <= 0 ||
+    to < from
+  )
+    return { ok: false, reason: 'invalid' };
+  if (to - from + 1 > maxSpan) return { ok: false, reason: 'too_large' };
+  return { ok: true, from, to };
+}
+
+/** 저장된 최신 회차 안으로 범위를 줄인다. 겹치는 회차가 없으면 null */
+export function clampToLatest(
+  from: number,
+  to: number,
+  latest: number
+): { from: number; to: number } | null {
+  if (from > latest) return null;
+  return { from, to: Math.min(to, latest) };
+}

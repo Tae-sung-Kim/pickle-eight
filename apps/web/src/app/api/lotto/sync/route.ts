@@ -7,6 +7,7 @@ import type {
 } from '@/features/lotto/types/lotto.type';
 import {
   mapToLottoDraw,
+  parseDrawRange,
   requireCronSecret,
   SYNC_MAX_RANGE,
 } from '@/features/lotto/utils/lotto-sync.util';
@@ -64,7 +65,7 @@ async function syncForwardFromLatestStored(): Promise<{
   let current = latestStored + 1;
   let upserted = 0;
   let last: number | null = null;
-  for (;;) {
+  while (upserted < SYNC_MAX_RANGE) {
     const item = await fetchDhDraw(current);
     if (!item) break;
     await lottoRepository.upsertDraw(item);
@@ -86,17 +87,10 @@ export async function POST(request: Request) {
     const forwardParam = searchParams.get('forward');
 
     if (fromParam && toParam) {
-      const from = Number(fromParam);
-      const to = Number(toParam);
-      if (
-        !Number.isInteger(from) ||
-        !Number.isInteger(to) ||
-        from <= 0 ||
-        to < from ||
-        to - from > SYNC_MAX_RANGE
-      )
+      const range = parseDrawRange(fromParam, toParam, SYNC_MAX_RANGE + 1);
+      if (!range.ok)
         return NextResponse.json({ error: 'Invalid from/to' }, { status: 400 });
-      const res = await syncRange(from, to);
+      const res = await syncRange(range.from, range.to);
       return NextResponse.json({ mode: 'range', ...res });
     }
 

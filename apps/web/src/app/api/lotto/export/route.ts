@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { lottoRepository } from '@/features/lotto/services/lotto.repository';
 import type { LottoDrawType } from '@/features/lotto/types/lotto.type';
+import { parseDrawRange } from '@/features/lotto/utils/lotto-sync.util';
 import { createRateLimiter } from '@/lib/rate-limit';
 
 const RATE_LIMIT_WINDOW_MS = 60_000 as const; // 1 minute
@@ -66,16 +67,16 @@ export async function GET(request: Request) {
     let from: number;
     let to: number;
     if (fromParam && toParam) {
-      from = Number(fromParam);
-      to = Number(toParam);
-      if (
-        !Number.isInteger(from) ||
-        !Number.isInteger(to) ||
-        from <= 0 ||
-        to < from
-      ) {
-        return new NextResponse('Invalid from/to', { status: 400 });
+      const range = parseDrawRange(fromParam, toParam, MAX_RANGE);
+      if (!range.ok) {
+        return new NextResponse(
+          range.reason === 'too_large'
+            ? `Range too large. Max ${MAX_RANGE}`
+            : 'Invalid from/to',
+          { status: 400 }
+        );
       }
+      ({ from, to } = range);
     } else {
       from = 1;
       to = latest;

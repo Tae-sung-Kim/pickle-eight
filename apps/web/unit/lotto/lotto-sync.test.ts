@@ -1,9 +1,45 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { DhLottoApiResponseType } from '@/features/lotto/types/lotto.type';
 import {
+  clampToLatest,
   mapToLottoDraw,
+  parseDrawRange,
   requireCronSecret,
 } from '@/features/lotto/utils/lotto-sync.util';
+
+describe('parseDrawRange', () => {
+  test('정상 범위와 상한 경계(회차 수 기준)', () => {
+    expect(parseDrawRange('1', '501', 501)).toEqual({
+      ok: true,
+      from: 1,
+      to: 501,
+    });
+    expect(parseDrawRange('1', '502', 501)).toEqual({
+      ok: false,
+      reason: 'too_large',
+    });
+  });
+
+  test.each([
+    ['0', '5'],
+    ['5', '4'],
+    ['1.5', '3'],
+    ['a', '3'],
+  ])('잘못된 값 %s~%s은 invalid', (f, t) => {
+    expect(parseDrawRange(f, t, 100)).toEqual({
+      ok: false,
+      reason: 'invalid',
+    });
+  });
+});
+
+describe('clampToLatest', () => {
+  test('최신 회차 안으로 줄이고, 겹치지 않으면 null', () => {
+    expect(clampToLatest(1100, 1200, 1150)).toEqual({ from: 1100, to: 1150 });
+    expect(clampToLatest(2000, 2100, 1150)).toBeNull();
+    expect(clampToLatest(1, 5, 0)).toBeNull();
+  });
+});
 
 type RawType = DhLottoApiResponseType['data']['list'][0];
 
