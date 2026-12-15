@@ -11,6 +11,8 @@ interface PageHeaderProps {
   description?: string;
   breadcrumbs?: BreadcrumbItem[];
   className?: string;
+  /** 같은 페이지에 본문 h1이 따로 있으면 'p'로 낮춘다 */
+  headingAs?: 'h1' | 'p';
 }
 
 export function PageHeaderComponent({
@@ -18,6 +20,7 @@ export function PageHeaderComponent({
   description,
   breadcrumbs = [],
   className,
+  headingAs: Heading = 'h1',
 }: PageHeaderProps) {
   return (
     <div className={cn('w-full border-b border-border', className)}>
@@ -44,7 +47,9 @@ export function PageHeaderComponent({
             ))}
           </nav>
         )}
-        <h1 className="text-3xl font-extrabold md:text-4xl">{title}</h1>
+        <Heading className="text-3xl font-extrabold md:text-4xl">
+          {title}
+        </Heading>
         {description && (
           <p className="mt-3 max-w-3xl text-sm md:text-base leading-relaxed text-muted-foreground">
             {description}

@@ -29,7 +29,7 @@ async function openLotto(page: Page, path: string) {
 
 const footerNotice = (page: Page) =>
   page
-    .locator('footer')
+    .locator('footer:visible')
     .filter({ hasText: '비공식 서비스' })
     .getByText('당첨을 보장하지 않습니다');
 
@@ -234,7 +234,7 @@ test('고지·FAQ: 하단 고지 필수 문구, 헤더 설명 없음, FAQ는 성
       .toBeVisible();
 
     await expect
-      .soft(page.getByRole('heading', { name: '로또 분석실' }))
+      .soft(page.getByText('로또 분석실', { exact: true }).first())
       .toBeVisible();
     await expect
       .soft(page.getByText('로또의 모든 것을 만나보세요'))

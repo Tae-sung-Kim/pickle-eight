@@ -53,8 +53,20 @@ export const TAROT_THREE_CARD_SEO: TarotPageSeoType = {
   ogImageAlt: '3장 타로 과거 현재 미래 카드 뽑기',
 };
 
-/** BreadcrumbList 2단계(타로 그룹). 그룹 href가 /tarot/daily 라 오늘의 타로에서는 2·3단계 URL이 같다 */
+export const TAROT_HUB_SEO: TarotPageSeoType = {
+  heading: '타로',
+  headerDescription:
+    '카드 한 장 또는 세 장으로 오늘의 흐름과 고민을 가볍게 살펴봅니다.',
+  title: '무료 타로 - 오늘의 타로 · 3장 타로(과거·현재·미래)',
+  description:
+    '로그인 없이 타로 카드 한 장으로 오늘의 흐름을 보거나, 세 장으로 과거·현재·미래의 이야기를 읽어 고민을 정리할 수 있습니다. 오락·참고용 콘텐츠입니다.',
+  pathname: '/tarot',
+  keywords: ['무료 타로', '오늘의 타로', '3장 타로', '타로 카드 뽑기'],
+  ogImageAlt: '무료 타로 카드 뽑기',
+};
+
+/** BreadcrumbList 2단계(타로 그룹 허브) */
 export const TAROT_BREADCRUMB_GROUP = {
   name: '타로',
-  pathname: '/tarot/daily',
+  pathname: '/tarot',
 } as const;

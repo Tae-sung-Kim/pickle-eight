@@ -103,7 +103,7 @@ export const MENU_LIST: MenuGroupType[] = [
   {
     group: MENU_GROUP_NAME_ENUM.TAROT,
     label: '타로',
-    href: `/${MENU_GROUP_NAME_ENUM.TAROT}/daily`,
+    href: `/${MENU_GROUP_NAME_ENUM.TAROT}`,
     items: [
       {
         href: `/${MENU_GROUP_NAME_ENUM.TAROT}/daily`,

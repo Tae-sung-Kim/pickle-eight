@@ -4,6 +4,7 @@ import {
 } from '@pickle-eight/core/menu/menu.constant';
 import type { Metadata } from 'next';
 import { MenuListComponent } from '@/components/common/menu-list.component';
+import { TitleWrapperComponent } from '@/components/common/title-wrapper.component';
 import { JsonLdComponent } from '@/components/seo/json-ld.component';
 import {
   buildMetadata,
@@ -48,6 +49,11 @@ export default function LottoPage() {
             description: it.description,
           })),
         }}
+      />
+      <TitleWrapperComponent
+        type="lotto"
+        title="로또 분석실"
+        description={DESCRIPTION}
       />
       <MenuListComponent items={items} />
     </section>

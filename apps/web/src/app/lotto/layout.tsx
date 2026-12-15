@@ -14,6 +14,7 @@ export default function LottoLayout({
     <>
       <PageHeaderComponent
         title="로또 분석실"
+        headingAs="p"
         breadcrumbs={[{ label: '로또 분석실' }]}
       />
       <AgeGateProvider>

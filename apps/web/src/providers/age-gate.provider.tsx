@@ -31,7 +31,7 @@ function markVerified(): void {
 
 /**
  * 로또 영역 전용 성인 확인 게이트. 로또 layout 안에서만 사용한다.
- * 확인 전에는 children을 렌더링하지 않고, 닫기/X/dim/Esc는 모두 홈으로 보낸다.
+ * 확인 전에는 children을 흐리게 가리고 조작을 막으며, 닫기/X/dim/Esc는 모두 홈으로 보낸다.
  */
 export function AgeGateProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -55,7 +55,10 @@ export function AgeGateProvider({ children }: { children: ReactNode }) {
 
   return (
     <>
-      {verified ? children : null}
+      {/* 크롤러가 본문을 읽도록 항상 렌더링하고, 확인 전에는 흐리게 + 조작 불가로 가린다 */}
+      <div inert={!verified} className={verified ? undefined : 'blur-md'}>
+        {children}
+      </div>
       <AgeGateDialogComponent
         open={ready && !verified}
         onConfirm={handleConfirm}
