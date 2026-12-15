@@ -85,6 +85,21 @@ export function mapToLottoDraw(
   };
 }
 
+/** 저장해도 되는 회차인지: 번호 6개가 서로 다른 1~45, 보너스 1~45, 날짜 형식 */
+export function isValidLottoDraw(draw: LottoDrawType): boolean {
+  const inRange = (n: number) => Number.isInteger(n) && n >= 1 && n <= 45;
+  return (
+    Number.isInteger(draw.drawNumber) &&
+    draw.drawNumber > 0 &&
+    /^\d{4}-\d{2}-\d{2}$/.test(draw.drawDate) &&
+    draw.numbers.length === 6 &&
+    draw.numbers.every(inRange) &&
+    new Set(draw.numbers).size === 6 &&
+    inRange(draw.bonusNumber) &&
+    !draw.numbers.includes(draw.bonusNumber)
+  );
+}
+
 export type DrawRangeResultType =
   | { readonly ok: true; readonly from: number; readonly to: number }
   | { readonly ok: false; readonly reason: 'invalid' | 'too_large' };

@@ -15,7 +15,6 @@ This project depends on the following third-party software. Their licenses permi
 - Supabase JS (@supabase/supabase-js) — MIT License — https://github.com/supabase/supabase-js
 - Vercel Web Analytics (@vercel/analytics) — MIT License — https://github.com/vercel/analytics
 - tw-animate-css — MIT License — https://github.com/Wombosvideo/tw-animate-css
-- downloadjs — MIT License — https://github.com/rndme/download
 - Axios — MIT License — https://github.com/axios/axios
 - Framer Motion — MIT License — https://github.com/framer/motion
 - Lucide React — ISC License — https://github.com/lucide-icons/lucide

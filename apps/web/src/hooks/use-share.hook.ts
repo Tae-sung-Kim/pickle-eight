@@ -1,5 +1,4 @@
 import { track } from '@vercel/analytics';
-import download from 'downloadjs';
 import {
   type RefObject,
   useCallback,
@@ -255,7 +254,15 @@ export function useShare({
       toast.error(SHARE_TEXTS.captureFailed);
       return;
     }
-    download(blob, target.fileName, 'image/png');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = target.fileName;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    // 일부 브라우저는 클릭 직후 해제하면 저장이 끊긴다
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
     toast.success(SHARE_TEXTS.imageSaved);
     trackShare('download');
   }, [ensureBlob, target.fileName, trackShare]);

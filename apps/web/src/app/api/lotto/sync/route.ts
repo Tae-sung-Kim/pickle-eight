@@ -7,18 +7,27 @@ import type {
   LottoDrawType,
 } from '@/features/lotto/types/lotto.type';
 import {
+  isValidLottoDraw,
   mapToLottoDraw,
   parseDrawRange,
   requireCronSecret,
   SYNC_MAX_RANGE,
 } from '@/features/lotto/utils/lotto-sync.util';
 
+const FETCH_TIMEOUT_MS = 8000 as const;
+
+// 범위 동기화가 오래 걸려도 중간에 끊기지 않게 한다
+export const maxDuration = 60;
+
 async function fetchDhDraw(drwNo?: number): Promise<LottoDrawType | null> {
   const url =
     drwNo === undefined
       ? DH_LOTTO_ENDPOINT
       : `${DH_LOTTO_ENDPOINT}?srchLtEpsd=${drwNo}`;
-  const res = await fetch(url, { cache: 'no-store' });
+  const res = await fetch(url, {
+    cache: 'no-store',
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  });
 
   if (!res.ok) return null;
   const json = (await res.json()) as DhLottoApiResponseType;
@@ -31,7 +40,15 @@ async function fetchDhDraw(drwNo?: number): Promise<LottoDrawType | null> {
   const raw = json.data?.list?.[0];
   if (!raw) return null;
   if (drwNo !== undefined && raw.ltEpsd !== drwNo) return null;
-  return mapToLottoDraw(raw);
+  // 모양이 깨진 응답은 저장하지 않는다. null은 '아직 없음'과 같게 다룬다
+  try {
+    const draw = mapToLottoDraw(raw);
+    if (isValidLottoDraw(draw)) return draw;
+  } catch {
+    // 필드가 빠진 응답
+  }
+  console.error('[lotto/sync] invalid draw payload', raw.ltEpsd);
+  return null;
 }
 
 async function syncSingle(): Promise<{ upserted: number }> {
@@ -63,10 +80,11 @@ async function syncForwardFromLatestStored(): Promise<{
   lastProcessed: number | null;
 }> {
   const latestStored = (await lottoRepository.getLatestDrawNumber()) ?? 0;
-  let current = latestStored + 1;
+  // 마지막 저장 회차도 한 번 더 받아 덮어쓴다(처음엔 비어 있던 상금 값 보정)
+  let current = Math.max(latestStored, 1);
   let upserted = 0;
   let last: number | null = null;
-  while (upserted < SYNC_MAX_RANGE) {
+  while (upserted <= SYNC_MAX_RANGE) {
     const item = await fetchDhDraw(current);
     if (!item) break;
     await lottoRepository.upsertDraw(item);
@@ -76,7 +94,7 @@ async function syncForwardFromLatestStored(): Promise<{
     await new Promise((r) => setTimeout(r, 100));
   }
   // 새 회차가 들어왔을 때 통계를 미리 만들어 둔다. 실패해도 동기화 결과는 유지한다
-  if (last !== null) {
+  if (last !== null && last > latestStored) {
     await refreshHotColdStats(last).catch((e) =>
       console.error('[lotto/sync] stats refresh failed', e)
     );
@@ -112,8 +130,8 @@ export async function POST(request: Request) {
     if (err instanceof Error && err.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    const message = err instanceof Error ? err.message : 'Unknown error';
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error('[lotto/sync]', err);
+    return NextResponse.json({ error: 'server_error' }, { status: 500 });
   }
 }
 

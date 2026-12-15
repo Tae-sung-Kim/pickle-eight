@@ -15,7 +15,7 @@ import {
 
 /** Site base URL derived from env with trailing slash removed */
 export const SITE_URL: string = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://pickle-eight.vercel.app'
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://pickle.taesunglab.com'
 ).replace(/\/+$/, '');
 
 /** Default site name used in titles and OpenGraph */

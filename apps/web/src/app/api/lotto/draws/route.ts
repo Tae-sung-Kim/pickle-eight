@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import {
-  LOTTO_ARTIFICIAL_DELAY_MS,
   LOTTO_MAX_HISTORY_RANGE,
   LOTTO_RATE_LIMIT_MAX,
   LOTTO_RATE_LIMIT_WINDOW_MS,
@@ -17,10 +16,6 @@ const checkRate = createRateLimiter(
   LOTTO_RATE_LIMIT_WINDOW_MS,
   LOTTO_RATE_LIMIT_MAX
 );
-
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 // ===== Query parsing =====
 export type GetQuery =
@@ -154,11 +149,6 @@ export async function GET(request: Request) {
           headers: { 'Retry-After': '60', 'Cache-Control': 'no-store' },
         }
       );
-    }
-
-    // Intentional small delay to deter bursty scraping and reduce hot-spotting on the DB
-    if (LOTTO_ARTIFICIAL_DELAY_MS > 0) {
-      await sleep(LOTTO_ARTIFICIAL_DELAY_MS);
     }
 
     const query = parseQuery(request.url);

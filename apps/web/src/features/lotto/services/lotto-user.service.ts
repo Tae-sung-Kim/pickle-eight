@@ -10,7 +10,7 @@ import type {
 import { LottoUtils } from '@/features/lotto/utils/lotto.util';
 import { http } from '@/lib/http';
 
-const STORAGE_PREFIX = `${process.env.NEXT_PUBLIC_SITE_ENG_NAME}:lotto:`;
+const STORAGE_PREFIX = `${process.env.NEXT_PUBLIC_SITE_ENG_NAME ?? 'pickle-eight'}:lotto:`;
 
 function createId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
@@ -31,7 +31,12 @@ function readList<T>(key: string): T[] {
 }
 
 function writeList<T>(key: string, items: readonly T[]): void {
-  window.localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(items));
+  try {
+    window.localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(items));
+  } catch {
+    // 용량 초과·비공개 모드. 저장 실패를 호출한 쪽이 알 수 있게 한다
+    throw new Error('storage/unavailable');
+  }
 }
 
 function sortByDesc<T>(
@@ -78,7 +83,11 @@ export async function saveMyNumberSet(
   const numbers = Array.isArray(payload.numbers)
     ? payload.numbers.map(Number)
     : [];
-  if (numbers.length !== 6) throw new Error('invalid/numbers');
+  const valid =
+    numbers.length === 6 &&
+    numbers.every((n) => Number.isInteger(n) && n >= 1 && n <= 45) &&
+    new Set(numbers).size === 6;
+  if (!valid) throw new Error('invalid/numbers');
   // 비동기 조회는 저장소 읽기/쓰기(동기) 전에 끝내서 동시 저장 시 덮어쓰기를 막는다
   const startDrawNumber =
     payload.startDrawNumber ?? (await resolveStartDrawNumber());

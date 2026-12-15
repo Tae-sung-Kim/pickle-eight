@@ -28,10 +28,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { draw } = await params;
   const valid = isValidDraw(draw);
-  const siteUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL ?? 'https://pickle-eight.vercel.app'
-  ).replace(/\/+$/, '');
-  const url = `${siteUrl}/${MENU_GROUP_NAME_ENUM.LOTTO}/${draw}`;
+  const url = canonicalUrl(`/${MENU_GROUP_NAME_ENUM.LOTTO}/${draw}`);
   const baseTitle = valid
     ? `로또 ${draw}회차 - 당첨번호 상세`
     : '로또 회차 - 잘못된 회차';

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: '로또 번호 채점기 - 당첨 등수 확인',
     description:
       '회차 번호와 선택한 6개 번호를 입력해 당첨 등수를 빠르게 확인하세요. 실시간 채점과 결과 요약을 제공합니다.',
-    url: `${process.env.NEXT_PUBLIC_SITE_URL}/${MENU_GROUP_NAME_ENUM.LOTTO}/check`,
+    url: canonicalUrl(`/${MENU_GROUP_NAME_ENUM.LOTTO}/check`),
     siteName: process.env.NEXT_PUBLIC_SITE_NAME,
     images: [generateOgImageUrl('/lotto/check', '로또 번호 채점기')],
     locale: 'ko_KR',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     images: [generateOgImageUrl('/lotto/check', '로또 번호 채점기')],
   },
   alternates: {
-    canonical: `${process.env.NEXT_PUBLIC_SITE_URL}/${MENU_GROUP_NAME_ENUM.LOTTO}/check`,
+    canonical: canonicalUrl(`/${MENU_GROUP_NAME_ENUM.LOTTO}/check`),
   },
 };
 

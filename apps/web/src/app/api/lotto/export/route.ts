@@ -79,13 +79,7 @@ export async function GET(request: Request) {
       ({ from, to } = range);
     } else {
       from = 1;
-      to = latest;
-    }
-
-    if (to - from + 1 > MAX_RANGE) {
-      return new NextResponse(`Range too large. Max ${MAX_RANGE}`, {
-        status: 400,
-      });
+      to = Math.min(latest, MAX_RANGE);
     }
 
     const items = await lottoRepository.getDrawsRange(
@@ -106,7 +100,8 @@ export async function GET(request: Request) {
           to,
           latest
         )}.csv"`,
-        'Cache-Control': 'no-store',
+        // 데이터는 주 1회만 바뀐다. CDN이 대신 응답하게 한다
+        'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=300',
       },
     });
   } catch (err) {

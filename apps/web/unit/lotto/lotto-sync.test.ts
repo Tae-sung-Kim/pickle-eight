@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { DhLottoApiResponseType } from '@/features/lotto/types/lotto.type';
 import {
   clampToLatest,
+  isValidLottoDraw,
   mapToLottoDraw,
   parseDrawRange,
   requireCronSecret,
@@ -62,6 +63,38 @@ describe('mapToLottoDraw', () => {
     expect(draw.numbers).toEqual([1, 3, 7, 12, 33, 40]);
     expect(draw.bonusNumber).toBe(9);
   });
+});
+
+describe('isValidLottoDraw', () => {
+  const base = {
+    ltEpsd: 1000,
+    ltRflYmd: '20220101',
+    tm1WnNo: 1,
+    tm2WnNo: 2,
+    tm3WnNo: 3,
+    tm4WnNo: 4,
+    tm5WnNo: 5,
+    tm6WnNo: 6,
+    bnsWnNo: 7,
+  };
+  const check = (patch: Record<string, unknown>) =>
+    isValidLottoDraw(
+      mapToLottoDraw({ ...base, ...patch } as unknown as RawType)
+    );
+
+  test('정상 응답은 통과한다', () => expect(check({})).toBe(true));
+  test('번호가 null이면 거른다', () =>
+    expect(check({ tm3WnNo: null })).toBe(false));
+  test('범위 밖 번호(0, 46)는 거른다', () => {
+    expect(check({ tm1WnNo: 0 })).toBe(false);
+    expect(check({ bnsWnNo: 46 })).toBe(false);
+  });
+  test('번호가 겹치거나 보너스와 같으면 거른다', () => {
+    expect(check({ tm2WnNo: 1 })).toBe(false);
+    expect(check({ bnsWnNo: 6 })).toBe(false);
+  });
+  test('날짜 형식이 깨지면 거른다', () =>
+    expect(check({ ltRflYmd: '2022-1' })).toBe(false));
 });
 
 describe('requireCronSecret', () => {

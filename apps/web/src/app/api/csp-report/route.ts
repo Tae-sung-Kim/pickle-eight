@@ -17,17 +17,13 @@ export async function POST(req: Request): Promise<Response> {
   }
   try {
     const contentType = req.headers.get('content-type') || '';
-    let payload: unknown;
-    if (contentType.includes('application/reports+json')) {
-      payload = await req.json();
-    } else if (contentType.includes('application/csp-report')) {
-      payload = await req.json();
-    } else if (contentType.includes('application/json')) {
-      payload = await req.json();
-    } else {
-      const text = await req.text();
-      payload = { raw: text };
+    // content-length가 없는 chunked 본문도 막으려고 읽은 뒤 길이를 다시 본다
+    const text = await req.text();
+    if (text.length > MAX_BODY_BYTES) {
+      return new NextResponse(null, { status: 204 });
     }
+    const isJson = /application\/(reports\+|csp-report|json)/.test(contentType);
+    const payload: unknown = isJson ? JSON.parse(text) : { raw: text };
 
     // For now, just log. In production, forward to a logging service or store minimally.
     console.warn('[CSP-REPORT]', JSON.stringify(payload).slice(0, 2000));

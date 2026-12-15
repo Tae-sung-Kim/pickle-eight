@@ -26,9 +26,7 @@ export const metadata: Metadata = {
     title: '로또 당첨 결과 히스토리 - 회차별 당첨번호 조회',
     description:
       '회차별 로또 당첨번호와 보너스 번호, 1등 당첨 인원 등 기록을 범위로 조회하세요.',
-    url:
-      process.env.NEXT_PUBLIC_SITE_URL +
-      `/${MENU_GROUP_NAME_ENUM.LOTTO}/history`,
+    url: canonicalUrl(`/${MENU_GROUP_NAME_ENUM.LOTTO}/history`),
     siteName: process.env.NEXT_PUBLIC_SITE_NAME,
     images: [generateOgImageUrl('/lotto/history', '로또 당첨 결과 히스토리')],
     locale: 'ko_KR',
@@ -42,9 +40,7 @@ export const metadata: Metadata = {
     images: [generateOgImageUrl('/lotto/history', '로또 당첨 결과 히스토리')],
   },
   alternates: {
-    canonical:
-      process.env.NEXT_PUBLIC_SITE_URL +
-      `/${MENU_GROUP_NAME_ENUM.LOTTO}/history`,
+    canonical: canonicalUrl(`/${MENU_GROUP_NAME_ENUM.LOTTO}/history`),
   },
 };
 
