@@ -107,7 +107,7 @@ export const FORTUNE_STAR_SIGN_GUIDE: FortuneGuideType = [
   },
 ];
 
-/** 사주 가이드(SJ-C3 초안, SJ-G2 사용자 검수 대기). 구성은 design-saju-v2 V9. 첫 언급에 괄호 설명, "사주 네 기둥" 금지 */
+/** 사주 가이드. 구성은 design-saju-v2 V9. 첫 언급에 괄호 설명, "사주 네 기둥" 금지 */
 export const FORTUNE_SAJU_GUIDE: FortuneGuideType = [
   {
     heading: '사주와 만세력',
