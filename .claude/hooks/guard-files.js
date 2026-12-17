@@ -10,9 +10,7 @@ const SCOPES = {
   planner: DOCS,
   architect: DOCS,
   'ui-ux-designer': DOCS,
-  'dev-lead': DOCS,
   qa: ['apps/web/e2e/', 'apps/web/unit/', 'docs/'],
-  'db-dev': ['supabase/', 'docs/'],
   'backend-dev': [
     'apps/web/src/app/api/',
     'apps/web/src/lib/',
@@ -21,6 +19,7 @@ const SCOPES = {
     /^apps\/web\/src\/features\/[^/]+\/services\/[^/]+\.repository\.ts$/,
     /^apps\/web\/src\/features\/[^/]+\/(types|constants|utils)\//,
     'scripts/fortune-calendar/',
+    'supabase/',
     'docs/',
   ],
   'frontend-dev': [

@@ -15,6 +15,8 @@ import {
 } from '@/features/lotto/utils/lotto-sync.util';
 
 const FETCH_TIMEOUT_MS = 8000 as const;
+// maxDuration(60초)보다 일찍 멈춰 응답과 통계 갱신 시간을 남긴다
+const FORWARD_BUDGET_MS = 45_000 as const;
 
 // 범위 동기화가 오래 걸려도 중간에 끊기지 않게 한다
 export const maxDuration = 60;
@@ -29,7 +31,8 @@ async function fetchDhDraw(drwNo?: number): Promise<LottoDrawType | null> {
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
 
-  if (!res.ok) return null;
+  // 장애를 '새 회차 없음'으로 오해하지 않게 던진다
+  if (!res.ok) throw new Error(`dh_http_${res.status}`);
   const json = (await res.json()) as DhLottoApiResponseType;
 
   if (json.resultCode !== null || json.resultMessage !== null) {
@@ -84,7 +87,8 @@ async function syncForwardFromLatestStored(): Promise<{
   let current = Math.max(latestStored, 1);
   let upserted = 0;
   let last: number | null = null;
-  while (upserted <= SYNC_MAX_RANGE) {
+  const deadline = Date.now() + FORWARD_BUDGET_MS;
+  while (upserted < SYNC_MAX_RANGE && Date.now() < deadline) {
     const item = await fetchDhDraw(current);
     if (!item) break;
     await lottoRepository.upsertDraw(item);

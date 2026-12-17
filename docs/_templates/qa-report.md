@@ -33,7 +33,7 @@ pnpm exec playwright test e2e/<기능>
 
 ## 실패 항목
 
-| AC | 원인 (테스트 / 앱) | 재현 방법 | 담당 (frontend-dev / backend-dev / db-dev) |
+| AC | 원인 (테스트 / 앱) | 재현 방법 | 담당 (frontend-dev / backend-dev) |
 |---|---|---|---|
 
 없으면 "없음".

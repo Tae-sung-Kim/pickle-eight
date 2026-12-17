@@ -12,10 +12,9 @@
 | 1 기획 | `plan.md` | | | |
 | 2 설계 | `design.md` | | | |
 | 3 UI/UX | `ui-ux-design.md` | | | |
-| 4 개발 준비 | `dev-tasks.md` | | | |
-| 5 개발 | 티켓 | | | |
-| 6 QA | `qa-report.md` | | | |
-| 7 검증 | | | | |
+| 4 개발 | 작업 순서(design.md) | | | |
+| 5 QA | `qa-report.md` | | | |
+| 6 검증 | | | | |
 
 ## 남은 일
 

@@ -92,17 +92,19 @@ async function handleSingle(drwNo: number): Promise<NextResponse> {
       }
     );
   }
+  // 상금이 아직 비어 있는 회차(sync가 나중에 보정함)는 짧게만 캐시한다
+  const cache =
+    data.firstPrizeAmount > 0
+      ? 'public, s-maxage=86400, stale-while-revalidate=604800'
+      : 'public, s-maxage=60';
   return NextResponse.json(
     { data, meta: { type: 'single' as const } },
     {
       status: 200,
       headers: {
-        'Cache-Control':
-          'public, s-maxage=86400, stale-while-revalidate=604800, immutable',
-        'CDN-Cache-Control':
-          'public, s-maxage=86400, stale-while-revalidate=604800, immutable',
-        'Surrogate-Control':
-          'public, s-maxage=86400, stale-while-revalidate=604800, immutable',
+        'Cache-Control': cache,
+        'CDN-Cache-Control': cache,
+        'Surrogate-Control': cache,
       },
     }
   );

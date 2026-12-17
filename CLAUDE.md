@@ -4,8 +4,9 @@
 
 # 응답 스타일
 
-- 항상 caveman(짧고 직접적인 한국어)으로 답한다. 규칙은 SessionStart hook이 한 번 넣는다. skill을 따로 호출하지 않는다.
-- 서비스 노출 문구, `docs/`, agent 프롬프트는 caveman이 아닌 일반 문장으로 쓴다. subagent는 skill을 호출하지 않는다.
+- 세션 첫 응답 전에 메인 세션은 반드시 `caveman:caveman` skill을 호출한다. 세션마다 한다. 이미 호출했으면 다시 하지 않는다.
+- caveman(짧고 직접적인 한국어)은 사용자와 나누는 대화 응답에만 쓴다. 파일 내용(코드, `docs/`, README, 서비스 노출 문구, agent 프롬프트)은 일반 문장으로 쓴다. 코드 주석은 caveman으로 써도 된다.
+- subagent는 skill을 호출하지 않는다.
 - `/code-review` 결과도 한국어 caveman으로. 지적마다 코드로 확인해서 맞음/의도함 여부와 조치만 적는다.
 - ponytail의 "skipped/risk 한 줄"은 코드를 고쳤을 때만 붙인다.
 
@@ -18,7 +19,7 @@
 | 등급 | 대상 | 흐름 |
 |---|---|---|
 | 소 | 문구, 상수, 스타일, 버그, 작은 UI | 문서·QA 없음. PM이 직접 고치거나 개발 agent 1회. 사용자가 화면 확인 |
-| 중 | 기존 화면에 기능 추가 | planner(plan.md 한 장, 사용자 승인) → 개발 → 해당 spec QA 1회. 설계·dev-lead·status 생략 |
+| 중 | 기존 화면에 기능 추가 | planner(plan.md 한 장, 사용자 승인) → 개발 → 해당 spec QA 1회. 설계·status 생략 |
 | 대 | 새 화면, 계산 로직, DB·API 변경 | 아래 전체 흐름 |
 
 - QA는 사용자가 화면을 확인하고 구조가 확정된 뒤에만 1회 돌린다. 소 등급은 QA 없음. 전체 회귀는 대 등급 마지막에 한 번만.
@@ -29,15 +30,14 @@
 
 0. **리서치** (모르는 분야이거나 사용자가 요청할 때): researcher → `docs/research/<주제>.md`. 생략 여부는 사용자에게 묻는다
 1. **기획**: planner → `docs/<기능>/plan.md`. 열린 질문은 사용자에게 묻는다. 모호하면 먼저 `grilling`
-2. **설계**: architect → `docs/<기능>/design.md`. 대안이 있으면 사용자가 고른다. 티켓이 5개 미만이면 design.md 끝에 작업 순서까지 넣는다
+2. **설계**: architect → `docs/<기능>/design.md`. 대안이 있으면 사용자가 고른다. design.md 끝에 작업 순서(DB → 백엔드 → 프론트)까지 넣는다
    - ✋ plan 승인과 design 승인은 한 번에 받는다
 3. **UI 디자인** (새 화면일 때만 승인): PM이 `ui-ux-pro-max`로 참고 안을 뽑아 프롬프트에 적어 ui-ux-designer 호출 → `docs/<기능>/ui-ux-design.md`. 화면 없는 작업이면 생략하고 알린다
    - ✋ 디자인 방향이 둘 이상이거나 모션이 애매하면 사용자가 고른다
-4. **개발 준비**: 티켓 5개 이상일 때만 dev-lead → `docs/<기능>/dev-tasks.md`
-5. **개발**: db-dev → backend-dev → frontend-dev(`design.md`와 `ui-ux-design.md` 기준) 순서. 파일이 안 겹치면 동시 실행
-6. **QA**: qa → `apps/web/e2e/<기능>.spec.ts`. plan.md AC 중 `[E2E]`만 Playwright로, `[단위]`는 vitest, `[정적]`은 코드·문서 확인. 실패는 해당 dev에게 되돌린다. `qa-report.md`는 실패했을 때만
-7. **검증**: `pnpm typecheck`와 `pnpm lint`를 한 번씩. 보안(시크릿, RLS, 입력 검증), 라이선스·법적 고지, 새 페이지의 메타데이터·JSON-LD·sitemap 확인
-8. **보고**: 변경 파일, 남은 이슈, 다음 액션만 짧게
+4. **개발**: backend-dev(DB 마이그레이션 포함) → frontend-dev(`design.md`와 `ui-ux-design.md` 기준) 순서. 파일이 안 겹치면 동시 실행
+5. **QA**: qa → `apps/web/e2e/<기능>.spec.ts`. plan.md AC 중 `[E2E]`만 Playwright로, `[단위]`는 vitest, `[정적]`은 코드·문서 확인. 실패는 해당 dev에게 되돌린다. `qa-report.md`는 실패했을 때만
+6. **검증**: `pnpm typecheck`와 `pnpm lint`를 한 번씩. 보안(시크릿, RLS, 입력 검증), 라이선스·법적 고지, 새 페이지의 메타데이터·JSON-LD·sitemap 확인
+7. **보고**: 변경 파일, 남은 이슈, 다음 액션만 짧게
 
 ## 문서 규칙
 
@@ -55,8 +55,8 @@
 | 문서 | 내용 | 읽는 담당 |
 |---|---|---|
 | [tech-stack.md](docs/conventions/tech-stack.md) | 기술 스택, 명령어 | 전원 |
-| [code-style.md](docs/conventions/code-style.md) | 아키텍처, 폴더, Next.js·React 규칙, 재사용할 기존 코드, 네이밍 | architect, dev-lead, frontend-dev, backend-dev, qa, ui-ux-designer("먼저 재사용할 기존 코드"만) |
-| [data-storage.md](docs/conventions/data-storage.md) | 데이터 저장 위치 판단 | architect, frontend-dev, backend-dev, db-dev |
+| [code-style.md](docs/conventions/code-style.md) | 아키텍처, 폴더, Next.js·React 규칙, 재사용할 기존 코드, 네이밍 | architect, frontend-dev, backend-dev, qa, ui-ux-designer("먼저 재사용할 기존 코드"만) |
+| [data-storage.md](docs/conventions/data-storage.md) | 데이터 저장 위치 판단 | architect, frontend-dev, backend-dev |
 | [seo.md](docs/conventions/seo.md) | SEO 규칙 | planner, architect, frontend-dev, qa |
 | [design-system.md](docs/conventions/design-system.md) | 색, 폰트, 반경, 모션, 다크 모드 | ui-ux-designer, frontend-dev |
 

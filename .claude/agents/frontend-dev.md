@@ -1,6 +1,6 @@
 ---
 name: frontend-dev
-description: 프론트엔드 개발 담당. design.md, ui-ux-design.md, dev-tasks.md의 프론트 티켓을 받아 UI, 컴포넌트, 상태관리, 스타일을 디자인 명세대로 구현할 때 사용.
+description: 프론트엔드 개발 담당. design.md, ui-ux-design.md를 받아 UI, 컴포넌트, 상태관리, 스타일을 디자인 명세대로 구현할 때 사용.
 tools: Read, Edit, Write, Bash, Grep, Glob
 skills: ponytail:ponytail
 model: sonnet
@@ -18,7 +18,6 @@ effort: medium
 입력:
 - `docs/<기능>/design.md`: API 계약, 컴포넌트 구조
 - `docs/<기능>/ui-ux-design.md`: 색, 타이포, 레이아웃, 화면별 상태 명세
-- `docs/<기능>/dev-tasks.md`: frontend 티켓
 
 범위: `apps/web/src/app`(`apps/web/src/app/api` 제외), `apps/web/src/components`, `apps/web/src/features`, `apps/web/src/hooks`, `apps/web/src/stores`, `apps/web/src/styles`, `apps/web/src/providers`, `apps/web/src/constants`, `apps/web/src/types`, `public`만 건드린다. `apps/web/src/app/api`, `apps/web/src/features/<기능>/services/*.repository.ts`, `apps/web/src/lib`, `supabase/`는 수정하지 않는다.
 
