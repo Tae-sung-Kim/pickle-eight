@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function PrivacyPolicyPage() {
-  const EFFECTIVE_DATE = '2026-11-30' as const;
+  const EFFECTIVE_DATE = '2026-12-20' as const;
   const crumbs = jsonLdBreadcrumb([
     { name: 'Home', item: canonicalUrl('/') },
     { name: '개인정보처리방침', item: canonicalUrl('/privacy') },
@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
               Analytics).
             </li>
             <li>
-              광고 정보: 광고에 동의한 경우에 한해 광고 사업자(카카오 애드핏)가
+              광고 정보: 광고를 거부하지 않은 경우 광고 사업자(카카오 애드핏)가
               광고 식별자, 쿠키, 리퍼러 등을 수집할 수 있습니다. 자세한 내용은{' '}
               <a
                 href="https://www.kakao.com/policy/privacy"
@@ -168,17 +168,17 @@ export default function PrivacyPolicyPage() {
           <h2 className="font-medium text-foreground">3. 이용 목적</h2>
           <p>
             서비스 제공 및 운영, 오류 분석, 방문 통계 분석 및 서비스 개선,
-            보안/부정 이용 방지, 광고 게재(동의한 경우), 법적 의무 이행을 위해
-            활용됩니다.
+            보안/부정 이용 방지, 광고 게재(거부하지 않은 경우), 법적 의무 이행을
+            위해 활용됩니다.
           </p>
         </section>
         <section>
           <h2 className="font-medium text-foreground">4. 처리의 법적 근거</h2>
           <p>
-            (1) 이용자 동의(광고 등 비필수 기능), (2) 법적 의무의 준수, (3)
-            정당한 이익(서비스 보안, 오류 분석, 쿠키·광고 식별자를 사용하지 않는
-            방문 통계). 광고 목적은 이용자의 사전 동의가 있는 경우에만
-            실행됩니다.
+            (1) 서비스 무료 제공을 위한 광고 게재(이용자는 언제든 거부할 수
+            있음), (2) 법적 의무의 준수, (3) 정당한 이익(서비스 보안, 오류 분석,
+            쿠키·광고 식별자를 사용하지 않는 방문 통계). 이용자가 광고를
+            거부하면 광고 스크립트를 불러오지 않습니다.
           </p>
         </section>
         <section>
@@ -210,8 +210,8 @@ export default function PrivacyPolicyPage() {
               처리됩니다.
             </li>
             <li>
-              카카오 애드핏: 광고 게재. 쿠키 동의 시에만 광고 스크립트를
-              불러옵니다.
+              카카오 애드핏: 광고 게재. 이용자가 광고를 거부하면 광고 스크립트를
+              불러오지 않습니다.
             </li>
             <li>
               Vercel Web Analytics: 방문 통계. 쿠키를 사용하지 않는 방식으로
@@ -272,16 +272,16 @@ export default function PrivacyPolicyPage() {
             7. 쿠키 및 동의 관리
           </h2>
           <p>
-            비필수(광고 등) 쿠키와 관련 스크립트는 이용자의 사전 동의가 있는
-            경우에만 활성화되며, 동의 거부 시 광고 스크립트는 불러오지 않습니다.
-            배너의 닫기(×) 버튼은 선택 없이 배너만 닫는 것으로, 동의하지 않은
-            상태와 같이 광고 스크립트를 불러오지 않으며 다음 방문 때 배너가 다시
-            표시됩니다. 방문 통계(Vercel Web Analytics)는 쿠키를 사용하지 않아
-            동의 여부와 관계없이 동작합니다. 동의는 서비스 내 &quot;쿠키
-            설정&quot; 배너 또는 푸터의 설정 버튼을 통해 언제든지 변경·철회할 수
-            있습니다. 브라우저 설정으로도 쿠키를 차단할 수 있으나 일부 기능이
-            제한될 수 있습니다. 본 서비스가 직접 설정하는 쿠키는 없으며, 광고에
-            동의하면 광고 사업자가 쿠키를 설정할 수 있고 이 쿠키에는 해당
+            광고(카카오 애드핏)는 기본으로 표시되며, 첫 방문 때 배너로 광고 쿠키
+            사용을 알립니다. 배너에서 &quot;거부&quot;를 누르면 광고 스크립트를
+            불러오지 않습니다. 배너의 닫기(×) 버튼은 선택 없이 배너만 닫는
+            것으로, 광고는 그대로 표시되며 다음 방문 때 배너가 다시 표시됩니다.
+            방문 통계(Vercel Web Analytics)는 쿠키를 사용하지 않아 광고 거부
+            여부와 관계없이 동작합니다. 선택은 푸터의 &quot;쿠키 설정&quot;
+            버튼으로 언제든지 변경할 수 있으며, 거부로 바꾸면 다음 페이지
+            이동부터 광고 스크립트를 불러오지 않습니다. 브라우저 설정으로도
+            쿠키를 차단할 수 있으나 일부 기능이 제한될 수 있습니다. 본 서비스가
+            직접 설정하는 쿠키는 없으며, 광고 사업자가 설정하는 쿠키에는 해당
             사업자의 정책이 적용됩니다.
           </p>
         </section>

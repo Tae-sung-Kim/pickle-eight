@@ -9,8 +9,8 @@ export function ConsentNudgeComponent({
 }: ConsentNudgeType) {
   const { state, onAccept } = useConsentContext();
 
-  // Don't show if already accepted
-  if (state === 'accepted') return null;
+  // 광고는 기본 노출이라 거부한 사람에게만 다시 권한다
+  if (state !== 'declined') return null;
 
   const handleAccept = () => {
     onAccept();

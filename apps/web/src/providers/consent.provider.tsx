@@ -10,7 +10,8 @@ import {
   useState,
 } from 'react';
 
-type ConsentStateType = 'unknown' | 'accepted' | 'declined';
+// pending: localStorage 읽기 전. 거부한 사람에게 광고가 잠깐 뜨지 않게 구분한다
+type ConsentStateType = 'pending' | 'unknown' | 'accepted' | 'declined';
 
 type ConsentContextValueType = {
   readonly state: ConsentStateType;
@@ -25,7 +26,7 @@ const ConsentContext = createContext<ConsentContextValueType | null>(null);
 const STORAGE_KEY = `${process.env.NEXT_PUBLIC_SITE_ENG_NAME}_cookie_consent_v1`;
 
 export function ConsentProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<ConsentStateType>('unknown');
+  const [state, setState] = useState<ConsentStateType>('pending');
   const [visible, setVisible] = useState<boolean>(false);
 
   useEffect(() => {

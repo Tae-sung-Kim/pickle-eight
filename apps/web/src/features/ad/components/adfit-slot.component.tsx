@@ -25,8 +25,8 @@ export function AdFitSlotComponent({
   const adConfig = unit === 'bottom' ? AD_BOTTOM_BANNER : AD_TOP_BANNER;
 
   useEffect(() => {
-    // Only proceed when consent is explicitly accepted
-    if (state !== 'accepted' || !adConfig) return;
+    // 기본 노출(opt-out). 거부했거나 저장값을 아직 못 읽었으면 불러오지 않는다
+    if (state === 'declined' || state === 'pending' || !adConfig) return;
 
     const src = 'https://t1.daumcdn.net/kas/static/ba.min.js';
 
@@ -63,20 +63,17 @@ export function AdFitSlotComponent({
 
     ensureScript()
       .then(() => {
-        // consent is accepted; safe to request AdFit
-        if (state === 'accepted') {
-          try {
-            if (
-              Array.isArray(
-                (window as unknown as { kakaoAsyncAdFit?: unknown[] })
-                  .kakaoAsyncAdFit
-              )
-            ) {
-              (window.kakaoAsyncAdFit as unknown[]).push({});
-            }
-          } catch {
-            /* noop */
+        try {
+          if (
+            Array.isArray(
+              (window as unknown as { kakaoAsyncAdFit?: unknown[] })
+                .kakaoAsyncAdFit
+            )
+          ) {
+            (window.kakaoAsyncAdFit as unknown[]).push({});
           }
+        } catch {
+          /* noop */
         }
       })
       .catch(() => {
@@ -87,8 +84,8 @@ export function AdFitSlotComponent({
   // 광고 단위가 없으면 동의 여부와 상관없이 아무것도 그리지 않는다
   if (ADS_DISABLED || !adConfig) return null;
 
-  // 동의하지 않은 경우: 공용 컨센트 너지 컴포넌트를 활용해 안내 및 동의 유도
-  if (state !== 'accepted') {
+  // 거부한 경우: 공용 컨센트 너지 컴포넌트로 안내 및 동의 유도
+  if (state === 'declined') {
     return (
       <section
         aria-label="advertisement"

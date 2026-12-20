@@ -18,7 +18,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function TermsPage() {
-  const EFFECTIVE_DATE = '2026-11-30' as const;
+  const EFFECTIVE_DATE = '2026-12-20' as const;
   const fortuneBirthRange = `${FORTUNE_MIN_BIRTH.year}년부터 ${FORTUNE_MAX_BIRTH.year}년까지`;
   const crumbs = jsonLdBreadcrumb([
     { name: 'Home', item: canonicalUrl('/') },
@@ -256,9 +256,9 @@ export default function TermsPage() {
           <p>
             서비스에는 광고(카카오 애드핏)가 게재될 수 있으며, 광고 이용은
             자발적이어야 합니다. 핵심 기능 접근을 광고 시청으로 강제하지
-            않습니다. 광고 등 비필수 기능은 이용자의 동의가 있는 경우에만
-            실행되며, 자세한 내용은 개인정보처리방침을 따릅니다. 광고에 포함된
-            제3자의 쿠키/정책이 적용될 수 있으며, 카카오의 정책은{' '}
+            않습니다. 광고는 기본으로 표시되며 이용자는 쿠키 설정에서 언제든
+            거부할 수 있습니다. 자세한 내용은 개인정보처리방침을 따릅니다.
+            광고에 포함된 제3자의 쿠키/정책이 적용될 수 있으며, 카카오의 정책은{' '}
             <a
               href="https://www.kakao.com/policy/privacy"
               target="_blank"
