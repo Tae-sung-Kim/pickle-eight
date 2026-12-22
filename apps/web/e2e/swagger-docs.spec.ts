@@ -168,7 +168,8 @@ test('AC-10: 기존 API status, Content-Type, Cache-Control', async ({
   });
   expect(exp.status()).toBe(200);
   expect(exp.headers()['content-type']).toContain('text/csv');
-  expect(exp.headers()['cache-control']).toBe('no-store');
+  // 030841c에서 CDN 캐시로 바꿨다(데이터는 주 1회만 바뀜)
+  expect(exp.headers()['cache-control']).toContain('s-maxage=600');
   expect(exp.headers()['content-disposition']).toContain('attachment');
 });
 

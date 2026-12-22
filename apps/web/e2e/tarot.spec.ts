@@ -209,6 +209,7 @@ test(
 
     await test.step('같은 날 재방문하면 같은 카드가 복원되고 재뽑기 버튼이 없다', async () => {
       await page.reload();
+      await waitForHydration(page);
       await expect
         .soft(
           page.getByRole('heading', {

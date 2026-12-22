@@ -50,6 +50,7 @@ import {
 import {
   declineCookies,
   storageSnapshot,
+  waitForHydration,
   watchPageErrors,
 } from './helpers/common.util';
 
@@ -303,6 +304,7 @@ test('AC-12: 동의 전에는 입력칸·결과가 없고, 거부하면 이용 �
 
   // 새로고침 뒤에는 입력이 비어 있고, 첫 번째 사람이 미성년이어도 연령 안내만 나온다
   await page.reload();
+  await waitForHydration(page);
   await expect(stepHeading(page, FIRST_STEP)).toBeVisible();
   await submitBirth(page, '다음 사람 입력', {
     year: 2025,
@@ -413,6 +415,7 @@ test('AC-1: 띠 궁합은 두 띠·관계·등급·설명·하단 고지가 한 
 
   // 새로고침하면 결과가 사라지고 입력은 비어 있다(동의는 같은 탭에서 유지)
   await page.reload();
+  await waitForHydration(page);
   await expect(stepHeading(page, FIRST_STEP)).toBeVisible();
   await expect(resultRegion(page)).toHaveCount(0);
   await expect(page.getByLabel('연도', { exact: true })).toHaveValue('');

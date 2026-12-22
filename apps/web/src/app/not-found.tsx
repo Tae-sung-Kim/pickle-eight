@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { DREAM_HUB_PATH } from '@/features/dream/constants/dream-route.constant';
 
 /**
  * 404 Not Found Page Component
@@ -17,9 +18,16 @@ export default function NotFound() {
       <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
         주소가 잘못되었거나 페이지가 이동·삭제되었을 수 있어요.
       </p>
-      <Button asChild className="mt-8">
-        <Link href="/">홈으로 이동</Link>
-      </Button>
+      <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
+        <Button asChild className="h-11 px-6">
+          <Link href="/">홈으로 이동</Link>
+        </Button>
+        <Button asChild variant="outline" className="h-11 px-6">
+          <Link href={DREAM_HUB_PATH} prefetch={false}>
+            꿈 해몽 보러 가기
+          </Link>
+        </Button>
+      </div>
     </div>
   );
 }

@@ -18,7 +18,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function TermsPage() {
-  const EFFECTIVE_DATE = '2026-12-20' as const;
+  const EFFECTIVE_DATE = '2026-12-22' as const;
   const fortuneBirthRange = `${FORTUNE_MIN_BIRTH.year}년부터 ${FORTUNE_MAX_BIRTH.year}년까지`;
   const crumbs = jsonLdBreadcrumb([
     { name: 'Home', item: canonicalUrl('/') },
@@ -134,8 +134,10 @@ export default function TermsPage() {
             확인 화면에서 만 14세 이상임, 오락과 참고를 위한 서비스이며 결과를
             바탕으로 한 판단과 선택에 대한 책임은 이용자 본인에게 있음, 입력한
             생년월일이 서버로 전송되거나 저장되지 않음을 확인하고 동의해야
-            합니다. 건강·법률·투자 등 중요한 결정은 전문가와 상담하시기
-            바랍니다.
+            합니다. 다만 오늘의 운세 화면 위쪽의 띠별 한 줄 운세는 생년월일 입력
+            없이 누구나 볼 수 있으며, 생년월일을 입력하는 운세는 위 확인과
+            동의를 거쳐야 이용할 수 있습니다. 건강·법률·투자 등 중요한 결정은
+            전문가와 상담하시기 바랍니다.
           </p>
           <p className="mt-2">
             운세 서비스는 만 14세 이상 이용자를 대상으로 하며, 만 14세 미만은

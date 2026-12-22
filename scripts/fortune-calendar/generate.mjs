@@ -41,7 +41,7 @@ const calendarDir = path.resolve(
 );
 export const LUNAR_TABLE_PATH = path.resolve(
   scriptDir,
-  '../../apps/web/src/constants/lunar-table.constant.ts'
+  '../../packages/core/src/shared/constants/lunar-table.constant.ts'
 );
 export const SOLAR_TERM_TABLE_PATH = path.join(
   calendarDir,
@@ -267,7 +267,7 @@ export function checkKnownValues(lunarRows, solarTable) {
 // ---------------------------------------------------------------------------
 // 파일 쓰기
 
-async function writeAtomically(filePath, content) {
+export async function writeAtomically(filePath, content) {
   const tempPath = `${filePath}.tmp`;
   await writeFile(tempPath, content, 'utf8');
   await rename(tempPath, filePath);

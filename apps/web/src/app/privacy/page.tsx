@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function PrivacyPolicyPage() {
-  const EFFECTIVE_DATE = '2026-12-20' as const;
+  const EFFECTIVE_DATE = '2026-12-22' as const;
   const crumbs = jsonLdBreadcrumb([
     { name: 'Home', item: canonicalUrl('/') },
     { name: '개인정보처리방침', item: canonicalUrl('/privacy') },
@@ -307,12 +307,12 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="font-medium text-foreground">10. 어린이의 개인정보</h2>
           <p>
-            본 서비스는 어린이를 주된 대상으로 제공하지 않습니다. 운세 서비스는
-            만 14세 이상이 이용할 수 있으며, 로또 등 연령 제한이 있는 기능은 각
-            기능의 안내를 따릅니다. 로또 관련 기능은 만 19세 이상에게만 제공되며
-            연령 확인 절차를 통해 접근이 제한됩니다. 법정 대리인의 동의 없이
-            어린이의 개인정보가 수집된 것으로 확인되면 지체 없이 삭제 조치를
-            취합니다.
+            본 서비스는 어린이를 주된 대상으로 제공하지 않습니다. 운세 서비스 중
+            생년월일을 입력하는 기능은 만 14세 이상이 이용할 수 있으며, 로또 등
+            연령 제한이 있는 기능은 각 기능의 안내를 따릅니다. 로또 관련 기능은
+            만 19세 이상에게만 제공되며 연령 확인 절차를 통해 접근이 제한됩니다.
+            법정 대리인의 동의 없이 어린이의 개인정보가 수집된 것으로 확인되면
+            지체 없이 삭제 조치를 취합니다.
           </p>
           <p className="mt-2">
             운세 서비스는 만 14세 이상 이용자를 대상으로 합니다. 이용 전 만 14세

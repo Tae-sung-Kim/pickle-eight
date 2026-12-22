@@ -337,7 +337,9 @@ export function useShare({
       dispatch({ type: 'guide', guide: 'in-app' });
       return;
     }
-    if (mode.kind !== 'mobile' || status === 'preparing') return;
+    if (mode.kind !== 'mobile') return;
+    // 파일 공유가 안 되면 링크만 보내므로 이미지 준비를 기다리지 않는다(패널 isPending과 같은 기준)
+    if (mode.canShareFiles && status === 'preparing') return;
     const hasFile =
       mode.canShareFiles && status === 'ready' && blobRef.current !== null;
     if (hasFile && requiresPreview) {

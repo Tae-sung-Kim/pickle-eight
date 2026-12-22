@@ -642,6 +642,43 @@ test.describe('JS 끔', () => {
   });
 });
 
+test('미리보기: 동의 전 서버 HTML에 12띠 한 줄이 있고 고지가 블록 위에 있으며, 자세히 보기를 누르면 그 띠가 선택된 띠 화면으로 간다', async ({
+  page,
+  request,
+}) => {
+  // JS 끔과 같은 서버 HTML
+  const html = await (await request.get(FORTUNE_ROUTES.today)).text();
+  expect(html).toContain('오늘의 띠별 한 줄 운세');
+  expect(html.match(/자세히 보기/g)?.length).toBeGreaterThanOrEqual(12);
+  expect(html).toContain(FORTUNE_DISCLAIMER_TEXT);
+
+  await page.setViewportSize({ width: 320, height: 800 });
+  await open(page, FORTUNE_ROUTES.today);
+  const preview = page.getByRole('region', { name: '오늘의 띠별 한 줄 운세' });
+  await expect(preview.getByRole('listitem')).toHaveCount(12);
+  await expect(page.getByRole('spinbutton')).toHaveCount(0);
+  await expect(page.getByRole('textbox')).toHaveCount(0);
+  const noticeY = (
+    await preview
+      .getByText(FORTUNE_DISCLAIMER_TEXT, { exact: true })
+      .boundingBox()
+  )?.y;
+  const firstY = (await preview.getByRole('listitem').first().boundingBox())?.y;
+  expect(noticeY).toBeLessThan(firstY ?? 0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    )
+  ).toBeLessThanOrEqual(0);
+
+  await preview.getByRole('link', { name: '말띠 자세히 보기' }).click();
+  await expect(page).toHaveURL(new RegExp(`${FORTUNE_ROUTES.tti}$`));
+  await grantConsent(page, '띠 고르기');
+  await expect(
+    page.getByRole('button', { name: '말띠', exact: true })
+  ).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('AC-15: 운세 5개 페이지의 메타·canonical·JSON-LD가 상수와 같고 sitemap에 모두 있다', async ({
   page,
   request,

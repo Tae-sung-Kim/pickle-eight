@@ -59,7 +59,7 @@ pnpm dev
 | `SUPABASE_URL`                     | Supabase 프로젝트 URL (서버 전용)                          |
 | `SUPABASE_SERVICE_ROLE_KEY`        | Supabase service role 키 (서버 전용, 클라이언트 노출 금지) |
 | `CRON_SECRET`                      | `/api/lotto/sync` 인증 비밀값                              |
-| `DATA_GO_KR_API_KEY`               | 운세 달력 표 생성 스크립트(개발 시점)와 뭐 먹지 날씨 조회(`/api/meal/weather`)에서 서버 런타임으로 사용. 서버 전용, `NEXT_PUBLIC_` 아님 |
+| `DATA_GO_KR_API_KEY`               | 운세 달력 표·공휴일 표 생성 스크립트(개발 시점)와 뭐 먹지 날씨 조회(`/api/meal/weather`)에서 서버 런타임으로 사용. 서버 전용, `NEXT_PUBLIC_` 아님 |
 
 ### 스크립트
 
@@ -97,6 +97,7 @@ pnpm dev
 - 출처: 한국천문연구원(KASI) 공공데이터포털 특일 정보(24절기)와 음양력 정보
 - 지원 범위: 출생일 1920-01-01 ~ 2028-12-31. 절기 표는 1920~2028년, 음력 표는 1919~2049년입니다. 2029년 이후 출생은 후속 작업 F-1(기한 2028-12-01)에서 다룹니다.
 - 다시 만드는 방법: `apps/web/.env`에 `DATA_GO_KR_API_KEY`를 넣고 `node --env-file=apps/web/.env scripts/fortune-calendar/generate.mjs`로 표를 만든 뒤 `node --env-file=apps/web/.env scripts/fortune-calendar/verify.mjs`로 대조합니다. 키는 저장소에 적지 않습니다.
+- 공휴일 표(2027~2028, `/calendar/[year]`): `apps/web/src/features/calendar/constants/calendar-holiday-table.constant.ts`. 출처는 KASI 특일 정보 `SpcdeInfoService/getRestDeInfo`이고 런타임 호출은 없습니다. 임시공휴일·선거일이 공고되면 다시 만듭니다. 확인만: `node --env-file=apps/web/.env scripts/fortune-calendar/holidays.mjs --probe`, 생성: 같은 명령을 플래그 없이, 규칙 계산과 차이를 받아들일 때: `--accept-diff`.
 - 검증 기록: [docs/fortune/calendar-verification.md](docs/fortune/calendar-verification.md)
 
 ## API

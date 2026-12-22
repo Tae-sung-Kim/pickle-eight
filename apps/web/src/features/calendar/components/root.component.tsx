@@ -1,6 +1,8 @@
 import { CALENDAR_YEARS } from '@pickle-eight/core/fortune/constants/calendar-year.constant';
 import type { CalendarYearType } from '@pickle-eight/core/fortune/utils/fortune-year-calendar.util';
 import Link from 'next/link';
+import { CalendarHolidayTableComponent } from '@/features/calendar/components/calendar-holiday-table.component';
+import { CALENDAR_HOLIDAY_TABLE } from '@/features/calendar/constants/calendar-holiday-table.constant';
 import { CALENDAR_VIEW } from '@/features/calendar/constants/calendar-view.constant';
 import {
   buildCalendarFaq,
@@ -32,6 +34,11 @@ export function CalendarYearComponent({
           {v.dates[data.ipchunVsSeollal]}
         </p>
       </section>
+
+      <CalendarHolidayTableComponent
+        year={data.year}
+        rows={CALENDAR_HOLIDAY_TABLE[data.year]}
+      />
 
       <section>
         <h2 className={H2}>{v.leap.heading}</h2>

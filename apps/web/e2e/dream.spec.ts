@@ -229,7 +229,10 @@ test('새 소재 3개가 열리고 sitemap에 있으며 허브에서 "고추잠�
         .soft(page.getByText(DREAM_SOOTHING_TITLE, { exact: true }))
         .toHaveCount(0);
       await expect
-        .soft(page.getByText(DREAM_CRISIS_PHONES_TITLE, { exact: true }))
+        // 스트리밍 중 잠깐 2개로 잡힐 수 있다(루트 loading.tsx, TODO 8번). 위 면책 검사와 같이 first()
+        .soft(
+          page.getByText(DREAM_CRISIS_PHONES_TITLE, { exact: true }).first()
+        )
         .toBeVisible();
     }
   }

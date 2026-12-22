@@ -2,6 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 import {
   recordRequests,
   storageSnapshot,
+  waitForHydration,
   watchPageErrors,
 } from './helpers/common.util';
 import {
@@ -739,6 +740,7 @@ test.describe('저장과 개인정보', () => {
     ).toBe(0);
 
     await page.reload();
+    await waitForHydration(page);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(
       page.getByRole('textbox', { name: '항목', exact: true })

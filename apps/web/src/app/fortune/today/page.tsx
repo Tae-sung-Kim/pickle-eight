@@ -23,6 +23,7 @@ import { FortuneDetailNoticeComponent } from '@/features/fortune/shared/componen
 import { FortuneInputNoticeComponent } from '@/features/fortune/shared/components/input-notice.component';
 import { FortuneTodayGuideComponent } from '@/features/fortune/today/components/guide.component';
 import { FortuneTodayComponent } from '@/features/fortune/today/components/root.component';
+import { FortuneTtiPreviewComponent } from '@/features/fortune/today/components/tti-preview.component';
 import {
   buildMetadata,
   canonicalUrl,
@@ -38,6 +39,9 @@ export const metadata: Metadata = buildMetadata({
   keywords: [...FORTUNE_TODAY_SEO.keywords],
   ogImage: { alt: FORTUNE_TODAY_SEO.ogImageAlt },
 });
+
+// 미리보기가 KST 오늘 날짜를 서버에서 계산한다. 정적 캐시되면 자정 뒤에도 어제 문장이 남으므로 매 요청 렌더한다
+export const dynamic = 'force-dynamic';
 
 export default function FortuneTodayPage() {
   // 정적 상수만 사용한다. 동의 상태·사용자 입력은 서버 HTML과 JSON-LD에 넣지 않는다(AC-62).
@@ -79,6 +83,7 @@ export default function FortuneTodayPage() {
           />
         </div>
 
+        <FortuneTtiPreviewComponent />
         <FortuneTodayComponent />
         <CrisisResultNoticeComponent text={FORTUNE_RESULT_DISCLAIMER_TEXT} />
         <FortuneTodayGuideComponent />
