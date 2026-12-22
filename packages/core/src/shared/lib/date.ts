@@ -1,12 +1,5 @@
 import type { CalendarYmdType } from '#core/shared/types/calendar.type';
 
-export function getKoreaTime(date = new Date()): Date {
-  const utc = date.getTime();
-  const localOffset = date.getTimezoneOffset() * 60 * 1000;
-  const kstOffset = 9 * 60 * 60 * 1000;
-  return new Date(utc + localOffset + kstOffset);
-}
-
 /** 한국 시간(Asia/Seoul) 기준 날짜 키(YYYY-MM-DD). */
 export function getKoreaDateKey(date = new Date()): string {
   const parts = new Intl.DateTimeFormat('en-CA', {

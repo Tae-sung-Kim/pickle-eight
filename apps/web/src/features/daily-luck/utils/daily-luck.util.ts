@@ -23,7 +23,6 @@ import {
 } from '@pickle-eight/core/meal/utils/meal-pick.util';
 import {
   fromJulianDayNumber,
-  getKoreaTime,
   toJulianDayNumber,
 } from '@pickle-eight/core/shared/lib/date';
 import type { NoSonDayInfoType } from '@/features/no-son-days/types/no-son-days.type';
@@ -142,7 +141,13 @@ export function getDailyLuckUpcomingNoSon(
 
 /** 한국 시간 시각대의 끼니. 아침 04:00~10:59, 점심 11:00~15:59, 저녁 16:00~03:59 */
 export function getDailyLuckMealSlot(date = new Date()): MealKeyType {
-  const hour = getKoreaTime(date).getHours();
+  const hour = Number(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Seoul',
+      hour: 'numeric',
+      hourCycle: 'h23',
+    }).format(date)
+  );
   if (hour >= 4 && hour < 11) return 'breakfast';
   if (hour >= 11 && hour < 16) return 'lunch';
   return 'dinner';

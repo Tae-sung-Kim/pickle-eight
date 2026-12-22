@@ -1,11 +1,30 @@
 import { NextResponse } from 'next/server';
+import {
+  LOTTO_RATE_LIMIT_MAX,
+  LOTTO_RATE_LIMIT_WINDOW_MS,
+} from '@/features/lotto/constants/lotto.constant';
 import { lottoRepository } from '@/features/lotto/services/lotto.repository';
 import {
   HOT_COLD_STATS_KEY,
   refreshHotColdStats,
 } from '@/features/lotto/services/lotto-stats.service';
+import { createRateLimiter } from '@/lib/rate-limit';
 
-export async function GET() {
+const checkRate = createRateLimiter(
+  LOTTO_RATE_LIMIT_WINDOW_MS,
+  LOTTO_RATE_LIMIT_MAX
+);
+
+export async function GET(request: Request) {
+  if (!checkRate(request)) {
+    return NextResponse.json(
+      { ok: false, error: 'Too Many Requests' },
+      {
+        status: 429,
+        headers: { 'Retry-After': '60', 'Cache-Control': 'no-store' },
+      }
+    );
+  }
   try {
     const latest = (await lottoRepository.getLatestDrawNumber()) ?? 0;
     if (latest <= 0) {

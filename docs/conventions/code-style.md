@@ -54,7 +54,7 @@ apps/web/src/hooks stores providers lib constants types styles   # 전역 공용
 - 레이아웃: `PageHeaderComponent`, `ContentWrapperComponent`, `TitleWrapperComponent`, `ComingSoonComponent` (`components/common/`)
 - UI 요소: `components/ui/`. 같은 역할을 새로 만들지 않는다.
 - 색·간격·반경: `globals.css`, `styles/tokens.css`의 CSS 변수. 색 하드코딩 금지.
-- 유틸: `cn()`, `http`, `getKoreaTime()` (`lib/`)
+- 유틸: `cn()`, `http`, `getKoreaYmd()`·`getKoreaDateKey()` (`@pickle-eight/core/shared/lib/date`)
 - provider: `age-gate.provider.tsx`, `consent.provider.tsx`, `query-client.provider.tsx`
 - 광고: `features/ad/`. rate limit: `app/api/lotto/export/route.ts` 방식.
 

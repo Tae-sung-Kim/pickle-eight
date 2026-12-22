@@ -1,4 +1,4 @@
-import { getKoreaTime } from '@pickle-eight/core/shared/lib/date';
+import { getKoreaYmd } from '@pickle-eight/core/shared/lib/date';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ConsentNudgeComponent } from '@/components/consent/consent-nudge.component';
@@ -7,7 +7,7 @@ import { CookieSettingsButtonComponent } from '@/components/consent/cookie-setti
 const LINK_CLASS = 'hover:text-primary transition-colors';
 
 export function FooterComponent() {
-  const currentYear = getKoreaTime().getFullYear();
+  const currentYear = getKoreaYmd().year;
 
   return (
     <footer className="w-full border-t border-border bg-secondary/60 pt-12 pb-8 mt-auto">

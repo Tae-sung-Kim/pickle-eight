@@ -67,7 +67,9 @@ async function syncRange(
 ): Promise<{ upserted: number; lastProcessed: number | null }> {
   let upserted = 0;
   let last: number | null = null;
-  for (let n = from; n <= to; n += 1) {
+  // forward와 같은 마감. 끊기기 전에 멈추고 lastProcessed로 이어 받게 한다
+  const deadline = Date.now() + FORWARD_BUDGET_MS;
+  for (let n = from; n <= to && Date.now() < deadline; n += 1) {
     const item = await fetchDhDraw(n);
     if (!item) continue;
     await lottoRepository.upsertDraw(item);
@@ -116,7 +118,7 @@ export async function POST(request: Request) {
     const forwardParam = searchParams.get('forward');
 
     if (fromParam && toParam) {
-      const range = parseDrawRange(fromParam, toParam, SYNC_MAX_RANGE + 1);
+      const range = parseDrawRange(fromParam, toParam, SYNC_MAX_RANGE);
       if (!range.ok)
         return NextResponse.json({ error: 'Invalid from/to' }, { status: 400 });
       const res = await syncRange(range.from, range.to);
