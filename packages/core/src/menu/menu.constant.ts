@@ -9,6 +9,7 @@ import {
   FORTUNE_NEW_YEAR_MENU_TEXTS,
 } from '#core/fortune/constants/fortune-new-year.constant';
 import { FORTUNE_ROUTES } from '#core/fortune/constants/fortune-route.constant';
+import { FORTUNE_SAMJAE_MENU_TEXTS } from '#core/fortune/constants/fortune-samjae-menu.constant';
 import type { MenuGroupType } from '#core/menu/menu.type';
 
 export enum MENU_GROUP_NAME_ENUM {
@@ -73,6 +74,14 @@ export const MENU_LIST: MenuGroupType[] = [
               example: FORTUNE_NEW_YEAR_MENU_TEXTS.example,
             },
           ]),
+      {
+        href: FORTUNE_ROUTES.samjae,
+        label: FORTUNE_SAMJAE_MENU_TEXTS.label,
+        icon: 'CalendarRange',
+        colorClass: 'text-menu-fortune',
+        description: FORTUNE_SAMJAE_MENU_TEXTS.description,
+        example: FORTUNE_SAMJAE_MENU_TEXTS.example,
+      },
       {
         href: `/${MENU_GROUP_NAME_ENUM.FORTUNE}/saju`,
         label: '사주',

@@ -25,6 +25,7 @@ import { FORTUNE_NEW_YEAR_MENU_TEXTS } from '@pickle-eight/core/fortune/constant
 import * as noticeConstants from '@pickle-eight/core/fortune/constants/fortune-notice.constant';
 import { FORTUNE_ROUTES } from '@pickle-eight/core/fortune/constants/fortune-route.constant';
 import * as sajuNoticeConstants from '@pickle-eight/core/fortune/constants/fortune-saju-notice.constant';
+import { FORTUNE_SAMJAE_MENU_TEXTS } from '@pickle-eight/core/fortune/constants/fortune-samjae-menu.constant';
 import {
   FORTUNE_STAR_SIGN_GUIDE_RANGES,
   FORTUNE_STAR_SIGNS,
@@ -701,6 +702,7 @@ describe('AC-10, AC-58: "사주" 위치와 겹침 표현', () => {
       FORTUNE_ROUTES.starSign,
       FORTUNE_COMPATIBILITY_ROUTES.hub,
       FORTUNE_ROUTES.newYear,
+      FORTUNE_ROUTES.samjae,
       FORTUNE_ROUTES.saju,
     ]);
     expect(fortuneMenuGroup?.items.map((i) => i.label)).toEqual([
@@ -709,6 +711,7 @@ describe('AC-10, AC-58: "사주" 위치와 겹침 표현', () => {
       '별자리 운세',
       '궁합 테스트',
       FORTUNE_NEW_YEAR_MENU_TEXTS.label,
+      FORTUNE_SAMJAE_MENU_TEXTS.label,
       '사주',
     ]);
     const sajuItem = fortuneMenuGroup?.items.find(
@@ -1302,6 +1305,7 @@ describe('SJ-QA2 허브 개정 (AC-88)', () => {
       FORTUNE_ROUTES.starSign,
       FORTUNE_COMPATIBILITY_ROUTES.hub,
       FORTUNE_ROUTES.newYear,
+      FORTUNE_ROUTES.samjae,
       FORTUNE_ROUTES.saju,
     ]);
   });
@@ -1323,6 +1327,7 @@ describe('FORTUNE_ROUTES와 MENU_LIST', () => {
       FORTUNE_ROUTES.starSign,
       FORTUNE_COMPATIBILITY_ROUTES.hub,
       FORTUNE_ROUTES.newYear,
+      FORTUNE_ROUTES.samjae,
       FORTUNE_ROUTES.saju,
     ]);
     expect(FORTUNE_ROUTES.today).toBe('/fortune/today');

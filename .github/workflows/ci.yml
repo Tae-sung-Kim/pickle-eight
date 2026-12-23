@@ -17,3 +17,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      # 빌드 중 DB를 읽는 페이지는 없다. supabase-server가 import 시 값만 확인하므로 더미로 충분하다
+      - run: pnpm build
+        env:
+          SUPABASE_URL: http://localhost:54321
+          SUPABASE_SERVICE_ROLE_KEY: ci-dummy

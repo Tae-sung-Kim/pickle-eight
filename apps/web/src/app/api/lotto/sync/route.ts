@@ -77,6 +77,14 @@ async function syncRange(
     last = n;
     await new Promise((r) => setTimeout(r, 50));
   }
+  // 빠진 과거 회차를 채우면 최신 회차가 그대로라 통계 캐시가 낡은 채 남는다. 직접 다시 만든다
+  if (upserted > 0) {
+    const latest = await lottoRepository.getLatestDrawNumber();
+    if (latest)
+      await refreshHotColdStats(latest).catch((e) =>
+        console.error('[lotto/sync] stats refresh failed', e)
+      );
+  }
   return { upserted, lastProcessed: last };
 }
 

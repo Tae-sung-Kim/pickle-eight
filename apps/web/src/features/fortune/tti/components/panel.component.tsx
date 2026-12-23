@@ -11,7 +11,7 @@ import {
   useState,
 } from 'react';
 import { useKoreaDateKey } from '@/features/fortune/hooks/use-korea-date-key.hook';
-import { FortuneTtiFinderComponent } from '@/features/fortune/tti/components/finder.component';
+import { FortuneTtiFinderComponent } from '@/features/fortune/shared/components/tti-finder.component';
 import { FortuneTtiListComponent } from '@/features/fortune/tti/components/list.component';
 import { useTakeScreenHandoff } from '@/hooks/use-take-screen-handoff.hook';
 import { setScreenHandoff } from '@/lib/screen-handoff';

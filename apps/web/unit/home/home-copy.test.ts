@@ -42,6 +42,7 @@ const EXPECTED_ITEM_HREFS: Record<string, readonly string[]> = {
     '/fortune/star-sign',
     '/fortune/compatibility',
     '/fortune/new-year',
+    '/fortune/samjae',
     '/fortune/saju',
   ],
   meal: ['/meal'],
